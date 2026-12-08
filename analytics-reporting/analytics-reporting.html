@@ -1,7 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head><!--FIRA_OVERRIDE_START--><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style id="fira-override">*,*::before,*::after{font-family:'Inter','Fira Sans',sans-serif!important}h1,h2,h3,h4,h5,h6,.section-head__title,.frame-heading,.c-label__name,.footer__contact,.about-tagline,.about-hero__statement,.cta-heading,.project-name,.exp-company,.skill-card__title,.news-card__label,.kv-thesis-q,.hmw p{font-family:'Fira Sans',sans-serif!important}</style><!--FIRA_OVERRIDE_END-->
-<script>(function(){ try { var t=JSON.parse(localStorage.getItem('tm_theme')); if(t&&t.name!=='blue'&&t.name!=='mono'){ if(t.name&&t.name!=='cream') document.documentElement.setAttribute('data-theme',t.name); var r=document.documentElement.style; r.setProperty('--p',t.p); r.setProperty('--s',(t.s==='#ff7906'||t.s==='#6b6e74')?'#c2410c':t.s); r.setProperty('--c',t.c);} } catch(e){} })();</script>
+<script>(function(){ try { var t=JSON.parse(localStorage.getItem('tm_theme')); if(t&&t.name!=='blue'&&t.name!=='mono'){ if(t.name&&t.name!=='cream') document.documentElement.setAttribute('data-theme',t.name); var r=document.documentElement.style; r.setProperty('--p',t.p); r.setProperty('--s',(!t.name||t.name==='cream')?'#c8ccbf':t.s); r.setProperty('--c',(!t.name||t.name==='cream')?'#144038':t.c);} } catch(e){} })();</script>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.basemaps.cartocdn.com https://unpkg.com; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -26,15 +26,13 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous"/>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
 <style>
 :root{
-  --p:#ffffff;--s:#c2410c;--c:#2c2c2c;
+  --p:#ffffff;--s:#c8ccbf;--c:#144038;
   --bg:#ffffff;--bg-2:#f6f3ee;--surface:#ffffff;
-  --ink:#1a1611;--ink-2:#423b32;--muted:#6f6a60;--muted-2:#9b9488;
+  --ink:#144038;--ink-2:#423b32;--muted:#6f6a60;--muted-2:#9b9488;
   --border:#ddd7cb;--border-2:#ece7dd;
-  --accent:#ff7906;--accent-d:#cc6004;--accent-l:rgba(255,121,6,.08);
+  --accent:#c8ccbf;--accent-d:#cc6004;--accent-l:rgba(255,121,6,.08);
   --green:#2a7a5a;--green-l:rgba(42,122,90,.10);
   --red:#c64545;--red-l:rgba(198,69,69,.10);--amber:#c6892b;--amber-l:rgba(198,137,43,.12);
   --serif:'Fira Sans',sans-serif;--sans:'Inter',sans-serif;--mono:'Fira Sans',sans-serif;
@@ -128,7 +126,7 @@ section{position:relative}
   opacity: 1;
   transform: translateX(calc((var(--si, 0) + 1) * -40px));
 }
-.swatch[data-theme="cream"]  { background: #c2410c }
+.swatch[data-theme="cream"]  { background: #c8ccbf }
 .swatch[data-theme="blue"]   { background: #0779ff }
 .swatch[data-theme="green"]  { background: #37af5d }
 .swatch[data-theme="purple"] { background: #db30f5 }
@@ -167,10 +165,9 @@ html[data-theme="blue"] .pwf .sk-box,html[data-theme="green"] .pwf .sk-box,html[
 }
 @media(max-width:560px){ .scr-wrap .marker{ display:none; } }@media(max-width:760px){.feat .scr-wrap .screen,.feat .scr-wrap .marker{display:none!important}.feat .scr-wrap{overflow:visible}.feat .scr-wrap::after{content:"Best viewed on a larger screen";display:flex;align-items:center;justify-content:center;text-align:center;min-height:150px;padding:34px 24px;border:1px dashed var(--line,#cfcfcf);border-radius:16px;background:var(--paper-2,#f2f2f2);color:var(--muted,#8a8a8a);font:500 13px/1.5 var(--sans,system-ui,sans-serif);letter-spacing:.01em}}@media(max-width:600px){#hcs{aspect-ratio:auto}#hcs .hcs-track,#hcs .hcs-dots{display:none!important}#hcs::after{content:"Best viewed on a larger screen";display:flex;align-items:center;justify-content:center;text-align:center;min-height:200px;padding:34px 24px;border:1px dashed var(--line,#cfcfcf);border-radius:16px;background:var(--paper-2,#f2f2f2);color:var(--muted,#8a8a8a);font:500 13px/1.5 var(--sans,system-ui,sans-serif);letter-spacing:.01em}}
 </style>
-<link id="topnav-css" rel="stylesheet" href="../assets/site-nav.css?v=2">
+<link id="topnav-css" rel="stylesheet" href="../assets/site-nav.css?v=grey">
 <style id="inlined-feat-css">
 /* feature-17-map */
-.fx-feature-17-map *, .fx-feature-17-map *::before, .fx-feature-17-map *::after{font-family:'Inter','Fira Sans',sans-serif!important}.fx-feature-17-map h1, .fx-feature-17-map h2, .fx-feature-17-map h3, .fx-feature-17-map h4, .fx-feature-17-map h5, .fx-feature-17-map h6, .fx-feature-17-map .section-head__title, .fx-feature-17-map .frame-heading, .fx-feature-17-map .c-label__name, .fx-feature-17-map .footer__contact, .fx-feature-17-map .about-tagline, .fx-feature-17-map .about-hero__statement, .fx-feature-17-map .cta-heading, .fx-feature-17-map .project-name, .fx-feature-17-map .exp-company, .fx-feature-17-map .skill-card__title, .fx-feature-17-map .news-card__label, .fx-feature-17-map .kv-thesis-q, .fx-feature-17-map .hmw p{font-family:'Fira Sans',sans-serif!important}.fx-feature-17-map .mapwrap{display:grid;grid-template-columns:1fr 250px;gap:0}.fx-feature-17-map #map{height:460px;border-right:1px solid var(--border-2);background:#f3efe9}.fx-feature-17-map .leaflet-container{font-family:var(--sans);background:#f3efe9}.fx-feature-17-map .k-pin{border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(21,17,13,.25)}.fx-feature-17-map .k-pop .lp-name{font:600 13px/1.2 var(--serif);color:var(--ink)}.fx-feature-17-map .k-pop .lp-city{font:400 10px/1 var(--mono);color:var(--muted);margin:3px 0 8px}.fx-feature-17-map .k-pop .lp-row{display:flex;gap:14px}.fx-feature-17-map .k-pop .lp-row .l{font:400 10px/1 var(--mono);color:var(--muted)}.fx-feature-17-map .k-pop .lp-row .v{font:600 14px/1 var(--serif);color:var(--ink);margin-top:3px}.fx-feature-17-map .sidep{padding:20px 18px}.fx-feature-17-map .sp-head{font:600 14px/1 var(--serif);margin-bottom:2px}.fx-feature-17-map .sp-sub{font:400 11px/1 var(--mono);color:var(--muted);margin-bottom:18px}.fx-feature-17-map .legrow{display:flex;align-items:center;gap:9px;font:400 12px/1 var(--sans);color:var(--ink-2);margin-bottom:12px}.fx-feature-17-map .legrow i{width:11px;height:11px;border-radius:50%}.fx-feature-17-map .spstat{margin-top:22px;padding-top:18px;border-top:1px solid var(--border-2)}.fx-feature-17-map .spstat .l{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.fx-feature-17-map .spstat .v{font:600 28px/1 var(--serif);letter-spacing:-.02em}.fx-feature-17-map .spstat .v span{font:400 12px/1 var(--mono);color:var(--muted-2)}.fx-feature-17-map .back-link{position:fixed;top:24px;left:32px;font:500 13px/1 var(--sans);color:var(--ink-2);text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:10px 16px;box-shadow:0 1px 2px 0 rgba(21,17,13,.05);z-index:50;transition:background .15s,color .15s}.fx-feature-17-map .back-link:hover{color:var(--accent);background:var(--bg-2)}
 
 
 @media(max-width:860px){
@@ -235,7 +232,7 @@ html[data-theme="blue"] .pwf .sk-box,html[data-theme="green"] .pwf .sk-box,html[
 @media(max-width:860px){.siblings .sib-grid{grid-template-columns:1fr 1fr!important}}
 @media(max-width:560px){.siblings .sib-grid{grid-template-columns:1fr!important}}
 .sib-card h3{margin:0 0 8px!important}
-.sib-metric{display:block;font:600 12px/1.35 var(--mono);letter-spacing:.03em;color:var(--s,#ff7906);margin:0 0 12px;text-transform:none}
+.sib-metric{display:block;font:600 12px/1.35 var(--mono);letter-spacing:.03em;color:var(--s,#c8ccbf);margin:0 0 12px;text-transform:none}
 .sib-card .sib-desc{display:block;font:400 14px/1.6 var(--sans);color:var(--muted);margin:0}
 </style>
 <style id="otherwork-match">
@@ -252,7 +249,7 @@ html[data-theme="blue"] .pwf .sk-box,html[data-theme="green"] .pwf .sk-box,html[
 .siblings a.proj:hover .proj-inner{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.18)}
 .siblings .proj-label{margin-top:18px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"name metric" "desc desc";align-items:baseline;column-gap:14px;row-gap:6px;padding:0 2px;text-align:left}
 .siblings .proj-label__client{grid-area:name;font:600 clamp(1.05rem,1.8vw,1.35rem)/1.05 var(--sans);letter-spacing:-.02em;color:var(--ink)}
-.siblings .proj-label__metric{grid-area:metric;justify-self:end;align-self:baseline;font:600 11px/1 var(--sans);letter-spacing:.04em;color:#c2410c;white-space:nowrap;margin:0}
+.siblings .proj-label__metric{grid-area:metric;justify-self:end;align-self:baseline;font:600 11px/1 var(--sans);letter-spacing:.04em;color:#c8ccbf;white-space:nowrap;margin:0}
 .siblings .proj-label__desc{grid-area:desc;font:400 13px/1.45 var(--sans);color:var(--ink);opacity:.6}
 @media(min-width:1280px){.siblings .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.siblings .grid{grid-template-columns:repeat(2,1fr);gap:28px 22px}}@media(max-width:425px){.siblings .grid{grid-template-columns:1fr;gap:32px}}
 @media(max-width:560px){.siblings .proj-label{grid-template-columns:1fr;grid-template-areas:"name" "metric" "desc";row-gap:4px}.siblings .proj-label__metric{justify-self:start;white-space:normal}.siblings .proj-label__desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
@@ -260,7 +257,7 @@ html[data-theme="blue"] .pwf .sk-box,html[data-theme="green"] .pwf .sk-box,html[
 <style id="a11y-fixes">
 .hcs-playpause{position:absolute;bottom:16px;right:14px;z-index:7;width:30px;height:30px;border-radius:50%;border:1px solid var(--border,#e0e0e0);background:rgba(255,255,255,.86);color:#333;font:700 10px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.hcs-playpause:hover{color:#000}@media(max-width:600px){.hcs-playpause{display:none}}
 
-:focus-visible{outline:2px solid var(--accent,#ff7906)!important;outline-offset:2px;border-radius:3px}
+:focus-visible{outline:2px solid var(--accent,#144038)!important;outline-offset:2px;border-radius:3px}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto!important}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -270,13 +267,13 @@ html[data-theme="blue"] .pwf .sk-box,html[data-theme="green"] .pwf .sk-box,html[
   .hero{min-height:auto!important}
 }
 </style>
-<style id="a11y-skip">.skip-link{position:absolute;left:-9999px;top:0;z-index:1000;background:#2c2c2c;color:#fff;padding:10px 18px;border-radius:0 0 8px 0;font:600 14px/1 'Inter',sans-serif;text-decoration:none}.skip-link:focus{left:0}#main:focus{outline:none}</style>
+<style id="a11y-skip">.skip-link{position:absolute;left:-9999px;top:0;z-index:1000;background:#144038;color:#fff;padding:10px 18px;border-radius:0 0 8px 0;font:600 14px/1 'Inter',sans-serif;text-decoration:none}.skip-link:focus{left:0}#main:focus{outline:none}</style>
 <style id="other-work-enh">
 /* ENHANCEMENT: other-work cards — 2-up, badges, no subtitles */
 .siblings .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .siblings .section-head__sub{display:none!important}
 .proj-inner{position:relative}
-.proj-badge{position:absolute;top:12px;right:12px;z-index:2;background:var(--s,#c2410c);color:#fff;font:700 11px/1 'Inter',sans-serif;letter-spacing:.02em;padding:7px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.18);pointer-events:none;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proj-badge{position:absolute;top:12px;right:12px;z-index:2;background:var(--s,#c8ccbf);color:#fff;font:700 11px/1 'Inter',sans-serif;letter-spacing:.02em;padding:7px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.18);pointer-events:none;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <style id="no-h-scroll">/* clip stray horizontal overflow (footer CONTACT text) without creating a scroll container, keeps position:sticky working */@supports (overflow-x: clip){html,body{overflow-x:clip}}</style>
 <style id="feat-centre">
@@ -284,17 +281,17 @@ html[data-theme="blue"] .pwf .sk-box,html[data-theme="green"] .pwf .sk-box,html[
 .feat .scr-wrap,#features .feat .scr-wrap{margin-left:auto!important;margin-right:auto!important}
 .feat .callouts,#features .feat .callouts{max-width:900px;margin-left:auto!important;margin-right:auto!important}
 </style>
-<link rel="stylesheet" href="../assets/case-study.css">
+<link rel="stylesheet" href="../assets/case-study.css?v=grey">
 <style id="cs-rep-css">
 /* Reporting pieces merged in from the old reporting page, scoped to .cs-rep */
 .cs-rep{--p:#ffffff;
-  --s:#c2410c;
-  --c:#2c2c2c;
+  --s:#c8ccbf;
+  --c:#144038;
   --paper:#ffffff;
   --paper-2:#f6f3ee;
   --paper-3:#efeadf;
   --surface:#ffffff;
-  --ink:#1a1611;
+  --ink:#144038;
   --ink-2:#423b32;
   --muted:#6f6a60;
   --muted-2:#9b9488;
@@ -779,6 +776,7 @@ html[data-theme="blue"] .cs-rep .pwf .canvas, html[data-theme="blue"] .pwf .canv
   .cs-rep .before-pair, .cs-rep .after-pair, .cs-rep .research-grid{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="../assets/glass-nav.css?v=grey">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -786,33 +784,18 @@ html[data-theme="blue"] .cs-rep .pwf .canvas, html[data-theme="blue"] .pwf .canv
   <div class="topnav__links">
     <a class="topnav__link" href="../index.html">Home</a>
     <a class="topnav__link" href="../about.html">About</a>
-    <div class="topnav__work">
-      <button class="topnav__work-btn" aria-haspopup="true" aria-expanded="false">Projects<svg viewBox="0 0 12 8" fill="none"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="topnav__dropdown">
-        <a class="topnav__dd-item" href="../olx/olx.html" data-tiles="olx"><span class="topnav__dd-name">Dealer Permissions</span></a>
-        <a class="topnav__dd-item" href="../assistant/assistant.html" data-tiles="ai-assistant"><span class="topnav__dd-name">AI Assistant</span></a>
-        <a class="topnav__dd-item" href="../analytics-reporting/analytics-reporting.html" data-tiles="esg-analytics-reporting"><span class="topnav__dd-name">Analytics and Reporting</span></a>
-        <a class="topnav__dd-item" href="../data-model/data-model.html" data-tiles="portfolio-data-model"><span class="topnav__dd-name">Restructuring Data Model</span></a>
-        <a class="topnav__dd-item" href="../finning/finning.html" data-tiles="finning"><span class="topnav__dd-name">Finance Calculator</span></a>
-        <a class="topnav__dd-item" href="../onbuy/onbuy.html" data-tiles="marketplace-checkout"><span class="topnav__dd-name">Marketplace Checkout</span></a>
-        <div class="topnav__tiles" aria-hidden="true"><div class="topnav__tilegroup" data-tiles="olx"><img src="../assets/work/olx/nav-1.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/olx/nav-2.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/olx/nav-3.webp" alt="" loading="lazy" decoding="async" width="260" height="260"></div><div class="topnav__tilegroup" data-tiles="ai-assistant"><img src="../assets/work/ai-assistant/nav-1.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/ai-assistant/nav-2.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/ai-assistant/nav-3.webp" alt="" loading="lazy" decoding="async" width="260" height="260"></div><div class="topnav__tilegroup" data-tiles="esg-analytics-reporting"><img src="../assets/work/esg-analytics-reporting/nav-1.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/esg-analytics-reporting/nav-2.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/esg-analytics-reporting/nav-3.webp" alt="" loading="lazy" decoding="async" width="260" height="260"></div><div class="topnav__tilegroup" data-tiles="portfolio-data-model"><img src="../assets/work/portfolio-data-model/nav-1.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/portfolio-data-model/nav-2.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/portfolio-data-model/nav-3.webp" alt="" loading="lazy" decoding="async" width="260" height="260"></div><div class="topnav__tilegroup" data-tiles="finning"><img src="../assets/work/finning/nav-1.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/finning/nav-2.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/finning/nav-3.webp" alt="" loading="lazy" decoding="async" width="260" height="260"></div><div class="topnav__tilegroup" data-tiles="marketplace-checkout"><img src="../assets/work/marketplace-checkout/nav-1.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/marketplace-checkout/nav-2.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/marketplace-checkout/nav-3.webp" alt="" loading="lazy" decoding="async" width="260" height="260"></div></div>
-      </div>
-    </div>
+    <a class="topnav__link" href="../work.html">Work</a>
+  </div>
+  <div class="topnav__links topnav__links--solo">
+    <a class="topnav__link" href="../vault/">Vault</a>
   </div>
   <button class="topnav__burger" id="topnavBurger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 <div class="topnav__mobile" id="topnavMobile">
   <a class="topnav__mlink" href="../index.html">Home</a>
   <a class="topnav__mlink" href="../about.html">About</a>
-  <button class="topnav__mwork" type="button" aria-expanded="false">Projects<svg viewBox="0 0 12 8" fill="none"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <div class="topnav__mgrid">
-  <a class="topnav__mproj" href="../olx/olx.html"><span class="topnav__mname">Dealer Permissions</span></a>
-  <a class="topnav__mproj" href="../assistant/assistant.html"><span class="topnav__mname">AI Assistant</span></a>
-  <a class="topnav__mproj" href="../analytics-reporting/analytics-reporting.html"><span class="topnav__mname">Analytics and Reporting</span></a>
-  <a class="topnav__mproj" href="../data-model/data-model.html"><span class="topnav__mname">Restructuring Data Model</span></a>
-  <a class="topnav__mproj" href="../finning/finning.html"><span class="topnav__mname">Finance Calculator</span></a>
-  <a class="topnav__mproj" href="../onbuy/onbuy.html"><span class="topnav__mname">Marketplace Checkout</span></a>
-  </div>
+  <a class="topnav__mlink" href="../vault/">Vault</a>
+  <a class="topnav__mlink" href="../work.html">Work</a>
 </div>
 
 <style>
@@ -1401,16 +1384,19 @@ html[data-theme="blue"] .cs-rep .pwf .canvas, html[data-theme="blue"] .pwf .canv
     <div class="cs-wrap">
       <h1 class="cs-hero__title">Analytics and Reporting</h1>
       <p class="cs-hero__summary">Evora Global</p>
-      <dl class="cs-meta"><div><dt>Role</dt><dd>Product Designer, then Senior Product Designer</dd></div><div><dt>Year</dt><dd>2023 to 2025</dd></div><div><dt>Team</dt><dd>UX researchers, product managers, engineers and reporting consultants</dd></div><div><dt>Tags</dt><dd>Data visualisation, Data quality, Workflow design, B2B SaaS</dd></div></dl>
+      <dl class="cs-meta"><div><dt>Role</dt><dd>Product Designer, then Senior Product Designer</dd></div><div><dt>Year</dt><dd>2023 to 2025</dd></div><div><dt>Team</dt><dd>UX researchers, product managers, engineers and reporting consultants</dd></div></dl>
       <div class="cs-plate"><img src="../assets/home-projects/esg-analytics-reporting.webp" alt="Glass office towers seen from street level." width="1280" height="720" fetchpriority="high" decoding="async"></div>
     </div>
   </header>
   <div class="cs-wrap">
     <section class="cs-block" aria-labelledby="cs-context"><h2 id="cs-context">Context</h2><p>The platform stored ESG data well but interpreted it poorly. Fund managers could see figures, but not answer the questions that mattered: are we on track, which asset is the problem, can I trust this number? Reporting lived outside the product entirely, drafted in slides, signed off by email and shared as PDFs that drifted out of sync with the live data.</p></section>
+    <section class="cs-block cs-gallery-block cs-gallery-block--after-context" aria-label="Gallery"><p class="cs-gallery__note">Rebuilt concept for visuals, not the exact shipped interface.</p><div class="cs-gallery"><figure><img src="../assets/work/esg-analytics-reporting/g1.webp" alt="The analytics dashboard on a laptop and the generate report flow beside it." loading="lazy" decoding="async" width="2880" height="1500"><figcaption>The asset dashboard, with report generation working from the same live data.</figcaption></figure></div></section>
     <section class="cs-block" aria-labelledby="cs-approach"><h2 id="cs-approach">Approach</h2><p>I led design for both halves, analytics first and reporting second, because a report is only as good as the data under it. Interviews with fund managers, consultants and analysts were affinity-mapped into six problem areas. Rather than run six workstreams, I sequenced them into four phases by dependency.</p><p>For analytics, that meant drill-downs by scope, sector and asset, and a new data quality module. For reporting, I modelled the workflow before the screens: every report gets a state, a named reviewer and an audit trail.</p></section>
-    <section class="cs-block cs-gallery-block" aria-label="Gallery"><p class="cs-gallery__note">Rebuilt concept for visuals, not the exact shipped interface.</p><div class="cs-gallery"><figure><img src="../assets/work/esg-analytics-reporting/g1.webp" alt="The analytics dashboard on a laptop and the generate report flow beside it." loading="lazy" decoding="async" width="2880" height="1500"><figcaption>The asset dashboard, with report generation working from the same live data.</figcaption></figure><figure><img src="../assets/work/esg-analytics-reporting/g2.webp" alt="The chart settings drawer with like-for-like and gap-filled options highlighted." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Chart settings: compare like for like, with gap-filled data marked.</figcaption></figure><figure><img src="../assets/work/esg-analytics-reporting/g3.webp" alt="Reviewers and their sign-off status, above the audit trail." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Reviewers sign off in turn, and every change lands in the audit trail.</figcaption></figure><figure><img src="../assets/work/esg-analytics-reporting/f-dq-score.webp" alt="Coverage, completeness and automation rings above a table of assets." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Coverage, completeness and automation scored apart, then broken down by asset.</figcaption></figure><figure><img src="../assets/work/esg-analytics-reporting/f-gap-filling.webp" alt="A monthly chart with three estimated months and the proposed estimate." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Each gap gets a named method and a confidence level, labelled everywhere.</figcaption></figure><figure><img src="../assets/work/esg-analytics-reporting/f-set-target.webp" alt="Three ways to set a target above a pathway preview chart." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Three ways to set a target, with the pathway shown before saving.</figcaption></figure><figure><img src="../assets/work/esg-analytics-reporting/f-share.webp" alt="A share dialog with people, BI tools and a revocable link." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Approved reports go to named people, to Power BI, or as a revocable link.</figcaption></figure></div></section>
+    <section class="cs-block cs-gallery-block" aria-label="More images"><div class="cs-gallery"><figure><img src="../assets/work/esg-analytics-reporting/g2.webp" alt="The chart settings drawer with like-for-like and gap-filled options highlighted." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Chart settings: compare like for like, with gap-filled data marked.</figcaption></figure><figure><img src="../assets/work/esg-analytics-reporting/g3.webp" alt="Reviewers and their sign-off status, above the audit trail." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Reviewers sign off in turn, and every change lands in the audit trail.</figcaption></figure><figure><img src="../assets/work/esg-analytics-reporting/f-dq-score.webp" alt="Coverage, completeness and automation rings above a table of assets." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Coverage, completeness and automation scored apart, then broken down by asset.</figcaption></figure></div></section>
     <section class="cs-block" aria-labelledby="cs-decisions"><h2 id="cs-decisions">Key decisions</h2><p>Coverage and completeness are shown apart, because a meter can report every month and still be mostly estimated, and one blended score hid that. Quality sits beside every number, so each figure shows how much of it is actual, estimated or missing. Approval works as a lifecycle, moving from draft to in review to approved or rejected, with a named reviewer at each step. One thing we cut was one-click report generation: the AI writes a draft, a consultant edits it and a senior approves it.</p></section>
+    <section class="cs-block cs-gallery-block" aria-label="Images"><div class="cs-gallery"><figure><img src="../assets/work/esg-analytics-reporting/f-gap-filling.webp" alt="A monthly chart with three estimated months and the proposed estimate." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Each gap gets a named method and a confidence level, labelled everywhere.</figcaption></figure><figure><img src="../assets/work/esg-analytics-reporting/f-set-target.webp" alt="Three ways to set a target above a pathway preview chart." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Three ways to set a target, with the pathway shown before saving.</figcaption></figure></div></section>
     <section class="cs-block" aria-labelledby="cs-outcome"><h2 id="cs-outcome">Outcome</h2><p>Managers could spot a problem, trace it to the meter behind it and see how far to trust the figure, without leaving the platform. Reports became tracked items with a state, a named reviewer and a visible history. Approved reports could be shared as a PDF, a revocable link or straight into Power BI.</p><p>The platform moved from storing data to answering questions about it, and reporting moved out of email threads and into the product.</p></section>
+    <div class="cs-plate cs-plate--end"><figure><img src="../assets/work/esg-analytics-reporting/f-share.webp" alt="A share dialog with people, BI tools and a revocable link." loading="lazy" decoding="async" width="1800" height="1200"></figure></div>
   </div>
 </article>
 
@@ -1429,7 +1415,6 @@ html[data-theme="blue"] .cs-rep .pwf .canvas, html[data-theme="blue"] .pwf .canv
     <div class="footer__links">
       <a class="footer__link" href="mailto:thomascmbanefo@gmail.com">thomascmbanefo@gmail.com</a>
       <a class="footer__link" href="https://linkedin.com/in/thomas-mbanefo" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="footer__link" href="../Thomas_Mbanefo_CV.pdf" target="_blank" rel="noopener">Resume</a>
       <span class="footer__copy">&copy; 2026 Thomas Mbanefo. All rights reserved.</span>
     </div>
   </div>
@@ -1647,7 +1632,7 @@ html[data-theme="blue"] .cs-rep .pwf .canvas, html[data-theme="blue"] .pwf .canv
 </script>
 <div class="picker" id="picker">
   <button class="picker-toggle" id="pickerToggle" aria-label="Change theme"><svg class="picker-ico" viewBox="0 0 512 512" aria-hidden="true" style="width:100%;height:100%;display:block;overflow:visible"><path fill="currentColor" fill-rule="evenodd" d="M13 258a172 172 0 1 0 344 0 172 172 0 1 0-344 0ZM110 180a30 30 0 1 0 60 0 30 30 0 1 0-60 0Zm105-15a30 30 0 1 0 60 0 30 30 0 1 0-60 0ZM100 300a32 32 0 1 0 64 0 32 32 0 1 0-64 0Z"/><path fill="currentColor" d="M470 46C452 40 432 54 416 78c-10 14-24 23-40 27-23 5-37 23-37 45 0 25 20 45 45 45 29 0 54-25 68-62 13-33 35-82 18-87Z"/><path fill="currentColor" d="M356 206c12 14 30 24 50 25-6 69-34 174-74 221-12 14-27 8-25-16 5-76 23-166 49-230Z"/></svg></button>
-  <div class="swatch" data-theme="cream"  data-p="#ffffff" data-s="#c2410c" data-c="#2c2c2c"></div>
+  <div class="swatch" data-theme="cream"  data-p="#ffffff" data-s="#c8ccbf" data-c="#144038"></div>
   <div class="swatch" data-theme="green"  data-p="#37af5d" data-s="#005319" data-c="#c6ff00"></div>
   <div class="swatch" data-theme="purple" data-p="#3c0350" data-s="#db30f5" data-c="#fce9ff"></div>
 </div>
@@ -1657,7 +1642,7 @@ const picker = document.getElementById('picker');
 document.getElementById('pickerToggle').addEventListener('click', () => picker.classList.toggle('open'));
 function tmThemeName(){ try { const t=JSON.parse(localStorage.getItem('tm_theme')); if(t&&t.name) return t.name; } catch(e){} return 'cream'; }
 function tmSyncSwatches(name){ let vi=0; document.querySelectorAll('.swatch').forEach(s=>{ if(s.dataset.theme===name){s.style.display='none';} else {s.style.display='';s.style.setProperty('--si',vi++);} }); }
-function tmApply(t){ const root=document.documentElement; if(t.name&&t.name!=='cream') root.setAttribute('data-theme',t.name); else root.removeAttribute('data-theme'); root.style.setProperty('--p',t.p); root.style.setProperty('--s',(t.s==='#ff7906'||t.s==='#6b6e74')?'#c2410c':t.s); root.style.setProperty('--c',t.c); }
+function tmApply(t){ const root=document.documentElement; if(t.name&&t.name!=='cream') root.setAttribute('data-theme',t.name); else root.removeAttribute('data-theme'); root.style.setProperty('--p',t.p); root.style.setProperty('--s',(!t.name||t.name==='cream')?'#c8ccbf':t.s); root.style.setProperty('--c',(!t.name||t.name==='cream')?'#144038':t.c); }
 tmSyncSwatches(tmThemeName());
 document.querySelectorAll('.swatch').forEach(sw=>{ sw.addEventListener('click', ()=>{ const theme={p:sw.dataset.p,s:sw.dataset.s,c:sw.dataset.c,name:sw.dataset.theme}; tmApply(theme); try{localStorage.setItem('tm_theme',JSON.stringify(theme));}catch(e){} tmSyncSwatches(theme.name); }); });
 </script>
@@ -1786,38 +1771,9 @@ document.querySelectorAll('.swatch').forEach(sw=>{ sw.addEventListener('click', 
 .callouts{position:static!important;top:auto!important;padding-top:4px!important}
 @media(max-width:560px){ body{padding:72px 16px 0!important} }
 </style>
-<script id="topnav-js" src="../assets/site-nav.js" defer></script>
-<script>
-const assets=[
- {lat:51.5388,lon:-0.1102,name:'Wexcombe House',city:'London',dq:41,carbon:57.4,tone:'bad',featured:true},
- {lat:51.4978,lon:-0.1003,name:'22 Harrow Street',city:'London',dq:92,carbon:39.6,tone:'good'},
- {lat:51.5331,lon:-0.0974,name:'8 Aldgate Row',city:'London',dq:85,carbon:42.7,tone:'good'},
- {lat:51.4961,lon:-0.1187,name:'Beacon Court',city:'London',dq:63,carbon:54.2,tone:'amber'},
- {lat:51.5273,lon:-0.0651,name:'Regent Wharf',city:'London',dq:66,carbon:50.8,tone:'amber'},
- {lat:53.4612,lon:-2.2671,name:'Northgate Plaza',city:'Manchester',dq:89,carbon:40.9,tone:'good'},
- {lat:53.4998,lon:-2.2293,name:'Weavers Yard',city:'Manchester',dq:71,carbon:49.5,tone:'amber'},
- {lat:53.3858,lon:-2.9641,name:'Dockfield House',city:'Liverpool',dq:77,carbon:45.1,tone:'amber'},
- {lat:55.9357,lon:-3.2104,name:'Calton Court',city:'Edinburgh',dq:83,carbon:42.2,tone:'good'},
- {lat:55.8821,lon:-4.2746,name:'Riverbank House',city:'Glasgow',dq:65,carbon:52.4,tone:'amber'},
- {lat:53.3321,lon:-6.2387,name:'Custom Quay',city:'Dublin',dq:88,carbon:40.1,tone:'good'},
- {lat:54.9961,lon:-1.5953,name:'Tyne Wharf',city:'Newcastle',dq:74,carbon:46.8,tone:'amber'},
- {lat:51.4722,lon:-2.6104,name:'Harbourgate',city:'Bristol',dq:80,carbon:44.3,tone:'good'},
- {lat:52.5039,lon:-1.8681,name:'Curzon House',city:'Birmingham',dq:72,carbon:48.5,tone:'amber'},
- {lat:53.8174,lon:-1.5269,name:'Hawksmoor House',city:'Leeds',dq:85,carbon:43.0,tone:'good'}
-];
-const col={bad:'#c64545',amber:'#c6892b',good:'#2a7a5a'};
-const map=L.map('map',{zoomControl:false,attributionControl:false}).setView([54.2,-3.0],5);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png',{maxZoom:19}).addTo(map);
-assets.forEach(a=>{
-  const size=a.featured?22:15;
-  const m=L.marker([a.lat,a.lon],{icon:L.divIcon({className:'',html:`<div class="k-pin" style="width:${size}px;height:${size}px;background:${col[a.tone]}"></div>`,iconSize:[size,size],iconAnchor:[size/2,size/2]})}).addTo(map);
-  m.bindPopup(`<div class="k-pop"><div class="lp-name">${a.name}</div><div class="lp-city">${a.city}</div><div class="lp-row"><div><div class="l">Carbon</div><div class="v">${a.carbon}</div></div><div><div class="l">DQ</div><div class="v">${a.dq}</div></div></div></div>`,{className:'k-pop-wrap'});
-  if(a.featured){
-    const ring=L.circleMarker([a.lat,a.lon],{radius:18,color:'#C81E4A',weight:2,fill:false,opacity:.6}).addTo(map);
-  }
-});
-</script>
-<script src="../assets/particles.js" defer></script>
-<script src="../assets/case-study.js" defer></script>
+<script id="topnav-js" src="../assets/site-nav.js?v=grey" defer></script>
+<script src="../assets/particles.js?v=grey" defer></script>
+<script src="../assets/case-study.js?v=grey" defer></script>
+<script src="../assets/footer.js?v=grey" defer></script>
 </body>
 </html>

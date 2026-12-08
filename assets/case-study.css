@@ -183,19 +183,22 @@ html:not(.process-open) .sectnav { display: none !important; }
 .topnav__mobile .topnav__mgrid { display: none !important; margin: 0 !important; padding: 4px 0 4px 14px; }
 .topnav__mobile.work-open .topnav__mgrid { display: grid !important; }
 
-/* Brand colour (Vivid Vault orange). Fixed across themes. */
-:root { --brand: #ff5629; --brand-on: #fff4ec; }
+/* Brand colour (pale grey, dark green ink). Fixed across themes. */
+:root { --brand: #c8ccbf; --brand-on: #fff4ec; --brand-ink: #144038; }
 
-/* Footer in the brand orange, warm off-white text. */
+/* Footer in the brand grey: CONTACT in warm off-white, the small links in dark green so they read. */
 .footer__body { background: var(--brand) !important; }
-.footer__contact, .footer__link, .footer__copy { color: var(--brand-on) !important; }
+.footer__contact { color: var(--brand-ink) !important; }
+.footer__link, .footer__copy { color: var(--brand-ink) !important; }
 .footer__link:hover { opacity: .75; }
 .footer__copy { opacity: .7 !important; }
 
-/* When the footer reaches the nav, the nav takes the footer's colour. */
-.topnav.on-footer { background: var(--brand) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-bottom-color: transparent !important; box-shadow: none !important; }
-.topnav.on-footer .topnav__link, .topnav.on-footer .topnav__work-btn { color: var(--brand-on) !important; }
-.topnav.on-footer .topnav__burger span { background: var(--brand-on) !important; }
+/* When the footer reaches the nav, the nav stays clear (no filled band); its links turn dark green. */
+.topnav.on-footer { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-bottom-color: transparent !important; box-shadow: none !important; }
+.topnav.on-footer .topnav__link, .topnav.on-footer .topnav__work-btn { color: var(--brand-ink) !important; }
+.topnav.on-footer .topnav__burger span { background: var(--brand-ink) !important; }
+/* ...except the current page, which keeps its white text on the dark green pill. */
+.topnav.on-footer .topnav__link[aria-current="page"] { color: #fff !important; }
 .topnav { transition: background-color .3s; }
 
 /* Background particles (assets/particles.js) sit behind the page, so the page colour lives on <html>. */
@@ -291,24 +294,24 @@ body { background: transparent !important; }
 @media (max-width: 760px) { .fp-tags { grid-template-columns: 1fr; } }
 
 /* Quotes */
-.fp-quote { margin: clamp(28px, 4vw, 44px) 0; padding: 4px 0 4px 24px; border-left: 3px solid var(--brand, #ff5629); }
+.fp-quote { margin: clamp(28px, 4vw, 44px) 0; padding: 4px 0 4px 24px; border-left: 3px solid var(--brand, #c8ccbf); }
 .fp .fp-quote p { font-family: 'Fira Sans', sans-serif !important; font-size: clamp(1.2rem, 1rem + .8vw, 1.5rem); line-height: 1.4; font-weight: 500; text-align: left; margin: 0 0 10px; }
 .fp-quote cite { font-style: normal; font-size: .85rem; color: var(--fp-muted); }
 
 /* Sticky-note boards */
 .fp-board { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 14px; padding: clamp(18px, 2.5vw, 28px); border-radius: 14px; background: #f5f5f3; border: 1px solid var(--fp-line); }
-.fp-col h4 { font-family: 'Fira Sans', sans-serif !important; font-size: .95rem !important; font-weight: 700 !important; color: #1a1a1a; margin: 0 0 10px; text-align: center; }
-.fp-sticky { font-family: 'Inter', sans-serif; font-size: .82rem; line-height: 1.4; color: #1a1a1a; padding: 12px 12px 14px; border-radius: 4px; margin: 0 0 10px; box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 6px 14px -8px rgba(0,0,0,.25); }
+.fp-col h4 { font-family: 'Fira Sans', sans-serif !important; font-size: .95rem !important; font-weight: 700 !important; color: #144038; margin: 0 0 10px; text-align: center; }
+.fp-sticky { font-family: 'Inter', sans-serif; font-size: .82rem; line-height: 1.4; color: #144038; padding: 12px 12px 14px; border-radius: 4px; margin: 0 0 10px; box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 6px 14px -8px rgba(0,0,0,.25); }
 .fp-col:nth-child(odd) .fp-sticky:nth-child(even) { transform: rotate(-1deg); }
 .fp-col:nth-child(even) .fp-sticky:nth-child(odd) { transform: rotate(1deg); }
 .fp-yellow { background: #fff4b8; } .fp-blue { background: #dcecff; } .fp-green { background: #d9f2e3; } .fp-pink { background: #ffdede; } .fp-purple { background: #ece3ff; } .fp-white { background: #fff; border: 1px solid #e3e3e3; }
-.fp-sticky.fp-hot { outline: 2px solid var(--brand, #ff5629); outline-offset: 2px; }
+.fp-sticky.fp-hot { outline: 2px solid var(--brand, #c8ccbf); outline-offset: 2px; }
 @media (max-width: 760px) { .fp-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Flows: boxes and arrows */
 .fp-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 28px; counter-reset: fp; }
 .fp-flow li { position: relative; background: var(--p); border: 1.5px solid color-mix(in srgb, var(--c) 30%, transparent); border-radius: 10px; padding: 14px 14px 16px; counter-increment: fp; }
-.fp-flow li::before { content: counter(fp); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--brand, #ff5629); color: #fff; font: 700 .72rem/1 'Inter', sans-serif; margin-bottom: 8px; }
+.fp-flow li::before { content: counter(fp); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--brand, #c8ccbf); color: #144038; font: 700 .72rem/1 'Inter', sans-serif; margin-bottom: 8px; }
 .fp-flow li:not(:last-child)::after { content: ''; position: absolute; top: 50%; right: -24px; width: 20px; height: 2px; background: color-mix(in srgb, var(--c) 45%, transparent); }
 .fp-flow li:not(:last-child) b::after { content: ''; position: absolute; top: calc(50% - 4px); right: -25px; border: 5px solid transparent; border-left: 6px solid color-mix(in srgb, var(--c) 45%, transparent); }
 .fp-flow b { display: block; font-family: 'Fira Sans', sans-serif; font-weight: 700; font-size: .98rem; margin-bottom: 4px; }
@@ -322,7 +325,7 @@ body { background: transparent !important; }
 .fp-matrix tr:first-child th { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--fp-muted); background: var(--fp-tint); }
 .fp-matrix tbody th, .fp-matrix tr th:first-child { font-weight: 600; }
 .fp-matrix .fp-yes { color: #2a7a5a; } .fp-matrix .fp-no { color: #c81e4a; font-weight: 600; } .fp-matrix .fp-part { color: var(--fp-muted); }
-.fp-matrix .fp-hl { background: color-mix(in srgb, var(--brand, #ff5629) 9%, var(--p)); }
+.fp-matrix .fp-hl { background: color-mix(in srgb, var(--brand, #c8ccbf) 9%, var(--p)); }
 
 /* Personas */
 .fp-personas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -330,7 +333,7 @@ body { background: transparent !important; }
 .fp-persona__head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .fp-persona__head b { display: block; font-family: 'Fira Sans', sans-serif; font-size: 1.05rem; }
 .fp-persona__head span { font-size: .82rem; color: var(--fp-muted); }
-.fp-avatar { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--brand, #ff5629); color: #fff; font: 700 .85rem/1 'Inter', sans-serif; }
+.fp-avatar { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--brand, #c8ccbf); color: #144038; font: 700 .85rem/1 'Inter', sans-serif; }
 .fp-persona h5 { font-size: .72rem !important; font-weight: 600 !important; letter-spacing: .08em; text-transform: uppercase; color: var(--fp-muted); margin: 12px 0 6px; }
 .fp-persona ul { margin: 0; padding-left: 18px; }
 .fp-persona li { font-size: .88rem; line-height: 1.5; margin-bottom: 4px; }
@@ -373,3 +376,16 @@ body { background: transparent !important; }
 @media (max-width: 860px) { .cs-hero { padding-top: calc(60px + clamp(32px, 6vw, 56px)) !important; } }
 /* Mobile and tablet menu: no divider above the opened project list. */
 .topnav__mobile.work-open .topnav__mwork { border-bottom-color: transparent !important; }
+
+/* Dec 2026: the hero's text sits in the same column as the body text; the cover stays wide like the images */
+.cs-hero__title, .cs-hero__summary, .cs-meta { max-width: 760px; margin-left: auto !important; margin-right: auto !important; }
+@media (min-width: 640px) { .cs-meta { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+
+/* Images sit closer to the text column: hero and galleries capped and centred, hero always fits the screen */
+.cs-plate { max-width: min(840px, calc((100svh - 200px) * 16 / 9)); margin-left: auto; margin-right: auto; }
+.cs-gallery { max-width: 840px; margin-left: auto; margin-right: auto; }
+/* A gallery with an even number of images is all pairs; an odd one opens with a full-width image */
+.cs-gallery figure:first-child:nth-last-child(2n) { grid-column: auto; }
+/* Closing image after the outcome, the same size as the hero */
+.cs-plate--end { margin-top: clamp(48px, 6vw, 80px); margin-bottom: clamp(48px, 6vw, 80px); }
+.cs-plate--end figure { margin: 0; }

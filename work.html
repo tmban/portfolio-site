@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!--FIRA_OVERRIDE_START--><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style id="fira-override">*,*::before,*::after{font-family:'Inter','Fira Sans',sans-serif!important}h1,h2,h3,h4,h5,h6,.section-head__title,.frame-heading,.c-label__name,.footer__contact,.about-tagline,.about-hero__statement,.cta-heading,.project-name,.exp-company,.skill-card__title,.news-card__label,.kv-thesis-q,.hmw p{font-family:'Fira Sans',sans-serif!important}</style><!--FIRA_OVERRIDE_END-->
+<script>
+  (function(){
+    try {
+      var raw = localStorage.getItem('tm_theme');
+      if (raw) {
+        var t = JSON.parse(raw);
+        var r = document.documentElement.style;
+        r.setProperty('--p', (t.name && t.name!=='cream') ? t.p : '#ffffff');
+        r.setProperty('--s',(!t.name||t.name==='cream')?'#c8ccbf':t.s);
+        r.setProperty('--c',(!t.name||t.name==='cream')?'#144038':t.c);
+      }
+    } catch(e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.basemaps.cartocdn.com https://unpkg.com; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work · Thomas Mbanefo</title>
+<!--SEO_START-->
+<meta name="description" content="Case studies by Thomas Mbanefo, product designer: dealer tools on an automotive marketplace, ESG analytics, a machine finance calculator and a marketplace checkout.">
+<link rel="canonical" href="https://thomasmbanefo.com/work.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thomas Mbanefo">
+<meta property="og:title" content="Work · Thomas Mbanefo">
+<meta property="og:description" content="Case studies by Thomas Mbanefo, product designer: dealer tools on an automotive marketplace, ESG analytics, a machine finance calculator and a marketplace checkout.">
+<meta property="og:url" content="https://thomasmbanefo.com/work.html">
+<meta property="og:image" content="https://thomasmbanefo.com/assets/og/about.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Work · Thomas Mbanefo">
+<meta name="twitter:description" content="Case studies by Thomas Mbanefo, product designer: dealer tools on an automotive marketplace, ESG analytics, a machine finance calculator and a marketplace checkout.">
+<meta name="twitter:image" content="https://thomasmbanefo.com/assets/og/about.jpg">
+<!--SEO_END-->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+/* Self-hosted Fira Sans */
+@font-face { font-family: 'Fira Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('assets/fonts/FiraSans-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Fira Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('assets/fonts/FiraSans-Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Fira Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('assets/fonts/FiraSans-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Fira Sans'; font-style: normal; font-weight: 900; font-display: swap; src: url('assets/fonts/FiraSans-Black.ttf') format('truetype'); }
+:root {
+  --p: #ffffff;
+  --s: #c8ccbf;
+  --c: #144038;
+  --ease:     cubic-bezier(.16, 1, .3, 1);
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  transition: background-color .65s var(--ease), color .65s var(--ease),
+              border-color .65s var(--ease);
+}
+
+html { scroll-behavior: smooth }
+body {
+  margin: 0;
+  background: var(--p);
+  color: var(--c);
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 900;
+  overflow-x: hidden;
+  opacity: 1;
+}
+/* PAGE FADE TRANSITION */
+body.fade { opacity: 0; }
+body { transition: opacity .4s var(--ease),
+                   background-color .65s var(--ease), color .65s var(--ease); }
+a { text-decoration: none; color: inherit }
+img { display: block }
+
+/* FONT ROLES (match homepage) */
+.section-head__title,
+.about-hero__statement,
+.project-name,
+.footer__contact,
+.skills-num + .skills-name,
+.news-card__label {
+  font-family: 'Fira Sans',sans-serif;
+}
+.hero-meta__label,
+.hero-meta__value,
+.footer__link,
+.footer__copy,
+.nav-btn {
+  font-family: 'Fira Sans',sans-serif;
+  font-weight: 500;
+}
+
+/* NAV BUTTON (verbatim from homepage) */
+.nav-btn {
+  position: fixed;
+  top: 18px; right: 18px;
+  z-index: 200;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--s);
+  color: var(--p);
+  border: none;
+  cursor: pointer;
+  font-family: 'Fira Sans',sans-serif;
+  font-weight: 900;
+  font-size: .52rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  display: grid; place-items: center;
+  text-decoration: none;
+  transition: transform .3s var(--ease-out),
+              background-color .65s var(--ease),
+              color .65s var(--ease);
+}
+.nav-btn:hover { transform: scale(1.1) }
+
+/* HERO META (from homepage) */
+.hero-meta {
+  text-align: center;
+  padding-top: 54px;
+}
+.hero-meta__label {
+  display: block;
+  font-size: .65rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--c);
+  line-height: 1.8;
+}
+.hero-meta__value {
+  display: block;
+  font-size: .52rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--c);
+  opacity: .55;
+  line-height: 1.8;
+}
+
+/* PAGE */
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* SECTION HEAD (from homepage) */
+.section-head {
+  text-align: center;
+  padding: 80px 24px 32px;
+}
+.section-head__title {
+  font-size: clamp(1.6rem, 3.6vw, 52px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  color: var(--c);
+  line-height: 1;
+  margin: 0;
+}
+.section-head__sub {
+  margin: .5em 0 0;
+  font-size: clamp(.72rem, 1.1vw, 15px);
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--c);
+  opacity: .45;
+  font-family: 'Inter',sans-serif;
+}
+
+/* HERO, short centred statement */
+.about-hero {
+  max-width: 890px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 140px 24px 180px;
+}
+.about-hero__eyebrow {
+  margin: 0 0 clamp(40px, 5vw, 72px);
+}
+.about-hero__statement {
+  font-size: clamp(22px, 5.6vw, 54px);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+/* SCROLL-DRIVEN bio highlight: one line active at a time */
+.bio-line {
+  display: block;
+  color: var(--c);
+  opacity: .28;
+  transition: opacity .35s ease, color .35s ease;
+}
+.bio-line.active { opacity: 1; }
+.about-hero__block {
+  display: block;
+  margin-top: .8em;
+}
+@media (max-width: 440px) {
+  .about-hero { padding: 120px 18px 140px; }
+  .about-hero__statement { font-size: 30px; letter-spacing: -.01em; }
+}
+@media (max-width: 360px) {
+  .about-hero__statement { font-size: 26px; }
+}
+/* ENHANCEMENT: about portrait */
+.about-portrait{width:clamp(230px,30vw,320px);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block;margin:clamp(40px,5vw,64px) auto 0;box-shadow:0 24px 48px -20px rgba(0,0,0,.28)}
+
+/* WHAT I DO, news-style coloured cards */
+.whatido-section { padding: 0 0 40px; }
+.whatido-cards {
+  max-width: 880px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.skill-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  min-height: 96px;
+  background: var(--card-bg, #c8ccbf);
+  color: var(--card-fg, #144038);
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+  will-change: transform;
+}
+.skill-card:hover {
+  transform: scale(1.04) rotate(-1.5deg);
+  box-shadow: 0 18px 44px rgba(0,0,0,.18);
+}
+.skill-card:nth-child(even):hover {
+  transform: scale(1.04) rotate(1.5deg);
+}
+.skill-card__thumb {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background:
+    radial-gradient(120% 120% at 30% 25%, rgba(255,255,255,.35), rgba(255,255,255,0) 60%),
+    rgba(0,0,0,.16);
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--card-fg, #144038);
+  opacity: .9;
+}
+.skill-card__title {
+  font-family: 'Fira Sans',sans-serif;
+  font-weight: 700;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  line-height: 1.05;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  color: var(--card-fg, #144038);
+}
+
+/* PROJECTS, hover reveal list */
+.projects-section { padding: 56px 0 60px; }
+.projects-stage {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8px 0 40px;
+  min-height: clamp(280px, 34vw, 430px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1vw, 12px);
+}
+.project-row {
+  position: relative;
+  z-index: 3;
+  display: block;
+  text-align: center;
+}
+.project-name {
+  font-family: 'Fira Sans',sans-serif;
+  font-weight: 700;
+  font-size: clamp(40px, 6vw, 96px);
+  line-height: 1.02;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  color: var(--c);
+  opacity: .3;
+  transition: opacity .35s var(--ease-out), color .35s var(--ease-out);
+}
+.project-row:hover .project-name { opacity: 1; color: var(--c); }
+/* floating tiles, 3 per project, spread around the active name */
+.project-tiles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.project-tile-group { position: absolute; inset: 0; }
+.project-row:hover ~ .project-tiles { z-index: 5; }
+.project-tile {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: clamp(135px, 15vw, 215px);
+  aspect-ratio: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(0,0,0,.24), 0 5px 14px rgba(0,0,0,.12);
+  opacity: 0;
+  transform:
+    translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px)))
+    scale(.86) rotate(var(--rot, -5deg));
+  transition: opacity .5s var(--ease), transform .9s cubic-bezier(.32, 1.85, .5, 1);
+}
+.project-tile img { width: 100%; height: 100%; object-fit: cover; }
+/* spread positions: left, mid/top, right */
+.project-tile--left  { --tx: -14vw; --ty:  2vw;  --rot: -7deg; }
+.project-tile--mid   { --tx:  0px;  --ty:  -9vw; --rot:  3deg; }
+.project-tile--right { --tx:  14vw; --ty:  3vw;  --rot:  7deg; }
+/* reveal each project's group of tiles on hover of its row, with stagger */
+#row-kova:hover  ~ .project-tiles .tile-kova .project-tile,
+#row-arbor:hover ~ .project-tiles .tile-arbor .project-tile,
+#row-verde:hover ~ .project-tiles .tile-verde .project-tile,
+#row-plio:hover  ~ .project-tiles .tile-plio .project-tile {
+  opacity: 1;
+  transform:
+    translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px)))
+    scale(1) rotate(var(--rot, 0deg));
+}
+#row-kova:hover  ~ .project-tiles .tile-kova .project-tile--mid,
+#row-arbor:hover ~ .project-tiles .tile-arbor .project-tile--mid,
+#row-verde:hover ~ .project-tiles .tile-verde .project-tile--mid,
+#row-plio:hover  ~ .project-tiles .tile-plio .project-tile--mid { transition-delay: .09s; }
+#row-kova:hover  ~ .project-tiles .tile-kova .project-tile--right,
+#row-arbor:hover ~ .project-tiles .tile-arbor .project-tile--right,
+#row-verde:hover ~ .project-tiles .tile-verde .project-tile--right,
+#row-plio:hover  ~ .project-tiles .tile-plio .project-tile--right { transition-delay: .18s; }
+
+/* NEWS / ELSEWHERE */
+.news-section { padding: 24px 0 60px; }
+.news-grid {
+  max-width: 860px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.news-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 30px 30px 26px;
+  border-radius: 18px;
+  background: var(--c);
+  color: var(--p);
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s var(--ease-out), background-color .65s var(--ease);
+}
+.news-card:hover { transform: translateY(-4px); }
+.news-card--accent { background: var(--s); color: var(--c); }
+.news-card__tag {
+  font-family: 'Fira Sans',sans-serif;
+  font-weight: 500;
+  font-size: .56rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  opacity: .65;
+}
+.news-card__label {
+  font-family: 'Fira Sans',sans-serif;
+  font-weight: 600;
+  font-size: clamp(22px, 2.6vw, 34px);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+}
+.news-card__cta {
+  margin-top: 6px;
+  font-family: 'Fira Sans',sans-serif;
+  font-weight: 500;
+  font-size: .62rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.news-card__cta::after { content: ' \2192'; }
+.news-card:first-child { grid-column: span 2; }
+
+/* TOOLS CAROUSEL */
+.stack-section { padding: 24px 0 80px; }
+.stack-outer {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 0;
+  border-top: 2px solid var(--c);
+  border-bottom: 2px solid var(--c);
+}
+.stack-fade {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+.stack-fade-left  { left: 0;  background: linear-gradient(to right, var(--p), transparent); }
+.stack-fade-right { right: 0; background: linear-gradient(to left,  var(--p), transparent); }
+.stack-track-wrap { overflow: hidden; }
+.stack-track {
+  display: flex; gap: 64px; width: max-content;
+  animation: scroll-left 36s linear infinite;
+  align-items: center;
+}
+.stack-track:hover { animation-play-state: paused; }
+@keyframes scroll-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+.stack-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--c);
+  white-space: nowrap;
+}
+.stack-item .tool-icon { display: flex; align-items: center; }
+.stack-item .tool-icon svg { display: block; flex-shrink: 0; }
+
+/* FOOTER (from homepage) */
+.footer { position: relative; overflow: hidden; }
+.footer * {
+  transition: background-color .65s var(--ease), color .65s var(--ease),
+              border-color .65s var(--ease), opacity .25s;
+}
+.footer__cap { height: 54px; background: var(--p); }
+.footer__body {
+  background: #d2d2d2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 24px;
+}
+.footer__contact {
+  font-size: 5vw;
+  white-space: nowrap;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+  line-height: .82;
+  text-align: center;
+  color: var(--c);
+  margin: 0; padding: 0;
+  transition: color .65s var(--ease);
+  will-change: font-size;
+  user-select: none;
+  pointer-events: none;
+}
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 32px;
+  text-align: center;
+}
+.footer__link {
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--c);
+  transition: color .22s var(--ease), opacity .22s var(--ease);
+}
+.footer__link:hover { color: var(--s); opacity: 1; }
+.footer__copy {
+  font-size: .48rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--c);
+  opacity: .4;
+  margin-top: 8px;
+}
+
+/* PICKER (from homepage) */
+/* PICKER */
+.picker { position: fixed; bottom: 22px; right: 22px; z-index: 200; width: 56px; height: 56px; }
+.picker-toggle {
+  position: absolute; bottom: 0; right: 0; z-index: 3;
+  width: 56px; height: 56px; border-radius: 50%; filter: drop-shadow(0 5px 14px rgba(0,0,0,.32));
+  background: #ffffff; border: 1px solid rgba(0,0,0,.08); padding: 0; cursor: pointer; color: var(--s); display: flex; align-items: center; justify-content: center;
+  transition: transform .35s var(--ease-out), color .65s var(--ease);
+}
+.picker-toggle:hover { transform: scale(1.08) rotate(10deg) }
+.swatch {
+  position: absolute; bottom: 15px; right: 15px;
+  width: 26px; height: 26px; border-radius: 50%;
+  cursor: pointer; border: 2px solid rgba(255,255,255,.7);
+  box-shadow: 0 4px 14px rgba(0,0,0,.22);
+  opacity: 0; z-index: 2;
+  transform: scale(.2);
+  transition: transform .5s var(--ease), opacity .35s var(--ease);
+  transition-delay: calc(var(--si, 0) * .05s);
+}
+.picker.open .swatch {
+  opacity: 1;
+  transform: translateX(calc((var(--si, 0) + 1) * -40px));
+}
+.swatch[data-theme="cream"]  { background: #c8ccbf }
+.swatch[data-theme="blue"]   { background: #0779ff }
+.swatch[data-theme="green"]  { background: #37af5d }
+.swatch[data-theme="purple"] { background: #db30f5 }
+.swatch[data-theme="mono"]   { background: #7c7c82 }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+  .whatido-cards { grid-template-columns: 1fr; }
+  .news-grid { grid-template-columns: 1fr; }
+  .news-card:first-child { grid-column: span 1; }
+  .project-tile { width: clamp(110px, 30vw, 160px); }
+  .project-tile--left  { --tx: -22vw; --ty:  5vw; }
+  .project-tile--mid   { --tx:   0px; --ty:-21vw; }
+  .project-tile--right { --tx:  22vw; --ty:  5vw; }
+}
+</style>
+<style>.picker{display:none!important}</style>
+<style id="hovergate">
+@media(max-width:1023px){
+  .project-name{opacity:1!important}
+  .project-row:hover .project-name{opacity:1!important}
+  .skill-card:hover{transform:none!important;box-shadow:none!important}
+  #row-kova:hover ~ .project-tiles .project-tile,#row-arbor:hover ~ .project-tiles .project-tile,#row-verde:hover ~ .project-tiles .project-tile,#row-plio:hover ~ .project-tiles .project-tile{opacity:0!important}
+}
+</style>
+<link id="topnav-css" rel="stylesheet" href="assets/site-nav.css?v=grey">
+<style id="a11y-fixes">
+:focus-visible{outline:2px solid var(--accent,#144038)!important;outline-offset:2px;border-radius:3px}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+@media print{
+  .topnav,.picker,.sectnav,.nav-btn,.hcs-dots,.back-link{display:none!important}
+  .hero{min-height:auto!important}
+}
+</style>
+<style id="a11y-skip">.skip-link{position:absolute;left:-9999px;top:0;z-index:1000;background:#144038;color:#fff;padding:10px 18px;border-radius:0 0 8px 0;font:600 14px/1 'Inter',sans-serif;text-decoration:none}.skip-link:focus{left:0}#main:focus{outline:none}</style>
+<style id="about-batch4">
+.about-prose{max-width:780px;margin:0 auto;padding:0 24px}
+.about-prose__lead{font-family:'Fira Sans',sans-serif;font-weight:600;font-size:clamp(20px,2.6vw,32px);line-height:1.25;letter-spacing:-.01em;color:var(--c);margin:0 0 28px}
+.about-prose p{font-family:'Fira Sans',sans-serif;font-weight:600;font-size:clamp(18px,2.2vw,28px);line-height:1.28;letter-spacing:-.01em;color:var(--c);opacity:1;margin:0 0 22px}
+.about-prose h3{font-family:'Fira Sans',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);opacity:.5;margin:34px 0 12px}
+.process{max-width:1000px;margin:0 auto;padding:0 24px 24px}
+.process-bar{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:760px;margin:0 auto}
+@media(max-width:760px){.process-bar{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.process-bar{grid-template-columns:1fr}}
+.process-step{background:var(--bg-2,#f7f4ef);border:1px solid var(--line-faint,#ece7dd);border-radius:16px;padding:22px 20px}
+.process-step__n{font-family:'Fira Sans',sans-serif;font-weight:700;font-size:13px;color:var(--s);letter-spacing:.04em;margin-bottom:10px}
+.process-step__h{font-family:'Fira Sans',sans-serif;font-weight:700;font-size:17px;color:var(--c);margin:0 0 6px}
+.process-step__p{font-size:13.5px;line-height:1.5;color:var(--c);opacity:.72;margin:0}
+.process__tools{max-width:760px;margin:22px auto 0;padding:0 24px;font-size:14px;line-height:1.6;color:var(--c);opacity:.72;text-align:center}
+/* projects: finning + onbuy hover reveal (mirror of kova/arbor/plio) */
+#row-finning:hover ~ .project-tiles .tile-finning .project-tile,
+#row-onbuy:hover ~ .project-tiles .tile-onbuy .project-tile{opacity:1;transform:translate(calc(-50% + var(--tx,0px)),calc(-50% + var(--ty,0px))) scale(1) rotate(var(--rot,0deg))}
+#row-finning:hover ~ .project-tiles .tile-finning .project-tile--mid,
+#row-onbuy:hover ~ .project-tiles .tile-onbuy .project-tile--mid{transition-delay:.09s}
+#row-finning:hover ~ .project-tiles .tile-finning .project-tile--right,
+#row-onbuy:hover ~ .project-tiles .tile-onbuy .project-tile--right{transition-delay:.18s}
+/* IN SHORT — reuses bio statement style + .bio-line scroll highlight, centred */
+.about-short{max-width:820px;margin:0 auto;text-align:center;padding:8px 24px 130px}
+.about-short__eyebrow{font:700 12px/1 'Fira Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--c);opacity:.42;margin:0 0 30px}
+</style>
+<style id="no-h-scroll">/* clip stray horizontal overflow (footer CONTACT text) without creating a scroll container, keeps position:sticky working */@supports (overflow-x: clip){html,body{overflow-x:clip}}</style>
+<link rel="stylesheet" href="assets/case-study.css?v=grey">
+<link rel="stylesheet" href="assets/sections.css?v=grey">
+<style id="about-updates">
+/* Projects: hover tiles for OLX. */
+#row-olx:hover ~ .project-tiles .tile-olx .project-tile{opacity:1;transform:translate(calc(-50% + var(--tx,0px)),calc(-50% + var(--ty,0px))) scale(1) rotate(var(--rot,0deg))}
+#row-olx:hover ~ .project-tiles .tile-olx .project-tile--mid{transition-delay:.09s}
+#row-olx:hover ~ .project-tiles .tile-olx .project-tile--right{transition-delay:.18s}
+@media(max-width:760px){#row-olx:hover ~ .project-tiles .project-tile{opacity:0!important}}
+/* Outside of work: two full-width rows sliding in opposite directions. */
+.outside-section{overflow:hidden;padding:0;width:100vw;margin-left:calc(50% - 50vw)}
+.outside__row + .outside__row{margin-top:12px}
+.outside__track{display:flex;width:max-content;animation:outside-slide 150s linear infinite}
+.outside__row.is-reverse .outside__track{animation-direction:reverse}
+.outside__row:hover .outside__track{animation-play-state:paused}
+.outside__set{display:flex;gap:12px;padding:0 12px 0 0;margin:0;list-style:none}
+.outside__item{flex:none;width:clamp(200px,24vw,380px);aspect-ratio:1;overflow:hidden;border-radius:18px;background:color-mix(in srgb,var(--c) 7%,var(--p))}
+.outside__item img{width:100%;height:100%;object-fit:cover;display:block}
+.outside__item--empty{display:flex;align-items:center;justify-content:center}
+.outside__item--empty span{font-weight:600;color:var(--c);opacity:.35}
+@keyframes outside-slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.outside__track{animation:none}.outside__set[aria-hidden]{display:none}.outside__row{overflow-x:auto}}
+</style>
+<style id="about-more">
+/* What I Do: a little more room above. */
+.whatido-section { padding-top: clamp(56px, 7vw, 96px) !important; }
+/* Projects: bigger hover cards, spread wider. */
+.project-tile { width: clamp(170px, 19vw, 290px) !important; }
+.project-tile--left  { --tx: -32vw !important; --ty: -3vw !important; --rot: -7deg !important; }
+.project-tile--mid   { --tx: 31vw !important; --ty: -9vw !important; --rot: 5deg !important; }
+.project-tile--right { --tx: 29vw !important; --ty: 9vw !important; --rot: -4deg !important; }
+@media (max-width: 760px) {
+  .project-tile { width: clamp(110px, 30vw, 160px) !important; }
+  .project-tile--left { --tx: -22vw !important; --ty: 5vw !important; }
+  .project-tile--mid { --ty: -21vw !important; }
+  .project-tile--right { --tx: 22vw !important; --ty: 5vw !important; }
+}
+/* Recommendations: cards in the What I Do style, each its own colour; two on the first row, one centred below.
+   The round icon is a placeholder for each person's photo. */
+.recs-section { padding: clamp(64px, 8vw, 112px) clamp(20px, 6vw, 96px) clamp(48px, 6vw, 80px); }
+.recs-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 880px; margin: 0 auto; }
+.rec-card { flex: 0 1 432px; margin: 0; padding: 22px 24px 26px; border-radius: 18px; background: var(--card-bg); color: var(--card-fg); display: flex; flex-direction: column; gap: 18px; text-align: left; transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out); }
+.rec-card:hover { transform: scale(1.03) rotate(-1deg); box-shadow: 0 18px 44px rgba(0,0,0,.18); }
+.rec-card:nth-child(even):hover { transform: scale(1.03) rotate(1deg); }
+.rec-card__head { display: flex; align-items: center; gap: 16px; }
+.rec-card__photo { width: 68px; height: 68px; border-radius: 50%; overflow: hidden; }
+.rec-card__photo img { width: 100%; height: 100%; object-fit: cover; }
+.rec-card figcaption { display: flex; flex-direction: column; gap: 4px; }
+.rec-card cite { font-family: 'Fira Sans', sans-serif !important; font-style: normal; font-weight: 700; font-size: 1.15rem; line-height: 1.1; text-transform: uppercase; letter-spacing: -.01em; }
+.rec-card figcaption span { font-size: .85rem; opacity: .8; }
+.rec-card blockquote { margin: 0; font-size: 15.5px; line-height: 1.6; font-weight: 500; }
+@media (max-width: 860px) { .rec-card { flex-basis: 100%; } }
+@media (hover: none) { .rec-card:hover { transform: none; box-shadow: none; } }
+
+/* Experience: a timeline whose line fills with the brand orange as you scroll. */
+.exp-section { padding: clamp(64px, 8vw, 112px) clamp(20px, 6vw, 96px) clamp(80px, 10vw, 140px); }
+.timeline { --tl-line: color-mix(in srgb, var(--c) 14%, transparent); position: relative; max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.timeline::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: 2px; background: linear-gradient(to bottom, var(--brand, #c8ccbf) var(--tl-progress, 0%), var(--tl-line) var(--tl-progress, 0%)); pointer-events: none; }
+.tl-item { width: 47%; position: relative; }
+.tl-left { align-self: flex-start; }
+.tl-right { align-self: flex-end; }
+.tl-item::before { content: ''; position: absolute; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; border-radius: 50%; background: var(--p); border: 2px solid var(--tl-line); z-index: 2; transition: border-color .4s, box-shadow .4s, background-color .4s; }
+.tl-left::before { left: auto; right: calc(-3/47 * 100% - 7px); }
+.tl-right::before { left: calc(-3/47 * 100% - 7px); }
+.tl-item.tl-visible::before { border-color: var(--brand, #c8ccbf); background: var(--brand, #c8ccbf); box-shadow: 0 0 0 5px color-mix(in srgb, var(--brand, #c8ccbf) 20%, transparent); }
+.tl-card { position: relative; overflow: hidden; padding: 22px 24px 24px; border-radius: 18px; background: var(--card-bg); color: var(--card-fg); transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out); }
+.tl-card:hover { transform: scale(1.03) rotate(-1deg); box-shadow: 0 18px 44px rgba(0,0,0,.18); }
+.tl-right .tl-card:hover { transform: scale(1.03) rotate(1deg); }
+.tl-period { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--card-fg); opacity: .75; margin: 0 0 14px; }
+.tl-head { display: flex; align-items: center; gap: 16px; margin: 0 0 14px; }
+.tl-thumb { width: 68px; height: 68px; font-family: 'Fira Sans', sans-serif !important; font-weight: 800; font-size: 1.15rem !important; letter-spacing: -.01em; color: var(--card-fg) !important; }
+.tl-company { font-family: 'Fira Sans', sans-serif !important; font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -.01em; text-transform: uppercase; color: var(--card-fg); margin: 0 0 4px; }
+.tl-role { font-size: .9rem; color: var(--card-fg); opacity: .85; margin: 0; }
+.tl-desc { font-size: .95rem; line-height: 1.6; color: var(--card-fg); margin: 0; }
+/* Company logos in the experience cards, one colour: the card's own text colour. */
+.tl-logo { display: block; width: 70%; height: 70%; background: var(--card-fg); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.tl-thumb--evora .tl-logo { width: 62%; height: 62%; }
+.tl-thumb--onbuy .tl-logo { width: 80%; }
+.tl-thumb--finning { width: 128px; }
+.tl-thumb--olx { width: 112px; }
+.tl-thumb--olx .tl-logo { width: 82%; }
+.tl-thumb--finning .tl-logo { width: 84%; }
+/* Dates sit on the other side of the line and appear as the line reaches each dot. Nothing bold in the cards but the company. */
+.tl-date { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: .8rem; font-weight: 400 !important; letter-spacing: .1em; text-transform: uppercase; color: var(--c); opacity: 0; transition: opacity .45s var(--ease-out), transform .45s var(--ease-out); }
+.tl-left .tl-date { left: calc(53 / 47 * 100% + 18px); transform: translate(-8px, -50%); }
+.tl-right .tl-date { right: calc(53 / 47 * 100% + 18px); transform: translate(8px, -50%); }
+.tl-item.tl-visible .tl-date { opacity: .7; transform: translate(0, -50%); }
+.tl-role, .tl-desc { font-weight: 400 !important; }
+@media (max-width: 860px) {
+  .tl-date, .tl-left .tl-date, .tl-right .tl-date { position: static; transform: none; display: block; margin: 0 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .tl-date { transition: none; } }
+@media (hover: none) { .tl-card:hover { transform: none; box-shadow: none; } }
+.tl-item { opacity: 0; transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+.tl-left { transform: translateX(-20px); }
+.tl-right { transform: translateX(20px); }
+.tl-item.tl-in { opacity: 1; transform: none; }
+@media (max-width: 860px) {
+  .timeline::before { left: 7px; transform: none; }
+  .tl-item, .tl-left, .tl-right { width: auto; align-self: stretch; padding-left: 36px; }
+  .tl-left::before, .tl-right::before { left: 1px; right: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .tl-item { opacity: 1; transform: none; transition: none; } }
+</style>
+<link rel="stylesheet" href="assets/work.css?v=grey">
+<link rel="stylesheet" href="assets/glass-nav.css?v=grey">
+</head>
+<body class="fade">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="topnav" id="topnav">
+  <div class="topnav__links">
+    <a class="topnav__link" href="index.html">Home</a>
+    <a class="topnav__link" href="about.html">About</a>
+    <a class="topnav__link" href="work.html">Work</a>
+  </div>
+  <div class="topnav__links topnav__links--solo">
+    <a class="topnav__link" href="vault/">Vault</a>
+  </div>
+  <button class="topnav__burger" id="topnavBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="topnav__mobile" id="topnavMobile">
+  <a class="topnav__mlink" href="index.html">Home</a>
+  <a class="topnav__mlink" href="about.html">About</a>
+  <a class="topnav__mlink" href="vault/">Vault</a>
+  <a class="topnav__mlink" href="work.html">Work</a>
+</div>
+
+<a class="nav-btn" href="index.html" aria-label="Home">HOME</a>
+
+<div class="page">
+
+  <!-- HERO -->
+  <main id="main" tabindex="-1">
+<section class="about-hero">
+    <h2 class="section-head__title about-hero__eyebrow">Work</h2>
+    <h1 class="about-hero__statement">
+      <span class="bio-line active">Case studies in B2B SaaS, <span style="white-space:nowrap">e-commerce</span> and AI.</span>
+    </h1>
+  </section>
+
+  <section class="wk-section" aria-label="Case studies">
+    <div class="wk-filters" role="group" aria-label="Filter by type"><button class="wk-filter" type="button" data-ind="all" aria-pressed="true">All</button><button class="wk-filter" type="button" data-ind="saas" aria-pressed="false">B2B SaaS</button><button class="wk-filter" type="button" data-ind="ecommerce" aria-pressed="false">E-commerce</button><button class="wk-filter" type="button" data-ind="ai" aria-pressed="false">AI</button></div>
+    <div class="wk-grid">
+      <a class="wk-card wk-span-7" href="olx/olx.html" data-ind="saas"><img src="assets/home-projects/olx.webp" alt="Cars lined up outside a dealership." loading="lazy" decoding="async"><span class="wk-card__scrim" aria-hidden="true"></span><span class="wk-card__top"><span class="wk-chip">B2B SaaS</span><span class="wk-chip wk-chip--year">2026</span></span><span class="wk-card__bottom"><span class="wk-card__client">OLX</span><h3 class="wk-card__title">Account Permissions</h3><span class="wk-card__desc">Who can do what in which account, and what happens to people when an account changes, on an automotive marketplace.</span></span></a>
+      <a class="wk-card wk-span-5" href="assistant/assistant.html" data-ind="ai"><img src="assets/home-projects/ai-assistant.webp" alt="A phone showing an assistant chat with a photo of a car." loading="lazy" decoding="async"><span class="wk-card__scrim" aria-hidden="true"></span><span class="wk-card__top"><span class="wk-chip">AI</span><span class="wk-chip wk-chip--year">2026</span></span><span class="wk-card__bottom"><span class="wk-card__client">OLX</span><h3 class="wk-card__title">AI Assistant</h3><span class="wk-card__desc">How a dealer tool&#x27;s AI assistant answers: facts that fit the chat, actions with the right friction, and failures that say what happened.</span></span></a>
+      <a class="wk-card wk-span-5" href="analytics-reporting/analytics-reporting.html" data-ind="saas"><img src="assets/home-projects/esg-analytics-reporting.webp" alt="Glass office towers seen from street level." loading="lazy" decoding="async"><span class="wk-card__scrim" aria-hidden="true"></span><span class="wk-card__top"><span class="wk-chip">B2B SaaS</span><span class="wk-chip wk-chip--year">2023–25</span></span><span class="wk-card__bottom"><span class="wk-card__client">Evora Global</span><h3 class="wk-card__title">Analytics and Reporting</h3><span class="wk-card__desc">Portfolio data turned into answers fund managers could trust, and reports they could sign off inside the product.</span></span></a>
+      <a class="wk-card wk-span-7" href="data-model/data-model.html" data-ind="saas"><img src="assets/home-projects/portfolio-data-model.webp" alt="An office building with solar panels on the roof." loading="lazy" decoding="async"><span class="wk-card__scrim" aria-hidden="true"></span><span class="wk-card__top"><span class="wk-chip">B2B SaaS</span><span class="wk-chip wk-chip--year">2022–23</span></span><span class="wk-card__bottom"><span class="wk-card__client">Evora Global</span><h3 class="wk-card__title">Restructuring Data Model</h3><span class="wk-card__desc">The data model of an ESG analytics platform, rebuilt from the data foundation to onboarding and the interface.</span></span></a>
+      <a class="wk-card wk-span-7" href="finning/finning.html" data-ind="ecommerce"><img src="assets/home-projects/finning.webp" alt="An excavator in a quarry." loading="lazy" decoding="async"><span class="wk-card__scrim" aria-hidden="true"></span><span class="wk-card__top"><span class="wk-chip">E-commerce</span><span class="wk-chip wk-chip--year">2021–22</span></span><span class="wk-card__bottom"><span class="wk-card__client">Finning</span><h3 class="wk-card__title">Finance Calculator</h3><span class="wk-card__desc">A self-serve machine catalogue and finance calculator, so buyers can price a machine before they talk to sales.</span></span></a>
+      <a class="wk-card wk-span-5" href="onbuy/onbuy.html" data-ind="ecommerce"><img src="assets/home-projects/marketplace-checkout.webp" alt="Parcels left on a doorstep." loading="lazy" decoding="async"><span class="wk-card__scrim" aria-hidden="true"></span><span class="wk-card__top"><span class="wk-chip">E-commerce</span><span class="wk-chip wk-chip--year">2022</span></span><span class="wk-card__bottom"><span class="wk-card__client">OnBuy</span><h3 class="wk-card__title">Marketplace Checkout</h3><span class="wk-card__desc">Checkout and product discovery for a UK marketplace, rebuilt around the trust buyers needed before they paid.</span></span></a>
+    </div>
+  </section>
+
+</div><!-- /page -->
+
+<!-- FOOTER -->
+</main>
+<footer class="footer" id="contact" style="scroll-margin-top:72px">
+  <div class="footer__cap"></div>
+  <div class="footer__body" id="footerBody">
+    <p class="footer__contact">CONTACT</p>
+    <div class="footer__links">
+      <a class="footer__link" href="mailto:thomascmbanefo@gmail.com">thomascmbanefo@gmail.com</a>
+      <a class="footer__link" href="https://linkedin.com/in/thomas-mbanefo" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="footer__copy">&copy; 2026 Thomas Mbanefo. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- PICKER -->
+<div class="picker" id="picker">
+  <button class="picker-toggle" id="pickerToggle" aria-label="Change theme"><svg class="picker-ico" viewBox="0 0 512 512" aria-hidden="true" style="width:100%;height:100%;display:block;overflow:visible"><path fill="currentColor" fill-rule="evenodd" d="M13 258a172 172 0 1 0 344 0 172 172 0 1 0-344 0ZM110 180a30 30 0 1 0 60 0 30 30 0 1 0-60 0Zm105-15a30 30 0 1 0 60 0 30 30 0 1 0-60 0ZM100 300a32 32 0 1 0 64 0 32 32 0 1 0-64 0Z"/><path fill="currentColor" d="M470 46C452 40 432 54 416 78c-10 14-24 23-40 27-23 5-37 23-37 45 0 25 20 45 45 45 29 0 54-25 68-62 13-33 35-82 18-87Z"/><path fill="currentColor" d="M356 206c12 14 30 24 50 25-6 69-34 174-74 221-12 14-27 8-25-16 5-76 23-166 49-230Z"/></svg></button>
+  <div class="swatch" data-theme="cream"  data-p="#ffffff" data-s="#c8ccbf" data-c="#144038"></div>
+  <div class="swatch" data-theme="green"  data-p="#37af5d" data-s="#005319" data-c="#c6ff00"></div>
+  <div class="swatch" data-theme="purple" data-p="#3c0350" data-s="#db30f5" data-c="#fce9ff"></div>
+</div>
+
+<script>
+window.addEventListener('DOMContentLoaded', () => { requestAnimationFrame(() => document.body.classList.remove('fade')); });
+/* PICKER + persistence */
+const picker = document.getElementById('picker');
+document.getElementById('pickerToggle').addEventListener('click', () =>
+  picker.classList.toggle('open')
+);
+function tmThemeName(){ try { const t = JSON.parse(localStorage.getItem('tm_theme')); if (t && t.name) return t.name; } catch(e){} return 'cream'; }
+function tmSyncSwatches(name){
+  let vi = 0;
+  document.querySelectorAll('.swatch').forEach(s => {
+    if (s.dataset.theme === name) { s.style.display = 'none'; }
+    else { s.style.display = ''; s.style.setProperty('--si', vi++); }
+  });
+}
+tmSyncSwatches(tmThemeName());
+document.querySelectorAll('.swatch').forEach(sw => {
+  sw.addEventListener('click', () => {
+    const r = document.documentElement.style;
+    const theme = { p: sw.dataset.p, s: sw.dataset.s, c: sw.dataset.c, name: sw.dataset.theme };
+    r.setProperty('--p', theme.p);
+    r.setProperty('--s',(!theme.name||theme.name==='cream')?'#c8ccbf':theme.s);
+    r.setProperty('--c',(!theme.name||theme.name==='cream')?'#144038':theme.c);
+    try { localStorage.setItem('tm_theme', JSON.stringify(theme)); } catch(e) {}
+    tmSyncSwatches(theme.name);
+  });
+});
+</script>
+<script id="topnav-js" src="assets/site-nav.js?v=grey" defer></script>
+<script src="assets/particles.js?v=grey" defer></script>
+<script src="assets/work.js?v=grey" defer></script>
+<script src="assets/footer.js?v=grey" defer></script>
+</body>
+</html>

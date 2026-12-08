@@ -18,6 +18,15 @@
     a.addEventListener('blur',function(){ dd.removeAttribute('data-hover'); });
   }); }
   document.addEventListener('click',function(){ if(work){work.classList.remove('open');wbtn&&wbtn.setAttribute('aria-expanded','false');} });
+  // the current page's link is filled in; on a case study, Projects is
+  var here=location.pathname.replace(/index\.html$/,'');
+  [].forEach.call(document.querySelectorAll('.topnav__link,.topnav__mlink'),function(a){
+    var p=new URL(a.getAttribute('href'),location.href).pathname.replace(/index\.html$/,'');
+    if(p===here) a.setAttribute('aria-current','page');
+  });
+  // on a case study, the Work link is the current page
+  if(document.querySelector('article.cs')) [].forEach.call(document.querySelectorAll('.topnav__link,.topnav__mlink'),function(a){ if(/work\.html$/.test(a.getAttribute('href'))) a.setAttribute('aria-current','page'); });
+  if(work && dd && [].some.call(dd.querySelectorAll('a'),function(a){return new URL(a.getAttribute('href'),location.href).pathname===location.pathname;})) work.classList.add('is-current');
   var burger=document.getElementById('topnavBurger'), mob=document.getElementById('topnavMobile');
   if(burger&&mob){ burger.addEventListener('click',function(){ var o=mob.classList.toggle('open'); burger.classList.toggle('active',o); }); }
   // mobile and tablet menu: Work opens the project list

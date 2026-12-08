@@ -1,0 +1,90 @@
+[
+  {
+    "id": "mama_ngozi",
+    "name": "Mama Ngozi",
+    "ageBand": "elder",
+    "gender": "f",
+    "occupation": "none",
+    "hasSpouse": true,
+    "hasChildren": true,
+    "zone": "family_compound",
+    "why": "elder woman, married, grown children — can ask/answer Di gị/Di m, Kedụ maka ụmụaka, full greeting chain"
+  },
+  {
+    "id": "papa_emeka",
+    "name": "Papa Emeka",
+    "ageBand": "elder",
+    "gender": "m",
+    "occupation": "none",
+    "hasSpouse": true,
+    "hasChildren": true,
+    "zone": "family_compound",
+    "why": "elder man, married, grown children — Nwunye gị/Nwunye m, Kedụ maka ụmụaka, full greeting chain"
+  },
+  {
+    "id": "chika",
+    "name": "Chika",
+    "ageBand": "adult",
+    "gender": "f",
+    "occupation": "work",
+    "hasSpouse": true,
+    "hasChildren": false,
+    "zone": "market",
+    "why": "working married woman, no kids yet — Di gị/Di m + all work phrases, NOT ụmụaka phrases"
+  },
+  {
+    "id": "obinna",
+    "name": "Obinna",
+    "ageBand": "adult",
+    "gender": "m",
+    "occupation": "work",
+    "hasSpouse": true,
+    "hasChildren": true,
+    "zone": "workplace",
+    "why": "working married father — Nwunye gị/Nwunye m + Kedụ maka ụmụaka + full work frame, the 'does everything' NPC"
+  },
+  {
+    "id": "amara",
+    "name": "Amara",
+    "ageBand": "adult",
+    "gender": "f",
+    "occupation": "work",
+    "hasSpouse": false,
+    "hasChildren": false,
+    "zone": "market",
+    "why": "unmarried working woman — greetings, Ana m/Aga m frames, work phrases, explicitly SKIPS husband/children questions (tests that the gating actually withholds phrases, not just adds them)"
+  },
+  {
+    "id": "kelechi",
+    "name": "Kelechi",
+    "ageBand": "student",
+    "gender": "m",
+    "occupation": "school",
+    "hasSpouse": false,
+    "hasChildren": false,
+    "zone": "school",
+    "why": "schoolboy — ụlọ akwụkwọ phrases, greetings, Ana m frame (eating/playing), no work/spouse content"
+  },
+  {
+    "id": "ijeoma",
+    "name": "Ijeoma",
+    "ageBand": "student",
+    "gender": "f",
+    "occupation": "university",
+    "hasSpouse": false,
+    "hasChildren": false,
+    "zone": "university",
+    "why": "university student — Mahadum phrases, greetings, Aga m frame (future plans), no work/spouse content"
+  },
+  {
+    "id": "nnamdi",
+    "name": "Nnamdi",
+    "ageBand": "adult",
+    "gender": "m",
+    "occupation": "none",
+    "hasSpouse": false,
+    "hasChildren": true,
+    "zone": "family_compound",
+    "why": "single father — Kedụ maka ụmụaka fires, Nwunye gị/Nwunye m does NOT (deliberately tests that hasSpouse and hasChildren gate independently, not as a pair)"
+  }
+]

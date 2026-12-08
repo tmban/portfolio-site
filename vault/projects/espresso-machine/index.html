@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Espresso Machine</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0A'/%3E%3Cpath d='M16 6 24 11 24 21 16 26 8 21 8 11Z' fill='none' stroke='%23C8CCBF' stroke-width='2'/%3E%3Cpath d='M16 16 24 11M16 16 8 11M16 16 16 26' stroke='%23C8CCBF' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0A0A0A;--charcoal:#211C17;--ink-soft:#6B6459;--cream:#F2E9D8;
+        --primary:#C8CCBF;--ease-vv:cubic-bezier(.22,1,.36,1);}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#08080a}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #app{position:relative;width:100%;height:100%;background:#08080a}
+  #app.r169{width:min(100%,calc(100vh*16/9));height:min(100%,calc(100vw*9/16))}
+  #app.r11 {width:min(100%,100vh);height:min(100%,100vw)}
+  #app.r916{width:min(100%,calc(100vh*9/16));height:min(100%,calc(100vw*16/9))}
+  canvas{display:block}
+
+  .ui{transition:opacity .5s var(--ease-vv)}
+  body.clean .ui{opacity:0;pointer-events:none}
+
+  #head{position:fixed;top:26px;left:30px;z-index:10;user-select:none;pointer-events:none}
+  #head .eyebrow{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.30em;
+                 color:var(--ink-soft);margin-bottom:9px}
+  #head h1{margin:0;font-family:Anton,sans-serif;font-size:clamp(22px,3.2vw,40px);letter-spacing:.08em;
+           color:var(--cream);line-height:.95;text-shadow:0 2px 34px rgba(0,0,0,.8)}
+  #head .sub{margin-top:10px;font-family:Inter,sans-serif;font-size:11.5px;color:#8E857A;
+             max-width:300px;line-height:1.6}
+
+  #panel{position:fixed;top:26px;right:26px;width:220px;z-index:10;
+         background:rgba(10,10,12,.62);backdrop-filter:blur(12px);
+         border:1px solid rgba(242,233,216,.10);border-radius:10px;padding:14px;user-select:none;
+         max-height:calc(100vh - 52px);overflow-y:auto}
+  .grp{margin-bottom:13px}.grp:last-child{margin-bottom:0}
+  .lbl{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.22em;
+       color:var(--ink-soft);margin-bottom:7px}
+  .row{display:flex;gap:5px;flex-wrap:wrap}
+  button.tg{flex:1 1 auto;font-family:Inter,sans-serif;font-weight:600;font-size:9.5px;
+    letter-spacing:.05em;padding:7px 5px;border-radius:5px;cursor:pointer;background:transparent;
+    color:var(--cream);border:1px solid rgba(242,233,216,.16);
+    transition:background .2s var(--ease-vv),border-color .2s var(--ease-vv);min-height:28px}
+  button.tg:hover{border-color:rgba(242,233,216,.42)}
+  button.tg.on{background:var(--primary);color:var(--ink);border-color:var(--primary)}
+  .sl{width:100%;-webkit-appearance:none;appearance:none;height:3px;border-radius:2px;
+      background:rgba(242,233,216,.16);outline:none}
+  .sl::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;
+      background:var(--primary);cursor:pointer}
+  .sl::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;
+      background:var(--primary);cursor:pointer}
+  .val{float:right;font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--cream)}
+
+  #stats{position:fixed;bottom:24px;right:26px;z-index:10;text-align:right;
+         font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.10em;
+         color:var(--ink-soft);line-height:1.9;user-select:none}
+  #stats b{color:var(--cream);font-weight:400}
+  #hint{position:fixed;bottom:24px;left:30px;z-index:10;font-family:Inter,sans-serif;
+        font-size:10.5px;color:var(--ink-soft);user-select:none;max-width:52vw}
+
+  #loader{position:fixed;inset:0;background:#08080a;z-index:100;display:flex;flex-direction:column;
+          align-items:center;justify-content:center;gap:22px;transition:opacity 1.0s var(--ease-vv)}
+  #loader.done{opacity:0;pointer-events:none}
+  .cw{width:48px;height:48px;perspective:340px}
+  .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;
+        animation:spin 2.6s var(--ease-vv) infinite}
+  .cube div{position:absolute;inset:0;border-radius:5px}
+  .f1{background:var(--primary);transform:rotateY(0) translateZ(24px)}
+  .f2{background:#d9451f;transform:rotateY(90deg) translateZ(24px)}
+  .f3{background:var(--charcoal);transform:rotateY(180deg) translateZ(24px)}
+  .f4{background:#b83a1a;transform:rotateY(-90deg) translateZ(24px)}
+  .f5{background:var(--cream);transform:rotateX(90deg) translateZ(24px)}
+  .f6{background:var(--charcoal);transform:rotateX(-90deg) translateZ(24px)}
+  @keyframes spin{0%{transform:rotateX(-20deg) rotateY(0)}100%{transform:rotateX(-20deg) rotateY(360deg)}}
+  #loader p{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.30em;
+            color:#3E3A34;margin:0}
+
+  #err{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);color:#ff6b6b;
+       font-family:'JetBrains Mono',monospace;font-size:11px;max-width:82%;text-align:left;
+       display:none;z-index:200;white-space:pre-wrap;line-height:1.6}
+
+  /* Clean mode hides everything with class .ui - including the button that turned
+     it on. Without a way back that is a one-way trap, and on touch there is no
+     [C] key to escape with. This chip is deliberately NOT .ui. */
+  #restore{position:fixed;top:26px;right:26px;z-index:11;display:none;
+    font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;
+    padding:9px 13px;border-radius:5px;cursor:pointer;min-height:44px;
+    background:rgba(10,10,12,.55);backdrop-filter:blur(12px);
+    border:1px solid rgba(242,233,216,.14);color:var(--ink-soft);
+    transition:color .2s var(--ease-vv),border-color .2s var(--ease-vv)}
+  #restore:hover{color:var(--cream);border-color:rgba(242,233,216,.42)}
+  body.clean #restore{display:block}
+
+  body.shoot .ui,body.shoot #loader,body.shoot #err,body.shoot #restore{display:none!important}
+  @media (max-width:820px){
+    #panel{top:auto;bottom:64px;right:10px;left:10px;width:auto;max-height:40vh}
+    #head{top:14px;left:16px}#head .sub{display:none}
+    #stats{bottom:auto;top:14px;right:16px}#hint{display:none}
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div id="stage"><div id="app" class="r169"></div></div>
+
+<div id="head" class="ui">
+  <h1>ESPRESSO MACHINE</h1>
+  <div class="sub">Every surface is generated in code. No imported meshes, no texture files.
+    Drag to orbit, click the portafilter to lock it, then pull a shot.</div>
+</div>
+
+<div id="panel" class="ui">
+  <div class="grp"><div class="lbl">VIEW</div>
+    <div class="row" id="shotRow"></div></div>
+  <div class="grp"><div class="lbl">PORTAFILTER <span class="val" id="vLock">OUT</span></div>
+    <div class="row">
+      <button class="tg" id="bSeat">SEAT</button>
+      <button class="tg" id="bLock">LOCK</button>
+      <button class="tg" id="bOut">REMOVE</button>
+    </div></div>
+  <div class="grp"><div class="lbl">BREW <span class="val" id="vBrew">IDLE</span></div>
+    <div class="row">
+      <button class="tg" id="bBrew">PULL SHOT</button>
+      <button class="tg" id="bStop">STOP</button>
+    </div></div>
+  <div class="grp"><div class="lbl">STEAM WAND</div>
+    <div class="row">
+      <button class="tg" id="bSteam">STEAM</button>
+    </div>
+    <div class="lbl" style="margin-top:9px">SWING <span class="val" id="vYaw">0&deg;</span></div>
+    <input class="sl" id="sYaw" type="range" min="-0.9" max="0.5" step="0.01" value="0">
+    <div class="lbl" style="margin-top:7px">TILT <span class="val" id="vTilt">0&deg;</span></div>
+    <input class="sl" id="sTilt" type="range" min="-0.5" max="0.35" step="0.01" value="0">
+  </div>
+  <div class="grp"><div class="lbl">PARTS</div>
+    <div class="row">
+      <button class="tg" id="bHopper">HOPPER</button>
+      <button class="tg" id="bTank">TANK</button>
+      <button class="tg" id="bTray">TRAY</button>
+    </div></div>
+  <div class="grp"><div class="lbl">GRIND SIZE <span class="val" id="vGrind">8</span></div>
+    <input class="sl" id="sGrind" type="range" min="1" max="16" step="1" value="8"></div>
+  <div class="grp"><div class="lbl">EXPOSURE <span class="val" id="vExposure">1.05</span></div>
+    <input class="sl" id="sExposure" type="range" min="0.4" max="1.8" step="0.01" value="1.05"></div>
+  <div class="grp"><div class="lbl">FRAMING</div>
+    <div class="row">
+      <button class="tg on" data-r="r169">16:9</button>
+      <button class="tg" data-r="r11">1:1</button>
+      <button class="tg" data-r="r916">9:16</button>
+    </div></div>
+  <div class="grp"><div class="lbl">QUALITY</div>
+    <div class="row">
+      <button class="tg" data-q="low">LOW</button>
+      <button class="tg" data-q="med">MED</button>
+      <button class="tg on" data-q="high">HIGH</button>
+    </div></div>
+  <div class="grp"><div class="lbl">DISPLAY</div>
+    <div class="row">
+      <button class="tg on" data-t="bloom">BLOOM</button>
+      <button class="tg on" data-t="idle">IDLE</button>
+      <button class="tg" data-t="clean">CLEAN</button>
+    </div></div>
+</div>
+
+<div hidden><b id="stTri"></b><b id="stCalls"></b><b id="stSize"></b><b id="stFps"></b></div>
+<div id="hint" class="ui">drag to orbit &middot; scroll to zoom &middot; click the portafilter to seat and lock it &middot; click the cup to pull a shot &middot; [1&ndash;5] views &middot; [C] clean</div>
+
+<button id="restore" title="Show the controls again">CONTROLS</button>
+
+<div id="loader"><div class="cw"><div class="cube">
+  <div class="f1"></div><div class="f2"></div><div class="f3"></div>
+  <div class="f4"></div><div class="f5"></div><div class="f6"></div></div></div>
+  <p id="loadSt">BUILDING</p></div>
+<div id="err"></div>
+
+<script type="module">
+  import('./src/main.js').catch((e) => {
+    const el = document.getElementById('err');
+    el.style.display = 'block';
+    // Opening this file directly is the one failure everybody hits, and the raw
+    // fetch error does not hint at the cause. Name it.
+    el.textContent = location.protocol === 'file:'
+      ? 'This page was opened over file://\n\n'
+        + 'Browsers refuse to fetch ES modules over file://, so src/main.js never loads.\n'
+        + 'It has to be served over HTTP:\n\n'
+        + '    npm run dev\n\n'
+        + 'then open  http://127.0.0.1:8131'
+      : 'main.js failed to load: ' + (e && e.message ? e.message : e)
+        + '\n\n' + (e && e.stack ? e.stack : '');
+    document.getElementById('loader').classList.add('done');
+    console.error(e);
+  });
+</script>
+</body>
+</html>

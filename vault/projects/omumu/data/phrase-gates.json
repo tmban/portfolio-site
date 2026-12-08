@@ -1,0 +1,405 @@
+{
+  "_provenance": {
+    "what": "Conversation-role overlay on npc-tag-draft.json. Joins to words.json and npc-tag-draft.json on the exact `igbo` string.",
+    "why": "npc-tag-draft.json records WHO may say a phrase. It does not record WHEN in a conversation, WHO speaks it, or WHICH line answers it. That is what this file adds. It is a separate file so the draft stays exactly as Nazzy and Thomas left it.",
+    "rule": "Nothing in this file invents Igbo. Every `igbo` value is an exact string already present in words.json. No sentence is assembled from parts anywhere in this build.",
+    "from": {
+      "lesson-data": "Stated in words.json notes or npc-tag-draft.json. Language fact.",
+      "roster-intent": "Derived from npc-roster.json's own `why` text, which states the gate the roster was designed to exercise. Not a language claim.",
+      "build": "A conversation-structure or plausibility decision made while building. Not a language claim. Change freely."
+    },
+    "blocked": "Entries with a `blocked` object are held out of generated dialogue entirely and shown in the journal in their own state. See CONCEPT.md open questions.",
+    "written": "2026-08-05"
+  },
+
+  "phrases": [
+    {
+      "igbo": "Ndewo",
+      "use": "dialogue", "role": "greeting", "stage": "opening", "speaker": "player",
+      "topic": "greet",
+      "answers": ["Kedụ ka ị mere"],
+      "timeOfDay": ["afternoon", "evening"],
+      "from": "lesson-data",
+      "why": "Its own gloss is 'good afternoon, good evening' and its note calls it the general daytime greeting, so it covers both."
+    },
+    {
+      "igbo": "Ịbọlachi",
+      "use": "dialogue", "role": "greeting", "stage": "opening", "speaker": "player",
+      "topic": "greet",
+      "answers": ["Kedụ ka ị mere"],
+      "timeOfDay": ["morning"],
+      "from": "lesson-data",
+      "why": "Glossed 'good morning'. Live now that the village has a real time of day; it was journal-only while there was no clock to justify it."
+    },
+    {
+      "igbo": "Kachifo",
+      "use": "dialogue", "role": "greeting", "stage": "opening", "speaker": "player",
+      "topic": "greet",
+      "answers": ["Kaobo"],
+      "timeOfDay": ["night"],
+      "from": "lesson-data",
+      "why": "Glossed 'good night, evening and night greeting'. Kaobo is recorded in the deck notes as the correct response to it, which makes this the one greeting in the deck with a confirmed reply."
+    },
+    {
+      "igbo": "Kaobo",
+      "use": "dialogue", "role": "reply", "stage": "opening", "speaker": "npc",
+      "topic": "greet",
+      "from": "lesson-data",
+      "why": "Reply to Kachifo, per its own note. The only greeting pairing the deck actually states."
+    },
+    {
+      "igbo": "Ka ọ bọọ",
+      "use": "vocab", "role": "greeting", "stage": "closing",
+      "from": "build",
+      "why": "Glossed 'may it dawn'. Which greeting it answers is not recorded, so it is not paired with anything."
+    },
+
+    {
+      "igbo": "Kedụ ka ị mere",
+      "use": "dialogue", "role": "prompt", "stage": "opening", "speaker": "npc",
+      "topic": "howareyou",
+      "answers": ["Adị m mma"],
+      "from": "lesson-data",
+      "why": "The opening question of the chain, answered by Adị m mma throughout the lesson data."
+    },
+    {
+      "igbo": "Adị m mma",
+      "use": "dialogue", "role": "reply", "stage": "opening", "speaker": "either",
+      "topic": "howareyou",
+      "from": "lesson-data"
+    },
+    {
+      "igbo": "Kee kwanụ?",
+      "use": "dialogue", "role": "prompt", "stage": "opening", "speaker": "player",
+      "topic": "howareyou",
+      "answers": ["Adị m mma"],
+      "from": "lesson-data",
+      "why": "Stage confirmed opening-only by Nazzy, 2026-08-05, and recorded in npc-tag-draft.json. Its note also separates it from Nke gị kwanụ?: this one asks about the person, that one about their thing."
+    },
+    {
+      "igbo": "Gị kwanụ?",
+      "use": "vocab", "role": "prompt",
+      "from": "build",
+      "why": "A third 'and you?' with no stage tag. Kee kwanụ? and Gịnwa kwanụ? were both confirmed stage-locked and explicitly cannot be swapped, so an untagged sibling is not safe to place in a conversation. Journal-only until it gets the same answer they got.",
+      "openQuestion": "Which stage does Gị kwanụ? belong to, and how does it differ from Kee kwanụ? and Nke gị kwanụ??"
+    },
+    {
+      "igbo": "Nke gị kwanụ?",
+      "use": "vocab", "role": "prompt", "stage": "mid",
+      "from": "build",
+      "why": "Its note says it is asked back after you have answered, and that it asks about their THING rather than about them. In this conversation the NPC is the one answering, so the natural speaker of this line is the NPC asking the player back - and CONCEPT.md's v1 player-profile decision says NPCs do not ask about the player's own life yet. Journal-only until the v2 player profile exists, at which point it becomes an NPC line."
+    },
+
+    {
+      "igbo": "Kee maka ezinaụlọ gị?",
+      "use": "dialogue", "role": "prompt", "stage": "mid", "speaker": "player",
+      "topic": "household",
+      "answers": ["Ezinaụlọ m dị mma", "Ha dị mma"],
+      "from": "lesson-data"
+    },
+    {
+      "igbo": "Ezinaụlọ m dị mma",
+      "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc",
+      "topic": "household",
+      "from": "lesson-data"
+    },
+    {
+      "igbo": "Ha dị mma",
+      "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc",
+      "topic": "household",
+      "from": "lesson-data"
+    },
+
+    {
+      "igbo": "Mama kwanụ?",
+      "use": "dialogue", "role": "prompt", "stage": "mid", "speaker": "player",
+      "topic": "parents",
+      "answers": ["Mama dị mma"],
+      "ageBandExclude": ["elder"],
+      "from": "build",
+      "why": "Asking an elder in their own compound after their mother reads wrong in the way the would-a-human-actually-do-this pass is meant to catch. This is a plausibility call about the game, not a claim about the language. Delete ageBandExclude to turn it off."
+    },
+    {
+      "igbo": "Mama dị mma",
+      "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc",
+      "topic": "parents",
+      "from": "lesson-data"
+    },
+    {
+      "igbo": "Mama na papa kwanụ?",
+      "use": "dialogue", "role": "prompt", "stage": "mid", "speaker": "player",
+      "topic": "parents",
+      "answers": ["Mama na papa dị mma", "Ha dị mma"],
+      "ageBandExclude": ["elder"],
+      "from": "build",
+      "why": "Same plausibility call as Mama kwanụ?."
+    },
+    {
+      "igbo": "Mama na papa dị mma",
+      "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc",
+      "topic": "parents",
+      "from": "lesson-data"
+    },
+
+    {
+      "igbo": "Di gị kwanụ?",
+      "use": "dialogue", "role": "prompt", "stage": "mid", "speaker": "player",
+      "topic": "spouse",
+      "answers": ["Di m dị mma"],
+      "hasSpouseReq": true,
+      "from": "roster-intent",
+      "why": "genderReq f comes from npc-tag-draft.json. hasSpouseReq is added here because npc-roster.json states the gate it was built to exercise: Amara 'explicitly SKIPS husband/children questions', and the roster calls that the proof the gate withholds rather than only grants. Asking an unmarried woman after her husband is not a language error, it is a wrong question."
+    },
+    {
+      "igbo": "Di m dị mma",
+      "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc",
+      "topic": "spouse", "hasSpouseReq": true,
+      "from": "roster-intent"
+    },
+    {
+      "igbo": "Nwunye gị kwanụ?",
+      "use": "dialogue", "role": "prompt", "stage": "mid", "speaker": "player",
+      "topic": "spouse",
+      "answers": ["Nwunye m dị mma"],
+      "hasSpouseReq": true,
+      "from": "roster-intent",
+      "why": "Mirror of Di gị kwanụ?. npc-roster.json names Nnamdi as the test that hasSpouse and hasChildren gate independently: his children questions must fire and his wife questions must not."
+    },
+    {
+      "igbo": "Nwunye m dị mma",
+      "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc",
+      "topic": "spouse", "hasSpouseReq": true,
+      "from": "roster-intent"
+    },
+
+    {
+      "igbo": "Kedụ maka ụmụaka?",
+      "use": "dialogue", "role": "prompt", "stage": "mid", "speaker": "player",
+      "topic": "children",
+      "answers": ["Ụmụaka dị mma"],
+      "from": "lesson-data",
+      "why": "hasChildrenReq is already on this entry in npc-tag-draft.json, confirmed by Thomas 2026-08-05."
+    },
+    {
+      "igbo": "Ụmụaka dị mma",
+      "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc",
+      "topic": "children",
+      "from": "lesson-data"
+    },
+
+    {
+      "igbo": "Kedụ maka ọrụ?",
+      "use": "dialogue", "role": "prompt", "stage": "mid", "speaker": "player",
+      "topic": "work",
+      "answers": ["Ọrụ dị mma"],
+      "interchangeableWith": ["Kee maka ọrụ?"],
+      "from": "lesson-data",
+      "why": "Its own note says kee maka and kedụ maka are interchangeable. That is the randomisation source CONCEPT.md describes, taken from the data rather than invented."
+    },
+    {
+      "igbo": "Kee maka ọrụ?",
+      "use": "dialogue", "role": "prompt", "stage": "mid", "speaker": "player",
+      "topic": "work",
+      "answers": ["Ọrụ dị mma"],
+      "interchangeableWith": ["Kedụ maka ọrụ?"],
+      "from": "lesson-data"
+    },
+    {
+      "igbo": "Ọrụ dị mma",
+      "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc",
+      "topic": "work",
+      "from": "lesson-data"
+    },
+    {
+      "igbo": "Ị ga-eje ọrụ taa?",
+      "use": "dialogue", "role": "prompt", "stage": "mid", "speaker": "player",
+      "topic": "work",
+      "answers": ["Aga m eje ọrụ", "Aga m eje ọrụ echi"],
+      "from": "lesson-data"
+    },
+
+    {
+      "igbo": "Kedụ ihe ị na-eme kịta?",
+      "use": "dialogue", "role": "prompt", "stage": "mid", "speaker": "player",
+      "topic": "doing",
+      "answers": ["Ana m eri nri", "Ana m esi nri", "Ana m arụ ọrụ", "Ana m agba egwu", "Ana m ekpe ekpere", "Ana m eme lesson", "Ana m apị ekwentị m", "Ana m eme exercise", "Ana m eri osikapa"],
+      "interchangeableWith": ["Kedụ ihe ị na-eme ugbu a?"],
+      "from": "lesson-data",
+      "why": "Its sibling's note states ugbu a and kịta are interchangeable."
+    },
+    {
+      "igbo": "Kedụ ihe ị na-eme ugbu a?",
+      "use": "dialogue", "role": "prompt", "stage": "mid", "speaker": "player",
+      "topic": "doing",
+      "answers": ["Ana m eri nri", "Ana m esi nri", "Ana m arụ ọrụ", "Ana m agba egwu", "Ana m ekpe ekpere", "Ana m eme lesson", "Ana m apị ekwentị m", "Ana m eme exercise", "Ana m eri osikapa"],
+      "interchangeableWith": ["Kedụ ihe ị na-eme kịta?"],
+      "from": "lesson-data"
+    },
+    { "igbo": "Ana m eri nri", "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc", "topic": "doing", "from": "lesson-data" },
+    { "igbo": "Ana m esi nri", "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc", "topic": "doing", "from": "lesson-data" },
+    { "igbo": "Ana m arụ ọrụ", "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc", "topic": "doing", "from": "lesson-data" },
+    { "igbo": "Ana m agba egwu", "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc", "topic": "doing", "from": "lesson-data" },
+    { "igbo": "Ana m ekpe ekpere", "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc", "topic": "doing", "from": "lesson-data" },
+    { "igbo": "Ana m eme lesson", "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc", "topic": "doing",
+      "ageBandOnly": ["student"],
+      "from": "build",
+      "why": "Its note calls it Thomas's own contribution during a call, and it mixes English. Kept to the two students, where doing a lesson is what they are actually up to." },
+    { "igbo": "Ana m apị ekwentị m", "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc", "topic": "doing", "from": "lesson-data" },
+    { "igbo": "Ana m eme exercise", "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc", "topic": "doing", "from": "lesson-data" },
+    { "igbo": "Ana m eri osikapa", "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc", "topic": "doing", "from": "lesson-data" },
+    {
+      "igbo": "Ana m arahụ ụra",
+      "use": "vocab", "role": "reply", "stage": "mid", "topic": "doing",
+      "from": "build",
+      "why": "'I am sleeping', said to your face while standing in a market, is the would-a-human-actually-do-this case. Journal-only. Its future form Aga m arahụ ụra is fine and is used."
+    },
+
+    {
+      "igbo": "Kedụ ihe ị ga-eme taa?",
+      "use": "dialogue", "role": "prompt", "stage": "mid", "speaker": "player",
+      "topic": "plans",
+      "answers": ["Aga m eri nri", "Aga m esi nri", "Aga m ekpe ekpere", "Aga m arahụ ụra", "Aga m eje ọrụ"],
+      "from": "lesson-data"
+    },
+    {
+      "igbo": "Kedụ ihe ị ga-eme echi?",
+      "use": "dialogue", "role": "prompt", "stage": "mid", "speaker": "player",
+      "topic": "plans",
+      "answers": ["Aga m eje ọrụ echi", "Aga m eri nri", "Aga m esi nri", "Aga m ekpe ekpere"],
+      "from": "lesson-data"
+    },
+    {
+      "igbo": "Kedụ ihe ị ga-eme ma emecha?",
+      "use": "dialogue", "role": "prompt", "stage": "mid", "speaker": "player",
+      "topic": "plans",
+      "answers": ["Aga m eri nri", "Aga m esi nri", "Aga m ekpe ekpere", "Aga m arahụ ụra"],
+      "from": "lesson-data"
+    },
+    { "igbo": "Aga m eri nri", "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc", "topic": "plans", "from": "lesson-data" },
+    { "igbo": "Aga m esi nri", "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc", "topic": "plans", "from": "lesson-data" },
+    { "igbo": "Aga m ekpe ekpere", "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc", "topic": "plans", "from": "lesson-data" },
+    { "igbo": "Aga m arahụ ụra", "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc", "topic": "plans", "from": "lesson-data" },
+    { "igbo": "Aga m eje ọrụ", "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc", "topic": "plans", "from": "lesson-data" },
+    { "igbo": "Aga m eje ọrụ echi", "use": "dialogue", "role": "reply", "stage": "mid", "speaker": "npc", "topic": "plans", "from": "lesson-data" },
+
+    {
+      "igbo": "Kaemesịa",
+      "use": "dialogue", "role": "farewell", "stage": "closing", "speaker": "player",
+      "topic": "farewell",
+      "answers": ["Kaemesịa", "Kaọdị"],
+      "from": "lesson-data"
+    },
+    {
+      "igbo": "Kaọdị",
+      "use": "dialogue", "role": "farewell", "stage": "closing", "speaker": "player",
+      "topic": "farewell",
+      "answers": ["Kaọdị", "Kaemesịa"],
+      "from": "lesson-data"
+    },
+    {
+      "igbo": "Kaọdị echi",
+      "use": "dialogue", "role": "farewell", "stage": "closing", "speaker": "player",
+      "topic": "farewell",
+      "answers": ["Kaọdị echi", "Kaọdị"],
+      "from": "lesson-data",
+      "why": "Its note says tomorrow is the one case that drops na, which is why this farewell is safe to use while the na + time-of-day question is still open. It carries no time-of-day word."
+    },
+    {
+      "igbo": "Kaọdị na ọrụ",
+      "use": "dialogue", "role": "farewell", "stage": "closing", "speaker": "player",
+      "topic": "farewell",
+      "answers": ["Kaọdị na ọrụ", "Kaọdị"],
+      "from": "lesson-data",
+      "why": "occupationReq work is already in npc-tag-draft.json. CONCEPT.md puts it in the workplace zone specifically. na here is before a location, which is the settled case, not the open one."
+    },
+    {
+      "igbo": "Kaọdị na party Chisom",
+      "use": "dialogue", "role": "farewell", "stage": "closing", "speaker": "player",
+      "topic": "farewell",
+      "answers": ["Kaọdị", "Kaemesịa"],
+      "ageBandExclude": ["elder"],
+      "from": "build",
+      "why": "na before a location again, so it is not blocked. Held off elders only because being invited to a party by someone you just met reads younger."
+    },
+    {
+      "igbo": "Daalụ",
+      "use": "dialogue", "role": "thanks", "stage": "closing", "speaker": "player",
+      "topic": "farewell",
+      "answers": [],
+      "from": "lesson-data"
+    },
+
+    {
+      "igbo": "Ụlọ akwụkwọ", "use": "naming", "role": "place", "topic": "study",
+      "zone": "school", "from": "lesson-data",
+      "why": "occupationReq school is in npc-tag-draft.json. There is no school question frame anywhere in the deck, so the student names the building rather than being asked a sentence that does not exist."
+    },
+    {
+      "igbo": "Mahadum", "use": "naming", "role": "place", "topic": "study",
+      "zone": "university", "from": "lesson-data",
+      "why": "Same shape as Ụlọ akwụkwọ. No university question frame exists in the deck."
+    },
+    { "igbo": "Ọrụ", "use": "naming", "role": "place", "topic": "work", "zone": "workplace", "from": "lesson-data" },
+    { "igbo": "Ezinaụlọ", "use": "naming", "role": "place", "topic": "family", "zone": "family_compound", "from": "lesson-data" },
+
+    { "igbo": "Ekwentị", "use": "naming", "role": "object", "zone": "market", "from": "lesson-data" },
+    { "igbo": "Ekwe", "use": "naming", "role": "object", "zone": "market", "from": "lesson-data" },
+    { "igbo": "Akwa", "use": "naming", "role": "object", "zone": "market", "from": "lesson-data" },
+    { "igbo": "Osikapa", "use": "naming", "role": "object", "zone": "market", "from": "lesson-data" },
+    { "igbo": "Akwụkwọ nrị", "use": "naming", "role": "object", "zone": "market", "from": "lesson-data" },
+
+    {
+      "igbo": "Gịnwa kwanụ?",
+      "use": "dialogue", "role": "followup", "stage": "mid", "speaker": "player",
+      "topic": "children",
+      "answers": ["Ụmụaka dị mma"],
+      "hasChildrenReq": true,
+      "followsTopics": ["children", "household", "parents", "spouse"],
+      "from": "lesson-data",
+      "why": "CONFIRMED by Thomas 2026-08-05: it requires the NPC to actually have the thing being asked about, the same as the ụmụaka phrases. Held as `blocked` until then. It is a FOLLOW-UP, not an opener - the stage tag (mid) was already confirmed and its gloss is 'and what about yours?', so it only makes sense after a topic has been raised. `followsTopics` is what enforces that."
+    },
+    {
+      "igbo": "Gịnwa",
+      "use": "hidden",
+      "from": "build",
+      "why": "Removed from the game by Thomas 2026-08-05. The card stays untouched in words.json; `hidden` keeps it out of dialogue AND out of the journal. Change this one word back to `vocab` to bring it back."
+    },
+
+    { "igbo": "Ezi", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Na", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Ụlọ", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Ọ dị mma", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Ha", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Dị mma", "use": "vocab", "from": "lesson-data",
+      "why": "The frame every reply uses. CONCEPT.md names [subject] dị mma as the one frame where substitution synthesis is prosodically safe. Nothing in this build synthesises anyway." },
+    { "igbo": "Kedụ ka", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Ị mere", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Adị m", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Mma", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Ụmụaka", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Nwunye m", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Di m", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Ezinaụlọ m", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Kedụ ihe", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Ị", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Na-eme", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Kịta", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Ugbu a", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "M", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Echi", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Eri", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Nri", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Esi nri", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Ụlọ Chisom", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Party Chisom", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Biko", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Ị na-eme ugbu a", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Ị na-eme kịta", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Chere", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Aga m", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Ana m", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Ma emecha", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Apị", "use": "vocab", "from": "lesson-data" },
+    { "igbo": "Ntị", "use": "vocab", "from": "lesson-data" }
+  ]
+}

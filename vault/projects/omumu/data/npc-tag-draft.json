@@ -1,0 +1,808 @@
+[
+  {
+    "igbo": "Ezinaụlọ",
+    "english": "family",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ezi",
+    "english": "outside",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Na",
+    "english": "and",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ụlọ",
+    "english": "home",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kedụ ka ị mere",
+    "english": "How are you?",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Adị m mma",
+    "english": "I'm good, I'm fine",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ọ dị mma",
+    "english": "He is fine, she is fine",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Mama kwanụ?",
+    "english": "What about Mum?",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Mama dị mma",
+    "english": "Mum is fine",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Mama na papa kwanụ?",
+    "english": "What about Mum and Dad?",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Mama na papa dị mma",
+    "english": "Mum and Dad are fine",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ha dị mma",
+    "english": "They are fine",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kedụ maka ụmụaka?",
+    "english": "What about the children?",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": "CONFIRMED by Thomas 2026-08-05: asks about NPC's own children, needs hasChildren:true",
+    "hasChildrenReq": true
+  },
+  {
+    "igbo": "Ụmụaka dị mma",
+    "english": "The children are fine",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": "CONFIRMED by Thomas 2026-08-05: asks about NPC's own children, needs hasChildren:true",
+    "hasChildrenReq": true
+  },
+  {
+    "igbo": "Di gị kwanụ?",
+    "english": "What about your husband?",
+    "genderReq": "f",
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": "asks a woman about her husband"
+  },
+  {
+    "igbo": "Nwunye gị kwanụ?",
+    "english": "What about your wife?",
+    "genderReq": "m",
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": "asks a man about his wife"
+  },
+  {
+    "igbo": "Di m dị mma",
+    "english": "My husband is fine",
+    "genderReq": "f",
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": "asks a woman about her husband"
+  },
+  {
+    "igbo": "Nwunye m dị mma",
+    "english": "My wife is fine",
+    "genderReq": "m",
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": "asks a man about his wife"
+  },
+  {
+    "igbo": "Kee maka ezinaụlọ gị?",
+    "english": "What about everyone at home?",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ezinaụlọ m dị mma",
+    "english": "Everyone at home is fine",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ha",
+    "english": "they",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Dị mma",
+    "english": "is good, is fine",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kedụ ka",
+    "english": "how",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ị mere",
+    "english": "you did, you fared",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Adị m",
+    "english": "I am",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Mma",
+    "english": "good, goodness",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ụmụaka",
+    "english": "children",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": "CONFIRMED by Thomas 2026-08-05: asks about NPC's own children, needs hasChildren:true",
+    "hasChildrenReq": true
+  },
+  {
+    "igbo": "Nwunye m",
+    "english": "my wife",
+    "genderReq": "m",
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": "asks a man about his wife"
+  },
+  {
+    "igbo": "Di m",
+    "english": "my husband",
+    "genderReq": "f",
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": "asks a woman about her husband"
+  },
+  {
+    "igbo": "Ezinaụlọ m",
+    "english": "my household, everyone at home",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ọrụ",
+    "english": "work",
+    "genderReq": null,
+    "occupationReq": "work",
+    "ambiguous": false,
+    "why": "work-specific phrase"
+  },
+  {
+    "igbo": "Ịbọlachi",
+    "english": "Good morning",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ndewo",
+    "english": "Good afternoon, good evening",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kachifo",
+    "english": "Good night, evening and night greeting",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ka ọ bọọ",
+    "english": "May it dawn",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Daalụ",
+    "english": "Thank you",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kaemesịa",
+    "english": "Goodbye, until later",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kaọdị",
+    "english": "See you later",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kee maka ọrụ?",
+    "english": "How is work?",
+    "genderReq": null,
+    "occupationReq": "work",
+    "ambiguous": false,
+    "why": "work-specific phrase"
+  },
+  {
+    "igbo": "Kedụ maka ọrụ?",
+    "english": "How is work?",
+    "genderReq": null,
+    "occupationReq": "work",
+    "ambiguous": false,
+    "why": "work-specific phrase"
+  },
+  {
+    "igbo": "Ọrụ dị mma",
+    "english": "Work is fine",
+    "genderReq": null,
+    "occupationReq": "work",
+    "ambiguous": false,
+    "why": "work-specific phrase"
+  },
+  {
+    "igbo": "Nke gị kwanụ?",
+    "english": "And yours?",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kee kwanụ?",
+    "english": "And you?",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": "",
+    "stage": "opening"
+  },
+  {
+    "igbo": "Kedụ ihe ị na-eme kịta?",
+    "english": "What are you doing right now?",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kedụ ihe ị na-eme ugbu a?",
+    "english": "What are you doing right now?",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kedụ ihe",
+    "english": "what",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ị",
+    "english": "you",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Na-eme",
+    "english": "doing",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kịta",
+    "english": "right now",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ugbu a",
+    "english": "right now",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "M",
+    "english": "me, my, I",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ana m eri nri",
+    "english": "I am eating",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ana m esi nri",
+    "english": "I am cooking",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ana m arụ ọrụ",
+    "english": "I am working",
+    "genderReq": null,
+    "occupationReq": "work",
+    "ambiguous": false,
+    "why": "work-specific phrase"
+  },
+  {
+    "igbo": "Ana m agba egwu",
+    "english": "I am dancing",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ana m ekpe ekpere",
+    "english": "I am praying",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ana m arahụ ụra",
+    "english": "I am sleeping",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ana m eme lesson",
+    "english": "I am doing a lesson",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Echi",
+    "english": "tomorrow",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Eri",
+    "english": "eat",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Nri",
+    "english": "food",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Esi nri",
+    "english": "cook food",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kaọdị echi",
+    "english": "See you tomorrow",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kaọdị na ọrụ",
+    "english": "See you at work",
+    "genderReq": null,
+    "occupationReq": "work",
+    "ambiguous": false,
+    "why": "work-specific phrase"
+  },
+  {
+    "igbo": "Kaọdị na party Chisom",
+    "english": "See you at Chisom's party",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ụlọ Chisom",
+    "english": "Chisom's house",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Party Chisom",
+    "english": "Chisom's party",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kaobo",
+    "english": "Reply to Kachifo",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Biko",
+    "english": "Please",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ị na-eme ugbu a",
+    "english": "You doing right now",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ị na-eme kịta",
+    "english": "You doing right now",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Gị kwanụ?",
+    "english": "And you?",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ụlọ akwụkwọ",
+    "english": "school",
+    "genderReq": null,
+    "occupationReq": "school",
+    "ambiguous": false,
+    "why": "school-specific phrase"
+  },
+  {
+    "igbo": "Mahadum",
+    "english": "university",
+    "genderReq": null,
+    "occupationReq": "university",
+    "ambiguous": false,
+    "why": "university-specific phrase"
+  },
+  {
+    "igbo": "Ị ga-eje ọrụ taa?",
+    "english": "Will you go to work today?",
+    "genderReq": null,
+    "occupationReq": "work",
+    "ambiguous": false,
+    "why": "work-specific phrase"
+  },
+  {
+    "igbo": "Chere",
+    "english": "wait",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Aga m",
+    "english": "I will",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ana m",
+    "english": "I am",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Aga m eje ọrụ",
+    "english": "I will go to work",
+    "genderReq": null,
+    "occupationReq": "work",
+    "ambiguous": false,
+    "why": "work-specific phrase"
+  },
+  {
+    "igbo": "Aga m eri nri",
+    "english": "I will eat",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Aga m esi nri",
+    "english": "I will cook",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Aga m ekpe ekpere",
+    "english": "I will pray",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Aga m arahụ ụra",
+    "english": "I will sleep",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kedụ ihe ị ga-eme taa?",
+    "english": "What will you do today?",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kedụ ihe ị ga-eme echi?",
+    "english": "What will you do tomorrow?",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Kedụ ihe ị ga-eme ma emecha?",
+    "english": "What will you do later?",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Aga m eje ọrụ echi",
+    "english": "I will go to work tomorrow",
+    "genderReq": null,
+    "occupationReq": "work",
+    "ambiguous": false,
+    "why": "work-specific phrase"
+  },
+  {
+    "igbo": "Ma emecha",
+    "english": "later",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ana m apị ekwentị m",
+    "english": "I am pressing my phone",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Apị",
+    "english": "press, tap",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ekwentị",
+    "english": "phone, telephone",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ekwe",
+    "english": "gong",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ntị",
+    "english": "ear",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Akwa",
+    "english": "egg",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Akwụkwọ nrị",
+    "english": "vegetables",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ana m eme exercise",
+    "english": "I am doing exercise",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Osikapa",
+    "english": "rice",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Ana m eri osikapa",
+    "english": "I am eating rice",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": ""
+  },
+  {
+    "igbo": "Gịnwa kwanụ?",
+    "english": "And what about yours?",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": false,
+    "why": "",
+    "stage": "mid"
+  },
+  {
+    "igbo": "Gịnwa",
+    "english": "your child",
+    "genderReq": null,
+    "occupationReq": null,
+    "ambiguous": true,
+    "why": "about children - needs hasChildren profile flag, ambiguous whether it's asked of NPC or about a third party",
+    "note": "one word, confirmed. Meaning ('your child') and stage (mid-conversation only) confirmed. Whether it ever appears as two words is still open, low priority."
+  }
+]

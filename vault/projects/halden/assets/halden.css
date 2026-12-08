@@ -1,0 +1,7 @@
+/* Halden's own mark: an arch and a light lowercase wordmark, in place of the old boxed caps. */
+.hl-logo { display: inline-flex; align-items: center; gap: 11px; color: #fff1e1; line-height: 1; }
+.hl-logo__mark { width: 19px; height: 24px; color: #d4bb96; flex: none; }
+.hl-logo__word { font-family: Mulish, sans-serif; font-weight: 300; font-size: 1.45rem; letter-spacing: .2em; text-transform: lowercase; margin-right: -.2em; }
+/* View only: links look clickable but go nowhere */
+a[aria-disabled="true"] { cursor: pointer; }
+.product-watermark { text-transform: lowercase !important; font-weight: 300 !important; letter-spacing: .2em; }

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Skincare Routine Set</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0A'/%3E%3Cpath d='M16 6 24 11 24 21 16 26 8 21 8 11Z' fill='none' stroke='%23C8CCBF' stroke-width='2'/%3E%3Cpath d='M16 16 24 11M16 16 8 11M16 16 16 26' stroke='%23C8CCBF' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  /* Studio chrome uses the Vivid Vault tokens. The SCENE grade flexes to the
+     brief (A1), which is why the set is lit bright and clean while the UI stays
+     on the house ink/orange. */
+  :root{--ink:#0A0A0A;--ink-soft:#6B6459;--cream:#F2E9D8;--primary:#C8CCBF;
+        --ease-vv:cubic-bezier(.22,1,.36,1);}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#08080a}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #app{position:relative;width:100%;height:100%}
+  #app.r169{width:min(100%,calc(100vh*16/9));height:min(100%,calc(100vw*9/16))}
+  #app.r11 {width:min(100%,100vh);height:min(100%,100vw)}
+  #app.r916{width:min(100%,calc(100vh*9/16));height:min(100%,calc(100vw*16/9))}
+  canvas{display:block;width:100%;height:100%}
+
+  .ui{transition:opacity .5s var(--ease-vv)}
+  body.clean .ui{opacity:0;pointer-events:none}
+
+  #head{position:fixed;top:24px;left:28px;z-index:10;user-select:none;pointer-events:none}
+  #head .eyebrow{font-family:ui-monospace,'JetBrains Mono',monospace;font-size:9.5px;
+                 letter-spacing:.30em;color:var(--ink-soft);margin-bottom:8px}
+  #head h1{margin:0;font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(20px,3vw,36px);
+           letter-spacing:.10em;color:var(--cream);line-height:.95}
+  #head .sub{margin-top:9px;font-family:Inter,'Segoe UI',sans-serif;font-size:11px;
+             color:#8E857A;max-width:290px;line-height:1.6}
+
+  #panel{position:fixed;top:24px;right:24px;width:214px;z-index:10;
+         background:rgba(10,10,12,.62);backdrop-filter:blur(12px);
+         border:1px solid rgba(242,233,216,.10);border-radius:10px;padding:13px;
+         user-select:none;max-height:calc(100vh - 48px);overflow-y:auto}
+  .grp{margin-bottom:12px}.grp:last-child{margin-bottom:0}
+  .lbl{font-family:ui-monospace,'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.22em;
+       color:var(--ink-soft);margin-bottom:6px}
+  .row{display:flex;gap:5px;flex-wrap:wrap}
+  button.tg{flex:1 1 auto;font-family:Inter,'Segoe UI',sans-serif;font-weight:600;font-size:9.5px;
+    letter-spacing:.04em;padding:7px 5px;border-radius:5px;cursor:pointer;background:transparent;
+    color:var(--cream);border:1px solid rgba(242,233,216,.16);min-height:28px;
+    transition:background .2s var(--ease-vv),border-color .2s var(--ease-vv)}
+  button.tg:hover{border-color:rgba(242,233,216,.42)}
+  button.tg.on{background:var(--primary);color:var(--ink);border-color:var(--primary)}
+  .sl{width:100%;-webkit-appearance:none;appearance:none;height:3px;border-radius:2px;
+      background:rgba(242,233,216,.16);outline:none}
+  .sl::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;
+      background:var(--primary);cursor:pointer}
+  .val{float:right;font-family:ui-monospace,monospace;font-size:8.5px;color:var(--cream)}
+
+  #stats{position:fixed;bottom:22px;right:24px;z-index:10;text-align:right;
+         font-family:ui-monospace,'JetBrains Mono',monospace;font-size:9px;letter-spacing:.10em;
+         color:var(--ink-soft);line-height:1.9;user-select:none}
+  #stats b{color:var(--cream);font-weight:400}
+  #hint{position:fixed;bottom:22px;left:28px;z-index:10;font-family:Inter,'Segoe UI',sans-serif;
+        font-size:10.5px;color:var(--ink-soft);user-select:none;max-width:50vw;line-height:1.7}
+
+  /* A mode that hides the control which turns it off is a trap. This escape is
+     NOT part of the UI it hides, and it is always visible on touch too
+     (studio lesson, 2026-08-03). */
+  #escape{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:30;
+    display:none;font-family:Inter,'Segoe UI',sans-serif;font-size:10px;font-weight:600;
+    letter-spacing:.10em;padding:7px 14px;border-radius:5px;cursor:pointer;
+    background:rgba(200,204,191,.92);color:var(--ink);border:0}
+  body.clean #escape{display:block}
+  /* GATE MODE HAS NO CHROME AT ALL, INCLUDING THIS ESCAPE.
+     The silhouette gate thresholds the frame at red >= 128 and calls everything
+     above it "subject". This button was #FF5629 - red 255 - and clean mode keeps
+     it deliberately visible, so it landed in EVERY gate mask: measured 4,464
+     stray pixels in gate_cleanser and 2,058 in gate_moisturizer, and the mask's
+     bounding box top became the button at y=12 rather than the product. The
+     masks are normalised to their own bounding box, so that silently corrupted
+     every IoU and aspect number the gate has ever printed.
+     Gate mode is a measurement render, never an interactive one, so there is
+     nothing here to escape from. */
+  /* The gate hid its chrome and the SHOOT harness did not, so every delivered
+     hero frame carried the orange SHOW UI button in the top centre. It is not a
+     gate concern, it is a "no page furniture in a delivered render" concern, so
+     both modes hide it. */
+  body.gate .ui, body.gate #escape,
+  body.shoot .ui, body.shoot #escape{display:none !important}
+</style>
+</head>
+<body>
+<div id="stage"><div id="app"><canvas id="c"></canvas></div></div>
+
+<div id="head" class="ui">
+  <h1>SKINCARE<br>ROUTINE SET</h1>
+  <div class="sub">Five steps, five mechanisms, one case. Drag to orbit, scroll to zoom,
+    click a product to work it. Click the case to unzip.</div>
+</div>
+
+<div id="panel" class="ui">
+  <div class="grp">
+    <div class="lbl">STAGING</div>
+    <div class="row">
+      <button class="tg on" data-stage="table">ON TABLE</button>
+      <button class="tg" data-stage="packed">IN CASE</button>
+    </div>
+  </div>
+  <div class="grp">
+    <div class="lbl">CASE <span class="val" id="v-bagOpen">0%</span></div>
+    <input class="sl" id="s-bagOpen" type="range" min="0" max="100" value="0">
+  </div>
+  <div class="grp">
+    <div class="lbl">CLEANSER PUMP <span class="val" id="v-pump">0%</span></div>
+    <input class="sl" id="s-pump" type="range" min="0" max="100" value="0">
+  </div>
+  <div class="grp">
+    <div class="lbl">TONER SPRAY <span class="val" id="v-spray">0%</span></div>
+    <input class="sl" id="s-spray" type="range" min="0" max="100" value="0">
+  </div>
+  <div class="grp">
+    <div class="lbl">SERUM LIFT <span class="val" id="v-lift">0%</span></div>
+    <input class="sl" id="s-lift" type="range" min="0" max="100" value="0">
+    <div class="lbl" style="margin-top:7px">SERUM BULB <span class="val" id="v-squeeze">0%</span></div>
+    <input class="sl" id="s-squeeze" type="range" min="0" max="100" value="0">
+  </div>
+  <div class="grp">
+    <div class="lbl">JAR LID <span class="val" id="v-lid">0%</span></div>
+    <input class="sl" id="s-lid" type="range" min="0" max="100" value="0">
+  </div>
+  <div class="grp">
+    <div class="lbl">SPF FLIP CAP <span class="val" id="v-cap">0%</span></div>
+    <input class="sl" id="s-cap" type="range" min="0" max="100" value="0">
+    <div class="lbl" style="margin-top:7px">SPF SQUEEZE <span class="val" id="v-tubeSqueeze">0%</span></div>
+    <input class="sl" id="s-tubeSqueeze" type="range" min="0" max="100" value="0">
+  </div>
+  <div class="grp">
+    <div class="lbl">FRAME</div>
+    <div class="row">
+      <button class="tg on" data-ratio="">16:9</button>
+      <button class="tg" data-ratio="r11">1:1</button>
+      <button class="tg" data-ratio="r916">9:16</button>
+    </div>
+  </div>
+  <div class="grp">
+    <div class="row"><button class="tg" id="cleanBtn">CLEAN VIEW</button></div>
+  </div>
+</div>
+
+<button id="escape">SHOW UI</button>
+
+<div hidden><b id="st-tris"></b><b id="st-meshes"></b><b id="st-mode"></b></div>
+<div id="hint" class="ui">Drag to orbit &nbsp;·&nbsp; scroll to zoom &nbsp;·&nbsp; click a product to work it &nbsp;·&nbsp; drag it to move it &nbsp;·&nbsp; C for clean view</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="./src/main.js"></script>
+<script>
+// UI wiring. Kept out of main.js so the scene module has no DOM dependencies
+// beyond its canvas, which is what lets the headless harness drive it directly.
+(function () {
+  const app = document.getElementById('app');
+  const ready = () => window.VV && window.VV.ready;
+
+  const poll = setInterval(() => {
+    if (!ready()) return;
+    clearInterval(poll);
+    const t = VV.tris();
+    document.getElementById('st-tris').textContent = t.tris.toLocaleString();
+    document.getElementById('st-meshes').textContent = t.meshes;
+  }, 120);
+
+  for (const name of ['bagOpen', 'pump', 'spray', 'lift', 'squeeze', 'lid', 'cap', 'tubeSqueeze']) {
+    const sl = document.getElementById('s-' + name);
+    const vl = document.getElementById('v-' + name);
+    if (!sl) continue;
+    sl.addEventListener('input', () => {
+      vl.textContent = sl.value + '%';
+      if (ready()) VV.set(name, sl.value / 100);
+    });
+  }
+
+  document.querySelectorAll('[data-stage]').forEach((b) => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('[data-stage]').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      if (!ready()) return;
+      if (b.dataset.stage === 'table') VV.stageTable(); else VV.stagePacked();
+      document.getElementById('st-mode').textContent = b.dataset.stage.toUpperCase();
+    });
+  });
+
+  document.querySelectorAll('[data-ratio]').forEach((b) => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('[data-ratio]').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      app.className = b.dataset.ratio;
+      dispatchEvent(new Event('resize'));
+    });
+  });
+
+  const clean = (on) => document.body.classList.toggle('clean', on);
+  document.getElementById('cleanBtn').addEventListener('click', () => clean(true));
+  document.getElementById('escape').addEventListener('click', () => clean(false));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'c' || e.key === 'C') clean(!document.body.classList.contains('clean'));
+  });
+
+  // The harness drives ?r=r11 / r916 through the same path the buttons use.
+  const qs = new URLSearchParams(location.search);
+  const r = qs.get('r');
+  if (r) { app.className = r; }
+  if (qs.has('shoot')) clean(true);
+  // Gate renders carry no chrome whatsoever - see the CSS note above.
+  if (qs.has('gate')) document.body.classList.add('gate');
+  if (qs.has('shoot')) document.body.classList.add('shoot');
+})();
+</script>
+</body>
+</html>

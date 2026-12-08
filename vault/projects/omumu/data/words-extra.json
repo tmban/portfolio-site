@@ -1,0 +1,66 @@
+{
+  "_provenance": {
+    "what": "Nouns added by translation to round out the market, kept in a separate file from the exported deck.",
+    "why": "CONCEPT.md, 'Filling noun gaps by translation': the object layer needs more nouns than the lesson data covers, but a translated word that no native speaker has checked cannot be shown with the same confidence as a recorded one. Igbo is tonal and a translation without that check can be subtly wrong.",
+    "who": "Written by Claude while building the v1 slice. NOT from a lesson, NOT checked by Nazzy or any other native speaker.",
+    "rules": [
+      "Every entry is source: translated-unverified and renders in its own visual state everywhere it appears.",
+      "None has audio, and none ever will until it is recorded rather than translated.",
+      "None is used in NPC dialogue. Dialogue only ever plays real lesson frames.",
+      "Once a native speaker confirms one, move it into words.json with source: lesson and it stops being flagged."
+    ],
+    "separateFile": "Kept out of words.json on purpose so the export stays exactly as it came out of the Ọmụmụ artifact and a future re-export cannot silently overwrite or absorb these.",
+    "written": "2026-08-05"
+  },
+
+  "cards": [
+    {
+      "id": "tx-mmiri",
+      "igbo": "Mmiri",
+      "english": "water",
+      "notes": "",
+      "source": "translated-unverified",
+      "needsCheck": "Spelling and tone unconfirmed. Widely attested but not heard in a lesson.",
+      "lesson": "",
+      "tone": "",
+      "box": 0, "reps": 0, "lapses": 0, "due": "", "seen": "",
+      "clip": null
+    },
+    {
+      "id": "tx-ji",
+      "igbo": "Ji",
+      "english": "yam",
+      "notes": "",
+      "source": "translated-unverified",
+      "needsCheck": "One syllable, so tone carries the whole word. Highest risk entry in this file.",
+      "lesson": "",
+      "tone": "",
+      "box": 0, "reps": 0, "lapses": 0, "due": "", "seen": "",
+      "clip": null
+    },
+    {
+      "id": "tx-anu",
+      "igbo": "Anụ",
+      "english": "meat",
+      "notes": "",
+      "source": "translated-unverified",
+      "needsCheck": "Also glossed as animal in some sources. Which sense a market seller would use is exactly the kind of thing a lesson would settle and a dictionary does not.",
+      "lesson": "",
+      "tone": "",
+      "box": 0, "reps": 0, "lapses": 0, "due": "", "seen": "",
+      "clip": null
+    },
+    {
+      "id": "tx-azu",
+      "igbo": "Azụ",
+      "english": "fish",
+      "notes": "",
+      "source": "translated-unverified",
+      "needsCheck": "Written identically to the word for back. The two are separated by tone, which this entry does not carry. Do not learn this one from the spelling.",
+      "lesson": "",
+      "tone": "",
+      "box": 0, "reps": 0, "lapses": 0, "due": "", "seen": "",
+      "clip": null
+    }
+  ]
+}

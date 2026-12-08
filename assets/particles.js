@@ -17,7 +17,7 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  let W = 0, H = 0, dpr = 1, dots = [], colour = '#2c2c2c';
+  let W = 0, H = 0, dpr = 1, dots = [], colour = '#144038';
   const mouse = { x: -1e4, y: -1e4 };
 
   function readColour() {

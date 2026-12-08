@@ -1,0 +1,112 @@
+/*
+  The navbar as liquid glass, on every page (and the Vault): no white bar, the links sit in
+  one frosted capsule top right, the current page filled in. Loaded after each page's own
+  styles, so it wins over the older nav rules.
+*/
+:root {
+  --gl-bg: rgba(255, 255, 255, .5);
+  --gl-hover: rgba(255, 255, 255, .78);
+  --gl-edge: rgba(20, 16, 12, .1);
+  --gl-hi: rgba(255, 255, 255, .9);
+  --gl-on: #144038;
+  --gl-on-ink: #fff;
+  --gl-ink: #144038;
+  --gl-ease: cubic-bezier(.22, 1, .36, 1);
+}
+html body .topnav {
+  height: 76px;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 clamp(16px, 3.4vw, 48px);
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  pointer-events: none;
+}
+html body .topnav > * { pointer-events: auto; }
+
+/* The frosted surface, shared by the capsule, the burger, the dropdown and the mobile menu */
+html body .topnav__links,
+html body .topnav__burger,
+html body .topnav__dropdown,
+html body .topnav__mobile {
+  background: var(--gl-bg);
+  border: 1px solid var(--gl-edge);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--gl-hi), inset 0 -1px 0 rgba(255, 255, 255, .03), 0 8px 24px -12px rgba(0, 0, 0, .28);
+}
+html body .topnav__links {
+  position: relative;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+}
+html body .topnav__links::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .35), transparent 55%);
+  pointer-events: none;
+}
+html body .topnav__link,
+html body .topnav__work-btn {
+  position: relative;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font: 500 .9rem/1 'Inter', sans-serif;
+  color: var(--gl-ink);
+  transition: background-color .25s, color .25s, transform .25s var(--gl-ease);
+}
+html body .topnav__link:hover,
+html body .topnav__work-btn:hover { background: var(--gl-hover); color: var(--gl-ink); }
+html body .topnav__link:active,
+html body .topnav__work-btn:active { transform: scale(.97); }
+html body .topnav__link[aria-current="page"],
+html body .topnav__work.is-current .topnav__work-btn { background: var(--gl-on); color: var(--gl-on-ink); }
+html body .topnav__link:focus-visible,
+html body .topnav__work-btn:focus-visible,
+html body .topnav__burger:focus-visible { outline: 2px solid #c8ccbf; outline-offset: 2px; }
+
+html body .topnav__dropdown {
+  top: calc(100% + 10px);
+  border-radius: 20px;
+  padding: 8px;
+  background: rgba(255, 255, 255, .72);
+}
+html body .topnav__dd-item { border-radius: 14px; }
+/* Vault last: Home, About, Projects, Vault */
+html body .topnav__link[href$="vault/"], html body .topnav__mlink[href$="vault/"] { order: 5; }
+html body .topnav__dd-item:hover { background: rgba(255, 255, 255, .85); }
+
+html body .topnav__burger {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+html body .topnav__mobile {
+  top: 84px;
+  left: auto;
+  right: clamp(16px, 3.4vw, 48px);
+  width: min(220px, calc(100vw - 24px));
+  padding: 4px 16px 6px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .78);
+  transform-origin: top right;
+}
+/* Vault is ordered last, so it drops the divider */
+html body .topnav__mobile .topnav__mlink[href$="vault/"] { border-bottom: 0; }
+html body .topnav__mlink { border-bottom-color: var(--gl-edge); }
+html body .topnav__mlink[aria-current="page"] { color: #144038; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (prefers-reduced-transparency: reduce) {
+  html body .topnav__links, html body .topnav__burger, html body .topnav__dropdown, html body .topnav__mobile { background: #fff; }
+}
+
+/* Vault sits on its own: its own capsule in the bar, and a small gap above it in the mobile menu */
+html body .topnav__mobile .topnav__mlink[href$="vault/"],
+html body .topnav__mobile .topnav__mlink[href="#/"] { margin-top: 10px; }

@@ -7,15 +7,15 @@
   const make = (size, cls) => {
     const d = document.createElement('div');
     d.className = 'cursor-hand ' + cls;
-    d.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><path d="${HAND}" fill="#c2410c" stroke="#fff" stroke-width="1.6"/></svg>`;
+    d.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><path d="${HAND}" fill="#144038" stroke="#fff" stroke-width="1.6"/></svg>`;
     document.body.append(d);
     return d;
   };
   const main = document.createElement('div');
   main.className = 'cursor-hand cursor-hand--main';
   main.innerHTML =
-    `<svg class="icon-arrow" width="24" height="24" viewBox="0 0 26 26"><path d="${ARROW}" fill="#c2410c" stroke="#fff" stroke-width="1.5"/></svg>` +
-    `<svg class="icon-hand" width="26" height="26" viewBox="0 0 32 32"><path d="${HAND}" fill="#c2410c" stroke="#fff" stroke-width="1.6"/></svg>`;
+    `<svg class="icon-arrow" width="24" height="24" viewBox="0 0 26 26"><path d="${ARROW}" fill="#144038" stroke="#fff" stroke-width="1.5"/></svg>` +
+    `<svg class="icon-hand" width="26" height="26" viewBox="0 0 32 32"><path d="${HAND}" fill="#144038" stroke="#fff" stroke-width="1.6"/></svg>`;
   document.body.append(main);
   const mid = reduced ? null : make(17, 'cursor-hand--m');
   const small = reduced ? null : make(12, 'cursor-hand--s');

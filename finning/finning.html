@@ -1,7 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head><!--FIRA_OVERRIDE_START--><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style id="fira-override">*,*::before,*::after{font-family:'Inter','Fira Sans',sans-serif!important}h1,h2,h3,h4,h5,h6,.section-head__title,.frame-heading,.c-label__name,.footer__contact,.about-tagline,.about-hero__statement,.cta-heading,.project-name,.exp-company,.skill-card__title,.news-card__label,.kv-thesis-q,.hmw p{font-family:'Fira Sans',sans-serif!important}</style><!--FIRA_OVERRIDE_END-->
-<script>(function(){ try { var t=JSON.parse(localStorage.getItem('tm_theme')); if(t&&t.name!=='blue'&&t.name!=='mono'){ if(t.name&&t.name!=='cream') document.documentElement.setAttribute('data-theme',t.name); var r=document.documentElement.style; r.setProperty('--p',t.p); r.setProperty('--s',(t.s==='#ff7906'||t.s==='#6b6e74')?'#c2410c':t.s); r.setProperty('--c',t.c);} } catch(e){} })();</script>
+<script>(function(){ try { var t=JSON.parse(localStorage.getItem('tm_theme')); if(t&&t.name!=='blue'&&t.name!=='mono'){ if(t.name&&t.name!=='cream') document.documentElement.setAttribute('data-theme',t.name); var r=document.documentElement.style; r.setProperty('--p',t.p); r.setProperty('--s',(!t.name||t.name==='cream')?'#c8ccbf':t.s); r.setProperty('--c',(!t.name||t.name==='cream')?'#144038':t.c);} } catch(e){} })();</script>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.basemaps.cartocdn.com https://unpkg.com; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -28,13 +28,13 @@
 <style>
 :root{
   --p:#ffffff;
-  --s:#c2410c;
-  --c:#2c2c2c;
+  --s:#c8ccbf;
+  --c:#144038;
   --paper:#ffffff;
   --paper-2:#f6f3ee;
   --paper-3:#efeadf;
   --surface:#ffffff;
-  --ink:#1a1611;
+  --ink:#144038;
   --ink-2:#423b32;
   --muted:#6f6a60;
   --muted-2:#9b9488;
@@ -417,7 +417,7 @@ body{background:var(--paper);font-family:var(--sans);color:var(--ink);-webkit-fo
   opacity: 1;
   transform: translateX(calc((var(--si, 0) + 1) * -40px));
 }
-.swatch[data-theme="cream"]  { background: #c2410c }
+.swatch[data-theme="cream"]  { background: #c8ccbf }
 .swatch[data-theme="blue"]   { background: #0779ff }
 .swatch[data-theme="green"]  { background: #37af5d }
 .swatch[data-theme="purple"] { background: #db30f5 }
@@ -688,7 +688,7 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
 @media(max-width:560px){ .scr-wrap .marker{ display:none; } }@media(max-width:760px){.feat .scr-wrap .screen,.feat .scr-wrap .marker{display:none!important}.feat .scr-wrap{overflow:visible}.feat .scr-wrap::after{content:"Best viewed on a larger screen";display:flex;align-items:center;justify-content:center;text-align:center;min-height:150px;padding:34px 24px;border:1px dashed var(--line,#cfcfcf);border-radius:16px;background:var(--paper-2,#f2f2f2);color:var(--muted,#8a8a8a);font:500 13px/1.5 var(--sans,system-ui,sans-serif);letter-spacing:.01em}}@media(max-width:600px){#hcs{aspect-ratio:auto}#hcs .hcs-track,#hcs .hcs-dots{display:none!important}#hcs::after{content:"Best viewed on a larger screen";display:flex;align-items:center;justify-content:center;text-align:center;min-height:200px;padding:34px 24px;border:1px dashed var(--line,#cfcfcf);border-radius:16px;background:var(--paper-2,#f2f2f2);color:var(--muted,#8a8a8a);font:500 13px/1.5 var(--sans,system-ui,sans-serif);letter-spacing:.01em}}
 </style>
 <style>.plio-break{margin:44px auto;max-width:680px}.plio-break img{width:100%;height:auto;display:block}</style>
-<link id="topnav-css" rel="stylesheet" href="../assets/site-nav.css?v=2">
+<link id="topnav-css" rel="stylesheet" href="../assets/site-nav.css?v=grey">
 <style id="ui-overrides">
 /* normalise Final-UI feat layout so every screen shares the same edges + width */
 #features .feat .feat-inner{max-width:var(--maxw)!important;margin-left:auto!important;margin-right:auto!important;padding-left:32px!important;padding-right:32px!important;box-sizing:border-box!important}
@@ -726,7 +726,7 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
 @media(max-width:860px){.siblings .sib-grid{grid-template-columns:1fr 1fr!important}}
 @media(max-width:560px){.siblings .sib-grid{grid-template-columns:1fr!important}}
 .sib-card h3{margin:0 0 8px!important}
-.sib-metric{display:block;font:600 12px/1.35 var(--mono);letter-spacing:.03em;color:var(--s,#ff7906);margin:0 0 12px;text-transform:none}
+.sib-metric{display:block;font:600 12px/1.35 var(--mono);letter-spacing:.03em;color:var(--s,#c8ccbf);margin:0 0 12px;text-transform:none}
 .sib-card .sib-desc{display:block;font:400 14px/1.6 var(--sans);color:var(--muted);margin:0}
 </style>
 <style id="otherwork-match">
@@ -743,7 +743,7 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
 .siblings a.proj:hover .proj-inner{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.18)}
 .siblings .proj-label{margin-top:18px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"name metric" "desc desc";align-items:baseline;column-gap:14px;row-gap:6px;padding:0 2px;text-align:left}
 .siblings .proj-label__client{grid-area:name;font:600 clamp(1.05rem,1.8vw,1.35rem)/1.05 var(--sans);letter-spacing:-.02em;color:var(--ink)}
-.siblings .proj-label__metric{grid-area:metric;justify-self:end;align-self:baseline;font:600 11px/1 var(--sans);letter-spacing:.04em;color:#c2410c;white-space:nowrap;margin:0}
+.siblings .proj-label__metric{grid-area:metric;justify-self:end;align-self:baseline;font:600 11px/1 var(--sans);letter-spacing:.04em;color:#c8ccbf;white-space:nowrap;margin:0}
 .siblings .proj-label__desc{grid-area:desc;font:400 13px/1.45 var(--sans);color:var(--ink);opacity:.6}
 @media(min-width:1280px){.siblings .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.siblings .grid{grid-template-columns:repeat(2,1fr);gap:28px 22px}}@media(max-width:425px){.siblings .grid{grid-template-columns:1fr;gap:32px}}
 @media(max-width:560px){.siblings .proj-label{grid-template-columns:1fr;grid-template-areas:"name" "metric" "desc";row-gap:4px}.siblings .proj-label__metric{justify-self:start;white-space:normal}.siblings .proj-label__desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
@@ -757,7 +757,7 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
 
 .finux *, .finux *::before, .finux *::after{ box-sizing: border-box; margin: 0; padding: 0; }
 .finux{
-  --bg: #131210;
+  --bg: #144038;
   --bg-2: #1b1a16;
   --bg-3: #211f1a;
   --panel: #1c1b17;
@@ -800,7 +800,7 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
     linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
   background-size: 130px 130px, 130px 130px;
 }
-.finux ::selection{ background: var(--yellow); color: #131210; }
+.finux ::selection{ background: var(--yellow); color: #144038; }
 .finux .hazard{
   height: 10px;
   background: repeating-linear-gradient(-45deg, var(--yellow) 0 16px, #14130f 16px 30px);
@@ -1346,7 +1346,7 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
 .finux .seg-toggle{ display: flex; border: 1px solid var(--line); }
 .finux .seg-toggle div{ flex: 1; text-align: center; padding: 9px 4px; font-family: var(--mono); font-size: 12px; color: var(--muted); border-right: 1px solid var(--line); }
 .finux .seg-toggle div:last-child{ border-right: none; }
-.finux .seg-toggle div.on{ background: var(--yellow); color: #131210; font-weight: 700; }
+.finux .seg-toggle div.on{ background: var(--yellow); color: #144038; font-weight: 700; }
 .finux .calc-right{ padding: 22px; display: grid; gap: 14px; align-content: start; background: var(--panel); }
 .finux .calc-out{ display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--line-soft); }
 .finux .calc-out .col{ font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
@@ -1356,7 +1356,7 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
 .finux .calc-hero .ch-v{ font-family: var(--display); font-weight: 800; font-size: 52px; line-height: 1; color: var(--yellow); margin: 4px 0; }
 .finux .calc-hero .ch-s{ font-family: var(--mono); font-size: 11px; color: var(--ink-2); }
 .finux .calc-disc{ font-family: var(--mono); font-size: 10px; color: var(--muted-2); line-height: 1.5; border-top: 1px dashed var(--line); padding-top: 10px; }
-.finux .calc-cta{ background: var(--yellow); color: #131210; font-family: var(--display); font-weight: 700; font-size: 18px; text-transform: uppercase; text-align: center; padding: 12px; letter-spacing: 0.02em; }
+.finux .calc-cta{ background: var(--yellow); color: #144038; font-family: var(--display); font-weight: 700; font-size: 18px; text-transform: uppercase; text-align: center; padding: 12px; letter-spacing: 0.02em; }
 .finux .matrix{
   width: 100%; border-collapse: collapse; border: 1px solid var(--line); background: var(--panel);
   font-family: var(--sans); font-size: 14px;
@@ -1381,7 +1381,7 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
   width: 30px; height: 22px; font-family: var(--mono); font-size: 10px; font-weight: 700;
   color: var(--muted-2); border: 1px solid var(--line);
 }
-.finux .plat.on{ color: #131210; background: var(--yellow); border-color: var(--yellow); }
+.finux .plat.on{ color: #144038; background: var(--yellow); border-color: var(--yellow); }
 .finux .win-chip{
   font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
   padding: 4px 9px; border: 1px solid var(--good); color: var(--good); background: var(--good-soft); white-space: nowrap;
@@ -1443,7 +1443,7 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
 /* finux, dark Saira doc remapped to light Finning project theme */
 .finux{
   --bg:#f6f3ee;--bg-2:#fbfaf6;--bg-3:#f3efe7;--panel:#ffffff;--steel:#f6f3ee;--steel-2:#ece7dd;
-  --line:#d9d3c7;--line-soft:#ece7dd;--ink:#1a1611;--ink-2:#423b32;--muted:#6f6a60;--muted-2:#9b9488;
+  --line:#d9d3c7;--line-soft:#ece7dd;--ink:#144038;--ink-2:#423b32;--muted:#6f6a60;--muted-2:#9b9488;
   --yellow:#9a7400;--yellow-2:#b88a00;--yellow-deep:#7a5b00;--yellow-soft:rgba(255,199,44,.16);--yellow-line:rgba(154,116,0,.45);
   --good:#16a34a;--good-soft:rgba(22,163,74,.13);--warn:#d97706;--warn-soft:rgba(217,119,6,.14);--bad:#dc2626;--bad-soft:rgba(220,38,38,.12);
   --display:'Fira Sans',sans-serif;--sans:'Inter',sans-serif;--mono:'Fira Sans',sans-serif;
@@ -1502,7 +1502,7 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
 <style id="a11y-fixes">
 .hcs-playpause{position:absolute;bottom:16px;right:14px;z-index:7;width:30px;height:30px;border-radius:50%;border:1px solid var(--border,#e0e0e0);background:rgba(255,255,255,.86);color:#333;font:700 10px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.hcs-playpause:hover{color:#000}@media(max-width:600px){.hcs-playpause{display:none}}
 
-:focus-visible{outline:2px solid var(--accent,#ff7906)!important;outline-offset:2px;border-radius:3px}
+:focus-visible{outline:2px solid var(--accent,#144038)!important;outline-offset:2px;border-radius:3px}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto!important}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -1512,13 +1512,13 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
   .hero{min-height:auto!important}
 }
 </style>
-<style id="a11y-skip">.skip-link{position:absolute;left:-9999px;top:0;z-index:1000;background:#2c2c2c;color:#fff;padding:10px 18px;border-radius:0 0 8px 0;font:600 14px/1 'Inter',sans-serif;text-decoration:none}.skip-link:focus{left:0}#main:focus{outline:none}</style>
+<style id="a11y-skip">.skip-link{position:absolute;left:-9999px;top:0;z-index:1000;background:#144038;color:#fff;padding:10px 18px;border-radius:0 0 8px 0;font:600 14px/1 'Inter',sans-serif;text-decoration:none}.skip-link:focus{left:0}#main:focus{outline:none}</style>
 <style id="other-work-enh">
 /* ENHANCEMENT: other-work cards — 2-up, badges, no subtitles */
 .siblings .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .siblings .section-head__sub{display:none!important}
 .proj-inner{position:relative}
-.proj-badge{position:absolute;top:12px;right:12px;z-index:2;background:var(--s,#c2410c);color:#fff;font:700 11px/1 'Inter',sans-serif;letter-spacing:.02em;padding:7px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.18);pointer-events:none;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proj-badge{position:absolute;top:12px;right:12px;z-index:2;background:var(--s,#c8ccbf);color:#fff;font:700 11px/1 'Inter',sans-serif;letter-spacing:.02em;padding:7px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.18);pointer-events:none;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <style id="no-h-scroll">/* clip stray horizontal overflow (footer CONTACT text) without creating a scroll container, keeps position:sticky working */@supports (overflow-x: clip){html,body{overflow-x:clip}}</style>
 <style id="feat-centre">
@@ -1526,7 +1526,8 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
 .feat .scr-wrap,#features .feat .scr-wrap{margin-left:auto!important;margin-right:auto!important}
 .feat .callouts,#features .feat .callouts{max-width:900px;margin-left:auto!important;margin-right:auto!important}
 </style>
-<link rel="stylesheet" href="../assets/case-study.css">
+<link rel="stylesheet" href="../assets/case-study.css?v=grey">
+<link rel="stylesheet" href="../assets/glass-nav.css?v=grey">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1534,33 +1535,18 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
   <div class="topnav__links">
     <a class="topnav__link" href="../index.html">Home</a>
     <a class="topnav__link" href="../about.html">About</a>
-    <div class="topnav__work">
-      <button class="topnav__work-btn" aria-haspopup="true" aria-expanded="false">Projects<svg viewBox="0 0 12 8" fill="none"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="topnav__dropdown">
-        <a class="topnav__dd-item" href="../olx/olx.html" data-tiles="olx"><span class="topnav__dd-name">Dealer Permissions</span></a>
-        <a class="topnav__dd-item" href="../assistant/assistant.html" data-tiles="ai-assistant"><span class="topnav__dd-name">AI Assistant</span></a>
-        <a class="topnav__dd-item" href="../analytics-reporting/analytics-reporting.html" data-tiles="esg-analytics-reporting"><span class="topnav__dd-name">Analytics and Reporting</span></a>
-        <a class="topnav__dd-item" href="../data-model/data-model.html" data-tiles="portfolio-data-model"><span class="topnav__dd-name">Restructuring Data Model</span></a>
-        <a class="topnav__dd-item" href="../finning/finning.html" data-tiles="finning"><span class="topnav__dd-name">Finance Calculator</span></a>
-        <a class="topnav__dd-item" href="../onbuy/onbuy.html" data-tiles="marketplace-checkout"><span class="topnav__dd-name">Marketplace Checkout</span></a>
-        <div class="topnav__tiles" aria-hidden="true"><div class="topnav__tilegroup" data-tiles="olx"><img src="../assets/work/olx/nav-1.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/olx/nav-2.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/olx/nav-3.webp" alt="" loading="lazy" decoding="async" width="260" height="260"></div><div class="topnav__tilegroup" data-tiles="ai-assistant"><img src="../assets/work/ai-assistant/nav-1.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/ai-assistant/nav-2.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/ai-assistant/nav-3.webp" alt="" loading="lazy" decoding="async" width="260" height="260"></div><div class="topnav__tilegroup" data-tiles="esg-analytics-reporting"><img src="../assets/work/esg-analytics-reporting/nav-1.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/esg-analytics-reporting/nav-2.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/esg-analytics-reporting/nav-3.webp" alt="" loading="lazy" decoding="async" width="260" height="260"></div><div class="topnav__tilegroup" data-tiles="portfolio-data-model"><img src="../assets/work/portfolio-data-model/nav-1.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/portfolio-data-model/nav-2.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/portfolio-data-model/nav-3.webp" alt="" loading="lazy" decoding="async" width="260" height="260"></div><div class="topnav__tilegroup" data-tiles="finning"><img src="../assets/work/finning/nav-1.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/finning/nav-2.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/finning/nav-3.webp" alt="" loading="lazy" decoding="async" width="260" height="260"></div><div class="topnav__tilegroup" data-tiles="marketplace-checkout"><img src="../assets/work/marketplace-checkout/nav-1.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/marketplace-checkout/nav-2.webp" alt="" loading="lazy" decoding="async" width="260" height="260"><img src="../assets/work/marketplace-checkout/nav-3.webp" alt="" loading="lazy" decoding="async" width="260" height="260"></div></div>
-      </div>
-    </div>
+    <a class="topnav__link" href="../work.html">Work</a>
+  </div>
+  <div class="topnav__links topnav__links--solo">
+    <a class="topnav__link" href="../vault/">Vault</a>
   </div>
   <button class="topnav__burger" id="topnavBurger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 <div class="topnav__mobile" id="topnavMobile">
   <a class="topnav__mlink" href="../index.html">Home</a>
   <a class="topnav__mlink" href="../about.html">About</a>
-  <button class="topnav__mwork" type="button" aria-expanded="false">Projects<svg viewBox="0 0 12 8" fill="none"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <div class="topnav__mgrid">
-  <a class="topnav__mproj" href="../olx/olx.html"><span class="topnav__mname">Dealer Permissions</span></a>
-  <a class="topnav__mproj" href="../assistant/assistant.html"><span class="topnav__mname">AI Assistant</span></a>
-  <a class="topnav__mproj" href="../analytics-reporting/analytics-reporting.html"><span class="topnav__mname">Analytics and Reporting</span></a>
-  <a class="topnav__mproj" href="../data-model/data-model.html"><span class="topnav__mname">Restructuring Data Model</span></a>
-  <a class="topnav__mproj" href="../finning/finning.html"><span class="topnav__mname">Finance Calculator</span></a>
-  <a class="topnav__mproj" href="../onbuy/onbuy.html"><span class="topnav__mname">Marketplace Checkout</span></a>
-  </div>
+  <a class="topnav__mlink" href="../vault/">Vault</a>
+  <a class="topnav__mlink" href="../work.html">Work</a>
 </div>
 
 <a class="nav-btn nav-btn--2" href="../index.html" aria-label="Home">HOME</a>
@@ -1615,16 +1601,19 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
     <div class="cs-wrap">
       <h1 class="cs-hero__title">Finance Calculator</h1>
       <p class="cs-hero__summary">Finning</p>
-      <dl class="cs-meta"><div><dt>Role</dt><dd>UX/UI Designer (contract)</dd></div><div><dt>Year</dt><dd>2021 to 2022</dd></div><div><dt>Team</dt><dd>3 designers, 3 developers, 1 project manager, 1 analyst</dd></div><div><dt>Tags</dt><dd>Finance UX, Mobile-first, Lead generation, B2B</dd></div></dl>
+      <dl class="cs-meta"><div><dt>Role</dt><dd>UX/UI Designer (contract)</dd></div><div><dt>Year</dt><dd>2021 to 2022</dd></div><div><dt>Team</dt><dd>3 designers, 3 developers, 1 project manager, 1 analyst</dd></div></dl>
       <div class="cs-plate"><img src="../assets/home-projects/finning.webp" alt="An excavator in a quarry." width="1280" height="720" fetchpriority="high" decoding="async"></div>
     </div>
   </header>
   <div class="cs-wrap">
     <section class="cs-block" aria-labelledby="cs-context"><h2 id="cs-context">Context</h2><p>Buying heavy equipment from Finning ran through a salesperson. A customer showed interest, a rep worked up a configuration, and a finance quote came back after rounds of back and forth. It worked, but it was slow and opaque on price, and it tied the sales team up in early questions that did not need a person yet. The brief: make the site a lead engine for Caterpillar.</p></section>
+    <section class="cs-block cs-gallery-block cs-gallery-block--after-context" aria-label="Gallery"><p class="cs-gallery__note">Rebuilt concept for visuals, not the exact shipped interface.</p><div class="cs-gallery"><figure><img src="../assets/work/finning/g1.webp" alt="The finance calculator on a laptop and a phone." loading="lazy" decoding="async" width="2880" height="1500"><figcaption>Drag the amount or the term and the monthly figure updates as you go.</figcaption></figure></div></section>
     <section class="cs-block" aria-labelledby="cs-approach"><h2 id="cs-approach">Approach</h2><p>I led discovery and UX across the catalogue, product detail, the calculator and the handoff to sales. A benchmark against John Deere, JCB and Hyundai found one gap: only JCB answered the finance question before the call.</p><p>Research across five audience segments showed that qualification anxiety, not form length, was what stopped buyers. Personas and user stories turned that into a build, designed mobile-first because buyers check prices on the job site, not only at a desk.</p></section>
-    <section class="cs-block cs-gallery-block" aria-label="Gallery"><p class="cs-gallery__note">Rebuilt concept for visuals, not the exact shipped interface.</p><div class="cs-gallery"><figure><img src="../assets/work/finning/g1.webp" alt="The finance calculator on a laptop and a phone." loading="lazy" decoding="async" width="2880" height="1500"><figcaption>Drag the amount or the term and the monthly figure updates as you go.</figcaption></figure><figure><img src="../assets/work/finning/g2.webp" alt="The machine catalogue with a monthly price on every row." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Every machine in the catalogue shows a monthly price, not just a cash price.</figcaption></figure><figure><img src="../assets/work/finning/g3.webp" alt="Reserving a machine and the finance figure, on two phones." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>On a phone, a buyer can hold a machine and take the figure to their finance lead.</figcaption></figure><figure><img src="../assets/work/finning/f-mega-menu.webp" alt="The Products menu open over the catalogue, with a spotlight machine." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>The Products menu opens the whole range, with a monthly price up front.</figcaption></figure><figure><img src="../assets/work/finning/f-search.webp" alt="Search suggestions that match a monthly budget." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Search understands a monthly budget, not just a model name.</figcaption></figure></div></section>
+    <section class="cs-block cs-gallery-block" aria-label="More images"><div class="cs-gallery"><figure><img src="../assets/work/finning/g2.webp" alt="The machine catalogue with a monthly price on every row." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Every machine in the catalogue shows a monthly price, not just a cash price.</figcaption></figure><figure><img src="../assets/work/finning/g3.webp" alt="Reserving a machine and the finance figure, on two phones." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>On a phone, a buyer can hold a machine and take the figure to their finance lead.</figcaption></figure></div></section>
     <section class="cs-block" aria-labelledby="cs-decisions"><h2 id="cs-decisions">Key decisions</h2><p>Finance comes before the call, with a monthly repayment estimate beside the machine rather than behind a form. The callback comes after the numbers, appearing once a buyer has seen what the machine costs per month. The calculator qualifies rather than sells: the call to action is to request this quote, and a person still closes the deal. One thing we cut was a long quote form with every variable up front, as sensible defaults kept the calculator to the few inputs that change the decision.</p></section>
+    <section class="cs-block cs-gallery-block" aria-label="Images"><div class="cs-gallery"><figure><img src="../assets/work/finning/f-mega-menu.webp" alt="The Products menu open over the catalogue, with a spotlight machine." loading="lazy" decoding="async" width="1800" height="1200"><figcaption>The Products menu opens the whole range, with a monthly price up front.</figcaption></figure></div></section>
     <section class="cs-block" aria-labelledby="cs-outcome"><h2 id="cs-outcome">Outcome</h2><p>Buyers could see a monthly repayment estimate before talking to sales. The callback request sat where interest was highest, right after the numbers. Catalogue, specs and finance came together in one portal that works on a phone.</p><p>From machine to an indicative monthly repayment in under a minute. More qualified leads were the expected outcome the A/B programme was set up to test, not a measured result.</p></section>
+    <div class="cs-plate cs-plate--end"><figure><img src="../assets/work/finning/f-search.webp" alt="Search suggestions that match a monthly budget." loading="lazy" decoding="async" width="1800" height="1200"></figure></div>
   </div>
 </article>
 
@@ -1643,7 +1632,6 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
     <div class="footer__links">
       <a class="footer__link" href="mailto:thomascmbanefo@gmail.com">thomascmbanefo@gmail.com</a>
       <a class="footer__link" href="https://linkedin.com/in/thomas-mbanefo" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="footer__link" href="../Thomas_Mbanefo_CV.pdf" target="_blank" rel="noopener">Resume</a>
       <span class="footer__copy">&copy; 2026 Thomas Mbanefo. All rights reserved.</span>
     </div>
   </div>
@@ -1807,7 +1795,7 @@ html[data-theme="blue"] .dialect-tab.active,html[data-theme="green"] .dialect-ta
 </script>
 <div class="picker" id="picker">
   <button class="picker-toggle" id="pickerToggle" aria-label="Change theme"><svg class="picker-ico" viewBox="0 0 512 512" aria-hidden="true" style="width:100%;height:100%;display:block;overflow:visible"><path fill="currentColor" fill-rule="evenodd" d="M13 258a172 172 0 1 0 344 0 172 172 0 1 0-344 0ZM110 180a30 30 0 1 0 60 0 30 30 0 1 0-60 0Zm105-15a30 30 0 1 0 60 0 30 30 0 1 0-60 0ZM100 300a32 32 0 1 0 64 0 32 32 0 1 0-64 0Z"/><path fill="currentColor" d="M470 46C452 40 432 54 416 78c-10 14-24 23-40 27-23 5-37 23-37 45 0 25 20 45 45 45 29 0 54-25 68-62 13-33 35-82 18-87Z"/><path fill="currentColor" d="M356 206c12 14 30 24 50 25-6 69-34 174-74 221-12 14-27 8-25-16 5-76 23-166 49-230Z"/></svg></button>
-  <div class="swatch" data-theme="cream"  data-p="#ffffff" data-s="#c2410c" data-c="#2c2c2c"></div>
+  <div class="swatch" data-theme="cream"  data-p="#ffffff" data-s="#c8ccbf" data-c="#144038"></div>
   <div class="swatch" data-theme="green"  data-p="#37af5d" data-s="#005319" data-c="#c6ff00"></div>
   <div class="swatch" data-theme="purple" data-p="#3c0350" data-s="#db30f5" data-c="#fce9ff"></div>
 </div>
@@ -1817,7 +1805,7 @@ const picker = document.getElementById('picker');
 document.getElementById('pickerToggle').addEventListener('click', () => picker.classList.toggle('open'));
 function tmThemeName(){ try { const t=JSON.parse(localStorage.getItem('tm_theme')); if(t&&t.name) return t.name; } catch(e){} return 'cream'; }
 function tmSyncSwatches(name){ let vi=0; document.querySelectorAll('.swatch').forEach(s=>{ if(s.dataset.theme===name){s.style.display='none';} else {s.style.display='';s.style.setProperty('--si',vi++);} }); }
-function tmApply(t){ const root=document.documentElement; if(t.name&&t.name!=='cream') root.setAttribute('data-theme',t.name); else root.removeAttribute('data-theme'); root.style.setProperty('--p',t.p); root.style.setProperty('--s',(t.s==='#ff7906'||t.s==='#6b6e74')?'#c2410c':t.s); root.style.setProperty('--c',t.c); }
+function tmApply(t){ const root=document.documentElement; if(t.name&&t.name!=='cream') root.setAttribute('data-theme',t.name); else root.removeAttribute('data-theme'); root.style.setProperty('--p',t.p); root.style.setProperty('--s',(!t.name||t.name==='cream')?'#c8ccbf':t.s); root.style.setProperty('--c',(!t.name||t.name==='cream')?'#144038':t.c); }
 tmSyncSwatches(tmThemeName());
 document.querySelectorAll('.swatch').forEach(sw=>{ sw.addEventListener('click', ()=>{ const theme={p:sw.dataset.p,s:sw.dataset.s,c:sw.dataset.c,name:sw.dataset.theme}; tmApply(theme); try{localStorage.setItem('tm_theme',JSON.stringify(theme));}catch(e){} tmSyncSwatches(theme.name); }); });
 </script>
@@ -1963,8 +1951,9 @@ document.querySelectorAll('.swatch').forEach(sw=>{ sw.addEventListener('click', 
 .figure{width:100%!important;max-width:900px!important;grid-template-columns:1fr!important;gap:26px!important;margin:0 auto!important}
 .callouts{position:static!important;top:auto!important;padding-top:4px!important}
 </style>
-<script id="topnav-js" src="../assets/site-nav.js" defer></script>
-<script src="../assets/particles.js" defer></script>
-<script src="../assets/case-study.js" defer></script>
+<script id="topnav-js" src="../assets/site-nav.js?v=grey" defer></script>
+<script src="../assets/particles.js?v=grey" defer></script>
+<script src="../assets/case-study.js?v=grey" defer></script>
+<script src="../assets/footer.js?v=grey" defer></script>
 </body>
 </html>
