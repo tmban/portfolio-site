@@ -685,6 +685,8 @@ img { display: block }
 }
 @media (prefers-reduced-motion: reduce) { .tl-date { transition: none; } }
 @media (hover: none) { .tl-card:hover { transform: none; box-shadow: none; } }
+/* Mobile: the logo sits above the company and role instead of beside them. */
+@media (max-width: 640px) { .tl-head { flex-direction: column; align-items: flex-start; gap: 12px; } }
 .tl-item { opacity: 0; transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
 .tl-left { transform: translateX(-20px); }
 .tl-right { transform: translateX(20px); }
@@ -781,10 +783,52 @@ img { display: block }
   </ul>
   </section>
 
+  <style id="range-mobile">
+/* Mobile: capabilities two to a row instead of one per line. */
+@media (max-width: 640px) {
+  .tm-range { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tm-range li { display: flex; align-items: center; justify-content: center; text-align: center; font-size: .95rem; padding: .65em .6em; border-radius: 22px; }
+}
+/* Very small phones: a touch smaller so the longest words still fit a column */
+@media (max-width: 360px) {
+  .tm-range li { font-size: .82rem; padding: .65em .4em; }
+}
+</style>
   <!-- CAPABILITIES -->
   <section class="tm-section" aria-labelledby="range-h">
     <div class="section-head"><h2 class="section-head__title" id="range-h">Capabilities</h2></div>
     <ul class="tm-range"><li>Enterprise SaaS</li><li>Online marketplaces</li><li>Automotive classifieds</li><li>Data products</li><li>Product design</li><li>User research</li><li>Usability testing</li><li>Information architecture</li><li>Data models</li><li>Permissions and roles</li><li>Multi-account products</li><li>Dashboards</li><li>Reporting workflows</li><li>Data visualisation</li><li>AI assistants</li><li>Design systems</li><li>Prototyping</li><li>Front-end development</li><li>UX audits</li><li>Design handoff</li></ul>
+    <script>
+    /* Mobile: the capabilities sit two to a row. Which ones wrap onto two lines depends on the
+       phone's width, so measure them: one-line chips go first, then the two-line ones, so each
+       row holds chips of the same height. Desktop keeps the HTML order. */
+    (function () {
+      var list = document.querySelector('.tm-range'); if (!list) return;
+      var mq = matchMedia('(max-width: 640px)');
+      function pair() {
+        var lis = [].slice.call(list.children);
+        lis.forEach(function (li) { li.style.order = ''; });
+        if (!mq.matches) return;
+        /* One-line chips first, then the two-line ones, each group in its original order */
+        var r = document.createRange();
+        lis.forEach(function (li, i) {
+          r.selectNodeContents(li);
+          var lh = parseFloat(getComputedStyle(li).lineHeight) || 20;
+          li.style.order = (r.getBoundingClientRect().height > lh * 1.5 ? 100 : 0) + i;
+        });
+      }
+      pair();
+      /* Measure again once the web font is in: wraps measured in the fallback font are wrong */
+      if (document.fonts) { document.fonts.ready.then(pair); document.fonts.addEventListener('loadingdone', pair); }
+      addEventListener('load', function () { pair(); setTimeout(pair, 1000); });
+      /* Measure again when the list's own width changes (rotation, resizing), once the layout has settled */
+      var w = list.clientWidth, t;
+      new ResizeObserver(function () {
+        if (list.clientWidth === w) return; w = list.clientWidth;
+        clearTimeout(t); t = setTimeout(function () { requestAnimationFrame(pair); }, 150);
+      }).observe(list);
+    })();
+    </script>
   </section>
 
   <!-- THINGS YOU MIGHT ASK -->
