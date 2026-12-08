@@ -594,7 +594,7 @@ img { display: block }
 </style>
 <style id="no-h-scroll">/* clip stray horizontal overflow (footer CONTACT text) without creating a scroll container, keeps position:sticky working */@supports (overflow-x: clip){html,body{overflow-x:clip}}</style>
 <link rel="stylesheet" href="assets/case-study.css?v=grey">
-<link rel="stylesheet" href="assets/sections.css?v=grey">
+<link rel="stylesheet" href="assets/sections.css?v=teams">
 <style id="about-updates">
 /* Projects: hover tiles for OLX. */
 #row-olx:hover ~ .project-tiles .tile-olx .project-tile{opacity:1;transform:translate(calc(-50% + var(--tx,0px)),calc(-50% + var(--ty,0px))) scale(1) rotate(var(--rot,0deg))}
@@ -700,7 +700,7 @@ img { display: block }
 .about-hero.wk-hero { padding-bottom: 0; }
 .about-hero.wk-hero .about-hero__eyebrow { margin-bottom: 0; }
 </style>
-<link rel="stylesheet" href="assets/work.css?v=grey">
+<link rel="stylesheet" href="assets/work.css?v=nosel">
 <link rel="stylesheet" href="assets/glass-nav.css?v=burger">
 </head>
 <body class="fade">
@@ -733,19 +733,7 @@ img { display: block }
     <h1 class="section-head__title about-hero__eyebrow">Work</h1>
   </section>
 
-  <!-- TEAMS I WORK WITH (same four cards as About), then the projects -->
-  <section class="tm-section" aria-labelledby="who-h">
-  <div class="section-head"><h2 class="section-head__title" id="who-h">Teams I work with</h2></div>
-  <ul class="tm-who" aria-labelledby="who-h">
-    <li class="tm-who__card" style="--card-bg:#c8ccbf;--card-fg:#144038"><h3 class="tm-who__name">Teams that ship in sprints</h3><p class="tm-who__desc">I&#x27;ve done my best work inside agile teams, designing a sprint ahead and staying close while things are built. Short loops keep the design honest.</p></li>
-    <li class="tm-who__card" style="--card-bg:#1f5b66;--card-fg:#ede6d3"><h3 class="tm-who__name">Engineers who ask why</h3><p class="tm-who__desc">I bring engineers in early. Checking what is feasible while a design is still a sketch saves everyone a rewrite, and the questions usually make it better.</p></li>
-    <li class="tm-who__card" style="--card-bg:#c81e4a;--card-fg:#ede6d3"><h3 class="tm-who__name">Researchers and users</h3><p class="tm-who__desc">Working closely with a UX researcher taught me to plan sessions around real scenarios and edge cases, then turn what we hear into decisions the team can build.</p></li>
-    <li class="tm-who__card" style="--card-bg:#256e52;--card-fg:#ede6d3"><h3 class="tm-who__name">Product owners with hard problems</h3><p class="tm-who__desc">Messy structure, real stakes and many kinds of user. Those are the products I enjoy most, and where structure-first design makes the biggest difference.</p></li>
-  </ul>
-  </section>
-
-  <section class="wk-section" aria-labelledby="sel-h">
-    <div class="section-head"><h2 class="section-head__title" id="sel-h">Selected work</h2></div>
+  <section class="wk-section" aria-label="Selected work">
     <div class="wk-filters" role="group" aria-label="Filter by type"><button class="wk-filter" type="button" data-ind="all" aria-pressed="true">All</button><button class="wk-filter" type="button" data-ind="saas" aria-pressed="false">B2B SaaS</button><button class="wk-filter" type="button" data-ind="ecommerce" aria-pressed="false">E-commerce</button><button class="wk-filter" type="button" data-ind="ai" aria-pressed="false">AI</button></div>
     <div class="wk-grid">
       <a class="wk-card wk-span-7" href="olx/olx.html" data-ind="saas"><img src="assets/home-projects/olx.webp" alt="Cars lined up outside a dealership." loading="lazy" decoding="async"><span class="wk-card__scrim" aria-hidden="true"></span><span class="wk-card__top"><span class="wk-chip">B2B SaaS</span><span class="wk-chip wk-chip--year">2026</span></span><span class="wk-card__bottom"><span class="wk-card__client">OLX</span><h3 class="wk-card__title">Account Permissions</h3><span class="wk-card__desc">Who can do what in which account, and what happens to people when an account changes, on an automotive marketplace.</span></span></a>

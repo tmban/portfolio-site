@@ -35,7 +35,7 @@ html body .wk-card__title { margin: 0; color: #fff; font-family: 'Fira Sans', sa
 html body .wk-home .grid-wrap { max-width: 1224px !important; }
 
 /* Work page */
-.wk-section { max-width: 1224px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px) clamp(80px, 10vw, 140px); box-sizing: content-box; }
+.wk-section { max-width: 1224px; margin: 0 auto; padding: clamp(20px, 3vw, 32px) clamp(20px, 5vw, 48px) clamp(80px, 10vw, 140px); box-sizing: content-box; }
 .wk-filters { position: sticky; top: 84px; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
 .wk-filter { height: 40px; padding: 0 18px; border-radius: 999px; cursor: pointer;
   font: 500 14px/1 'Inter', sans-serif; color: var(--c, #144038);

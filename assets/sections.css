@@ -241,7 +241,7 @@
 .tm-who__card { display: flex; flex-direction: column; gap: 14px; padding: 26px 24px 28px; border-radius: 18px; background: var(--card-bg); color: var(--card-fg); transition: transform .3s var(--tm-ease), box-shadow .3s var(--tm-ease); }
 .tm-who__card:hover { transform: scale(1.02) rotate(-.6deg); box-shadow: 0 18px 44px rgba(0, 0, 0, .18); }
 .tm-who__icon { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; background: color-mix(in srgb, currentColor 14%, transparent); }
-.tm-who__name { margin: 0; font-family: 'Fira Sans', sans-serif !important; font-size: 1.3rem; font-weight: 800; line-height: 1.05; letter-spacing: -.01em; text-transform: uppercase; color: inherit; }
+.tm-who__name { margin: 0; font-family: 'Fira Sans', sans-serif !important; font-size: 1.3rem; font-weight: 400; line-height: 1.05; letter-spacing: -.01em; text-transform: uppercase; color: inherit; }
 .tm-who__desc { margin: 0; font-size: .95rem; line-height: 1.6; font-weight: 400; color: inherit; }
 @media (max-width: 600px) { .tm-who { grid-template-columns: 1fr; max-width: 520px; } }
 @media (hover: none), (prefers-reduced-motion: reduce) { .tm-who__card:hover { transform: none; box-shadow: none; } }
