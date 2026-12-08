@@ -70,7 +70,7 @@ html body .topnav__link[aria-current="page"],
 html body .topnav__work.is-current .topnav__work-btn { background: var(--gl-on); color: var(--gl-on-ink); }
 html body .topnav__link:focus-visible,
 html body .topnav__work-btn:focus-visible,
-html body .topnav__burger:focus-visible { outline: 2px solid #c8ccbf; outline-offset: 2px; }
+html body .topnav__burger:focus-visible { outline: 2px solid #144038; outline-offset: 2px; }
 
 html body .topnav__dropdown {
   top: calc(100% + 10px);
@@ -83,10 +83,16 @@ html body .topnav__dd-item { border-radius: 14px; }
 html body .topnav__link[href$="vault/"], html body .topnav__mlink[href$="vault/"] { order: 5; }
 html body .topnav__dd-item:hover { background: rgba(255, 255, 255, .85); }
 
+/* The burger is just its three lines: no frosted circle behind it. The 44px box stays as the tap area. */
 html body .topnav__burger {
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: 8px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 html body .topnav__mobile {
   top: 84px;
@@ -104,7 +110,7 @@ html body .topnav__mlink { border-bottom-color: var(--gl-edge); }
 html body .topnav__mlink[aria-current="page"] { color: #144038; text-decoration: underline; text-underline-offset: 4px; }
 
 @media (prefers-reduced-transparency: reduce) {
-  html body .topnav__links, html body .topnav__burger, html body .topnav__dropdown, html body .topnav__mobile { background: #fff; }
+  html body .topnav__links, html body .topnav__dropdown, html body .topnav__mobile { background: #fff; }
 }
 
 /* Vault sits on its own: its own capsule in the bar, and a small gap above it in the mobile menu */
