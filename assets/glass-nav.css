@@ -98,21 +98,23 @@ html body .topnav__mobile {
   top: 84px;
   left: auto;
   right: clamp(16px, 3.4vw, 48px);
-  width: min(220px, calc(100vw - 24px));
-  padding: 4px 16px 6px;
+  width: max-content;
+  min-width: 168px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
   border-radius: 24px;
   background: rgba(255, 255, 255, .78);
   transform-origin: top right;
 }
-/* Vault is ordered last, so it drops the divider */
-html body .topnav__mobile .topnav__mlink[href$="vault/"] { border-bottom: 0; }
-html body .topnav__mlink { border-bottom-color: var(--gl-edge); }
-html body .topnav__mlink[aria-current="page"] { color: #144038; text-decoration: underline; text-underline-offset: 4px; }
+/* Menu items: no dividers, each a pill as wide as the longest label. The current page gets a soft green fill and bolder text. */
+html body .topnav__mobile .topnav__mlink { border-bottom: 0; padding: 12px 18px; border-radius: 12px; text-decoration: none; transition: background-color .25s; }
+html body .topnav__mobile .topnav__mlink:hover { background: rgba(255, 255, 255, .85); }
+html body .topnav__mobile .topnav__mlink[aria-current="page"] { background: #d7e6dc; color: #144038; font-weight: 600; text-decoration: none; }
 
 @media (prefers-reduced-transparency: reduce) {
   html body .topnav__links, html body .topnav__dropdown, html body .topnav__mobile { background: #fff; }
 }
 
-/* Vault sits on its own: its own capsule in the bar, and a small gap above it in the mobile menu */
+/* Vault keeps its own capsule in the bar; in the mobile menu it sits evenly with the rest */
 html body .topnav__mobile .topnav__mlink[href$="vault/"],
-html body .topnav__mobile .topnav__mlink[href="#/"] { margin-top: 10px; }
+html body .topnav__mobile .topnav__mlink[href="#/"] { margin-top: 0; }
