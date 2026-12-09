@@ -49,7 +49,7 @@
 .cs-gallery img { cursor: zoom-in; }
 .cs-gallery figure:first-child { grid-column: 1 / -1; }
 .cs-gallery figcaption { font-size: .9rem; line-height: 1.45; color: var(--cs-muted); margin-top: 10px; }
-.cs-block .cs-gallery__note { font-size: .8rem; color: var(--cs-muted); margin: 0 0 clamp(20px, 3vw, 32px) !important; text-align: center !important; }
+.cs-block .cs-gallery__note { font-size: .8rem; color: var(--cs-muted); margin: 0 0 calc(clamp(64px, 9vw, 120px) + 14px) !important; text-align: center !important; }
 
 .cs-end { padding: clamp(48px, 7vw, 88px) 0; }
 .cs-end a { max-width: 560px; }
@@ -387,5 +387,5 @@ body { background: transparent !important; }
 /* A gallery with an even number of images is all pairs; an odd one opens with a full-width image */
 .cs-gallery figure:first-child:nth-last-child(2n) { grid-column: auto; }
 /* Closing image after the outcome, the same size as the hero */
-.cs-plate--end { margin-top: clamp(48px, 6vw, 80px); margin-bottom: clamp(48px, 6vw, 80px); }
+.cs-plate--end { margin-top: calc(clamp(64px, 9vw, 120px) + 14px); margin-bottom: clamp(48px, 6vw, 80px); }
 .cs-plate--end figure { margin: 0; }
