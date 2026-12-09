@@ -48,8 +48,8 @@
 .cs-gallery figure { margin: 0; }
 .cs-gallery img { cursor: zoom-in; }
 .cs-gallery figure:first-child { grid-column: 1 / -1; }
-.cs-gallery figcaption { font-size: .9rem; line-height: 1.45; color: var(--cs-muted); margin-top: 10px; }
-.cs-block .cs-gallery__note { font-size: .8rem; color: var(--cs-muted); margin: 0 0 calc(clamp(64px, 9vw, 120px) + 14px) !important; text-align: center !important; }
+.cs-gallery figcaption { font-size: .8rem; line-height: 1.45; color: var(--cs-muted); margin-top: 10px; }
+.cs-block .cs-gallery__note { font-size: .9rem; color: var(--cs-muted); margin: 0 0 calc(clamp(64px, 9vw, 120px) + 14px) !important; text-align: center !important; }
 
 .cs-end { padding: clamp(48px, 7vw, 88px) 0; }
 .cs-end a { max-width: 560px; }
@@ -253,7 +253,7 @@ body { background: transparent !important; }
   color: var(--c) !important; margin: 0 0 clamp(20px, 3vw, 32px) !important; opacity: 1 !important;
 }
 .cs-block p, .cs-process p, .cs-process .sec-sub, .cs-process .s-sub, .cs-process .r-p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-.cs-process figcaption, .cs-process td p, .cs-process th p, .cs-gallery figcaption { text-align: left; }
+.cs-process td p, .cs-process th p { text-align: left; }
 .cs-wrap > .cs-block:last-child { padding-bottom: clamp(24px, 3vw, 40px); }
 
 /* Text sections in a narrower column (the gallery stays wide). */
@@ -389,3 +389,6 @@ body { background: transparent !important; }
 /* Closing image after the outcome, the same size as the hero */
 .cs-plate--end { margin-top: calc(clamp(64px, 9vw, 120px) + 14px); margin-bottom: clamp(48px, 6vw, 80px); }
 .cs-plate--end figure { margin: 0; }
+
+/* Image captions: small and centred under every image (the note above the gallery is the larger one). */
+.cs-gallery figcaption, .cs-process figcaption, .fp figcaption, .cs-process .fp figcaption { font-size: .8rem !important; text-align: center !important; }
