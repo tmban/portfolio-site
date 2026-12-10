@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script>document.documentElement.dataset.theme = 'light'</script>
-    <script type="module" crossorigin src="/vault/assets/index-DKs6BPPV.js?v=cafe1"></script>
+    <script type="module" crossorigin src="/vault/assets/index-DKs6BPPV.js?v=nogames1"></script>
     <link rel="stylesheet" crossorigin href="/vault/assets/index-C4RMHUl5.css">
     <style id="vault-menu-pill">html body .topnav__mobile{width:max-content;min-width:168px;max-width:calc(100vw - 24px);padding:6px}html body .topnav__mobile .topnav__mlink{border-bottom:0;padding:12px 18px;border-radius:12px;text-decoration:none;transition:background-color .25s}html body .topnav__mobile .topnav__mlink:hover{background:rgba(255,255,255,.85)}html body .topnav__mobile .topnav__mlink[href="#/"],html body .topnav__mobile .topnav__mlink[href$="vault/"]{margin-top:0}html body .topnav__mobile .topnav__mlink[aria-current="page"]{background:#d7e6dc;color:#144038;font-weight:600;text-decoration:none}</style>
   </head>
@@ -32,6 +32,14 @@
     <div id="root"></div>
     <script id="vault-hero-play">/* Phones can block muted autoplay (Low Power Mode): start the hero and on-screen card videos on a touch. */
     (function(){function go(){document.querySelectorAll('.orbit-card video, .card video, .mood-item video').forEach(function(v){var r=v.getBoundingClientRect();if(v.getAttribute('src')&&v.paused&&r.bottom>0&&r.top<innerHeight){v.play().catch(function(){})}})}['touchstart','touchend','click'].forEach(function(t){document.addEventListener(t,go,{passive:true})});document.addEventListener('visibilitychange',function(){if(!document.hidden)go()})})();</script>
+    <style id="card-title-only">html body .card .card-bottom p{display:none!important}</style>
+    <style id="grid-tail">/* The grid's 7-5 / 4-4-4 rhythm can end on a short row; stretch what is left to fill it. */
+      @media (min-width:1101px){
+        html body .grid>.card.span-4:nth-child(10n+3):nth-last-child(2),html body .grid>.card.span-4:nth-child(10n+4):last-child,
+        html body .grid>.card.span-4:nth-child(10n+8):nth-last-child(2),html body .grid>.card.span-4:nth-child(10n+9):last-child{grid-column:span 6}
+        html body .grid>.card.span-4:nth-child(10n+3):last-child,html body .grid>.card.span-4:nth-child(10n+8):last-child{grid-column:span 12}
+      }
+    </style>
     <style id="project-extras">
       .lp-stills{max-width:1040px;margin:0 auto;padding-top:clamp(48px,6vw,80px)}
       .lp-stills h2{font-family:'Fira Sans',sans-serif;font-size:clamp(1.6rem,3.6vw,52px);font-weight:900;text-transform:uppercase;letter-spacing:.02em;line-height:1;text-align:center;color:var(--c,#144038);margin:0 0 clamp(20px,3vw,32px)}
