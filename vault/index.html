@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <base href="/vault/">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vault · Thomas Mbanefo</title>
@@ -27,6 +28,35 @@
     <script type="module" crossorigin src="/vault/assets/index-DKs6BPPV.js?v=nogames1"></script>
     <link rel="stylesheet" crossorigin href="/vault/assets/index-C4RMHUl5.css">
     <style id="vault-menu-pill">html body .topnav__mobile{width:max-content;min-width:168px;max-width:calc(100vw - 24px);padding:6px}html body .topnav__mobile .topnav__mlink{border-bottom:0;padding:12px 18px;border-radius:12px;text-decoration:none;transition:background-color .25s}html body .topnav__mobile .topnav__mlink:hover{background:rgba(255,255,255,.85)}html body .topnav__mobile .topnav__mlink[href="#/"],html body .topnav__mobile .topnav__mlink[href$="vault/"]{margin-top:0}html body .topnav__mobile .topnav__mlink[aria-current="page"]{background:#d7e6dc;color:#144038;font-weight:600;text-decoration:none}</style>
+      <script id="share-path">
+      // A project's address in the bar is its share page, vault/r/<id>/ (one per project, made with its own preview
+      // tags), so a link copied from here previews as that project. The hash still drives the Vault. <base> keeps the
+      // Vault's relative files resolving to /vault/ whatever the path.
+      (function(){
+        var P={"little-pour-cafe":{"t":"Little Pour Café","d":"A neighbourhood café built for the browser. It opens on the counter, where the espresso machine pulls a shot and steams milk, and from there you can step in and walk the room."},"kilbride":{"t":"Whiskey Ad","d":"One continuous eight-second take of a whiskey pour, from tight on the pour back to the served drink, rendered in Blender's Cycles."},"fleur-de-muse":{"t":"Fleur de Muse","d":"A site for a London florist who does weddings, events and studio collaborations. Her flowers are anything but generic, so the site couldn't be either."},"storming-dragonstone":{"t":"Storming Dragonstone","d":"A longship, a war fleet, a volcanic fortress and three dragons, running live in the browser, with every hull, wave, stone and wing made in code."},"open-water":{"t":"No Safe Harbour","d":"A buoy in a storm: something floating that feels properly heavy, with rain coming down and foam ripping off the waves."},"halden":{"t":"Halden","d":"A site for an interiors and fitness client who designs, sources and installs everything from kitchens and bathrooms to full gym fit-outs."},"under-wraps":{"t":"Under Wraps","d":"The big reveal: a silk sheet sliding off a car, made in Blender."},"car-on-bridge":{"t":"Night Crossing","d":"A ten-second night shot on a suspension bridge: two sports cars side by side while the camera weaves between them, rendered in Blender's Cycles."},"orbital-outpost":{"t":"Orbital Outpost","d":"A lived-in outpost on a dusty planet at sunset: one frame that sells scale, light and dust."}}, S='https://thomasmbanefo.com', D={t:document.title,d:'',i:''};
+        function tag(sel,attr){return document.querySelector(sel);}
+        var og={t:tag('meta[property="og:title"]'),d:tag('meta[property="og:description"]'),i:tag('meta[property="og:image"]'),u:tag('meta[property="og:url"]')};
+        if(og.d)D.d=og.d.content; if(og.i)D.i=og.i.content; var Du=og.u&&og.u.content;
+        function sync(){
+          if(!/^\/vault\//.test(location.pathname))return;
+          var m=location.hash.match(/^#\/r\/([\w-]+)/), p=m&&P[m[1]], want=p?'/vault/r/'+m[1]+'/':'/vault/';
+          if(location.pathname!==want)history.replaceState(history.state,'',want+location.search+location.hash);
+          if(og.t)og.t.content=p?p.t:D.t; if(og.d)og.d.content=p?p.d:D.d;
+          if(og.i)og.i.content=p?S+'/vault/og/'+m[1]+'.jpg':D.i; if(og.u)og.u.content=p?S+want:Du;
+        }
+        addEventListener('hashchange',sync); sync();
+        // Back and Forward between two addresses with different paths fire popstate but no hashchange, which is all the
+        // Vault's router listens to, so pass one on (a second for the same hash changes nothing).
+        addEventListener('popstate',function(){ dispatchEvent(new HashChangeEvent('hashchange')); });
+        // With <base>, an in-page link like #/r/x would resolve to /vault/#/r/x and reload the page when the bar shows a
+        // share path, so it only changes the hash, as it does on /vault/.
+        document.addEventListener('click',function(e){
+          var a=e.target.closest&&e.target.closest('a[href^="#"]');
+          if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
+          e.preventDefault(); location.hash=a.getAttribute('href');
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
@@ -52,6 +82,24 @@
       @media (max-width:900px){.lp-grid{grid-template-columns:1fr 1fr;gap:14px}.lp-grid a,.lp-grid a.s7,.lp-grid a.s5{grid-column:span 1;height:clamp(200px,40vw,340px)}.lp-grid a.s7{grid-column:span 2}}
       @media (max-width:560px){.lp-grid{grid-template-columns:1fr}.lp-grid a,.lp-grid a.s7,.lp-grid a.s5,.lp-grid a.big{grid-column:span 1;height:auto;aspect-ratio:var(--ar,16/9)}}
     </style>
+    <style id="hero-cube">
+      /* The hero: the Vivid Vault cube in the middle of the orbit in place of the clay head, and square cards. */
+      html body .orbit .figure{height:min(46svh,420px);aspect-ratio:786/880;place-items:center}
+      html body .orbit .figure img{object-position:center;-webkit-mask-image:none;mask-image:none;filter:drop-shadow(0 24px 40px rgba(0,0,0,.28))}
+      html body .orbit .figure img:not([data-vv]){visibility:hidden}
+      html body .orbit-card{width:clamp(100px,11vw,190px)}
+      html body .orbit-card .media{aspect-ratio:1/1}
+      html body .orbit-card .media-video{object-position:center}
+      @media (max-width:700px){html body .orbit .figure{height:min(22svh,170px)} html body .orbit-card{width:84px}}
+    </style>
+    <script id="hero-cube-js">
+      // The Vault draws the head itself (media/head.png); this swaps in the cube whenever it renders the hero.
+      (function(){
+        var SRC='media/vv-cube.png';
+        function swap(){ document.querySelectorAll('.orbit .figure img:not([data-vv])').forEach(function(i){ i.setAttribute('data-vv',''); i.src=SRC; i.removeAttribute('srcset'); i.alt='Vivid Vault'; }); }
+        new MutationObserver(swap).observe(document.documentElement,{childList:true,subtree:true}); swap();
+      })();
+    </script>
     <script id="project-extras-js">/* Extras on some project pages: a live link under the film, and stills under the overview. */
     (function(){
       var X={'little-pour-cafe':{live:'https://little-pour-cafe.netlify.app/',dir:'/vault/stills/little-pour-cafe/',stills:[
