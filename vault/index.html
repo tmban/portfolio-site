@@ -100,18 +100,22 @@
         new MutationObserver(swap).observe(document.documentElement,{childList:true,subtree:true}); swap();
       })();
     </script>
-    <script id="project-extras-js">/* Extras on some project pages: a live link under the film, and stills under the overview. */
+    <script id="project-extras-js">/* Extras on some project pages: a live link under the film, and stills under the overview. A still's optional fifth
+       field is a CSS object-position, for a frame whose subject sits near an edge the grid's crop would cut. */
     (function(){
       var X={'little-pour-cafe':{live:'https://little-pour-cafe.netlify.app/',dir:'/vault/stills/little-pour-cafe/',stills:[
         ['corner_hero_16x9','s7 big','16/9','The café on its corner in the rain'],['puddle_4x5','s5 big','4/5','The shopfront reflected in a puddle'],
         ['glass_16x9','','16/9','Rain on the window, the bar behind'],['car_window_16x9','','16/9','Café lights in a parked car window'],['park_gate_4x5','','4/5','The café through the park railings'],
-        ['corner_tight_4x5','s5 big','4/5','The corner up close'],['road_low_16x9','s7 big','16/9','The street from road level']]}};
+        ['corner_tight_4x5','s5 big','4/5','The corner up close'],['road_low_16x9','s7 big','16/9','The street from road level']]},
+        'kilbride':{dir:'/vault/stills/kilbride/',stills:[
+        ['bar_low_16x9','s7 big','16/9','The served drink at bar height, the bottle behind'],['bartender_4x5','s5 big','4/5','The bartender out of focus behind the glass','50% 100%'],
+        ['mat_4x5','s5 big','4/5','The Vivid Vault mark on the bar mat'],['pour_16x9','s7 big','16/9','Mid-pour, from the customer side']]}};
       var arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
       function run(){
         var m=location.hash.match(/^#\/r\/([a-z0-9-]+)/),x=m&&X[m[1]];if(!x)return;
         var hero=document.querySelector('.vp-hero'),wrap=document.querySelector('.vp-wrap');if(!hero||!wrap||wrap.querySelector('.lp-stills'))return;
         if(x.live){var v=hero.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();v.style.display='none'}hero.className='vp-hero vp-hero--live';var a=document.createElement('a');a.className='vp-start';a.href=x.live;a.target='_blank';a.rel='noopener';a.innerHTML='<div class="cover cover-lg"><img alt="" decoding="async" draggable="false" src="'+x.dir+'frozen.jpg"></div><span class="vp-start__btn">Open in a new tab <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span>';hero.appendChild(a)}
-        if(x.stills){var s=document.createElement('section');s.className='lp-stills';s.setAttribute('aria-label','Stills');s.innerHTML='<div class="lp-grid">'+x.stills.map(function(t){var u=x.dir+t[0]+'.jpg';return '<a class="'+t[1]+'" style="--ar:'+t[2]+'" href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="'+t[3]+'" loading="lazy" decoding="async"></a>'}).join('')+'</div>';wrap.appendChild(s)}
+        if(x.stills){var s=document.createElement('section');s.className='lp-stills';s.setAttribute('aria-label','Stills');s.innerHTML='<div class="lp-grid">'+x.stills.map(function(t){var u=x.dir+t[0]+'.jpg';return '<a class="'+t[1]+'" style="--ar:'+t[2]+'" href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="'+t[3]+'"'+(t[4]?' style="object-position:'+t[4]+'"':'')+' loading="lazy" decoding="async"></a>'}).join('')+'</div>';wrap.appendChild(s)}
       }
       new MutationObserver(run).observe(document.getElementById('root'),{childList:true,subtree:true});addEventListener('hashchange',run);run();
     })();</script>
