@@ -32,5 +32,32 @@
     <div id="root"></div>
     <script id="vault-hero-play">/* Phones can block muted autoplay (Low Power Mode): start the hero and on-screen card videos on a touch. */
     (function(){function go(){document.querySelectorAll('.orbit-card video, .card video, .mood-item video').forEach(function(v){var r=v.getBoundingClientRect();if(v.getAttribute('src')&&v.paused&&r.bottom>0&&r.top<innerHeight){v.play().catch(function(){})}})}['touchstart','touchend','click'].forEach(function(t){document.addEventListener(t,go,{passive:true})});document.addEventListener('visibilitychange',function(){if(!document.hidden)go()})})();</script>
+    <style id="project-extras">
+      .lp-stills{max-width:1040px;margin:0 auto;padding-top:clamp(48px,6vw,80px)}
+      .lp-stills h2{font-family:'Fira Sans',sans-serif;font-size:clamp(1.6rem,3.6vw,52px);font-weight:900;text-transform:uppercase;letter-spacing:.02em;line-height:1;text-align:center;color:var(--c,#144038);margin:0 0 clamp(20px,3vw,32px)}
+      .lp-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+      .lp-grid a{display:block;grid-column:span 4;height:clamp(220px,22vw,320px);border-radius:24px;overflow:hidden;background:#161513}
+      .lp-grid a.s7{grid-column:span 7}.lp-grid a.s5{grid-column:span 5}
+      .lp-grid a.big{height:clamp(280px,32vw,480px)}
+      .lp-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+      .lp-grid a:hover img{transform:scale(1.03)}
+      @media (max-width:900px){.lp-grid{grid-template-columns:1fr 1fr;gap:14px}.lp-grid a,.lp-grid a.s7,.lp-grid a.s5{grid-column:span 1;height:clamp(200px,40vw,340px)}.lp-grid a.s7{grid-column:span 2}}
+      @media (max-width:560px){.lp-grid{grid-template-columns:1fr}.lp-grid a,.lp-grid a.s7,.lp-grid a.s5,.lp-grid a.big{grid-column:span 1;height:auto;aspect-ratio:var(--ar,16/9)}}
+    </style>
+    <script id="project-extras-js">/* Extras on some project pages: a live link under the film, and stills under the overview. */
+    (function(){
+      var X={'little-pour-cafe':{live:'https://little-pour-cafe.netlify.app/',dir:'/vault/stills/little-pour-cafe/',stills:[
+        ['corner_hero_16x9','s7 big','16/9','The café on its corner in the rain'],['puddle_4x5','s5 big','4/5','The shopfront reflected in a puddle'],
+        ['glass_16x9','','16/9','Rain on the window, the bar behind'],['car_window_16x9','','16/9','Café lights in a parked car window'],['park_gate_4x5','','4/5','The café through the park railings'],
+        ['corner_tight_4x5','s5 big','4/5','The corner up close'],['road_low_16x9','s7 big','16/9','The street from road level']]}};
+      var arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+      function run(){
+        var m=location.hash.match(/^#\/r\/([a-z0-9-]+)/),x=m&&X[m[1]];if(!x)return;
+        var hero=document.querySelector('.vp-hero'),wrap=document.querySelector('.vp-wrap');if(!hero||!wrap||wrap.querySelector('.lp-stills'))return;
+        if(x.live){var v=hero.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();v.style.display='none'}hero.className='vp-hero vp-hero--live';var a=document.createElement('a');a.className='vp-start';a.href=x.live;a.target='_blank';a.rel='noopener';a.innerHTML='<div class="cover cover-lg"><img alt="" decoding="async" draggable="false" src="'+x.dir+'frozen.jpg"></div><span class="vp-start__btn">Open in a new tab <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span>';hero.appendChild(a)}
+        if(x.stills){var s=document.createElement('section');s.className='lp-stills';s.setAttribute('aria-label','Stills');s.innerHTML='<div class="lp-grid">'+x.stills.map(function(t){var u=x.dir+t[0]+'.jpg';return '<a class="'+t[1]+'" style="--ar:'+t[2]+'" href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="'+t[3]+'" loading="lazy" decoding="async"></a>'}).join('')+'</div>';wrap.appendChild(s)}
+      }
+      new MutationObserver(run).observe(document.getElementById('root'),{childList:true,subtree:true});addEventListener('hashchange',run);run();
+    })();</script>
   </body>
 </html>
