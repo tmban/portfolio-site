@@ -782,6 +782,20 @@ img { display: block }
   </ul>
   </section>
 
+  <!-- RECOMMENDATIONS: an orange panel with a deck of cards to flick through -->
+<section class="tm-recs" aria-labelledby="recs-h">
+  <div class="section-head"><h2 class="section-head__title" id="recs-h">Recommendations</h2></div>
+    <div class="tm-deck" data-deck tabindex="0" aria-roledescription="carousel" aria-label="Recommendations. Use the arrow keys to move through them.">
+      <span class="tm-deck__ghost tm-deck__ghost--a" aria-hidden="true"></span>
+      <span class="tm-deck__ghost tm-deck__ghost--b" aria-hidden="true"></span>
+      <figure class="tm-deck__card" data-card style="--card-bg:#2a7a5a;--card-fg:#ede6d3" aria-roledescription="slide" aria-label="1 of 3"><div class="tm-deck__body"><figcaption class="tm-deck__person"><img src="assets/recommendations/marius.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><cite>Marius Arnautu</cite><span>Product Engineer</span></figcaption><blockquote class="tm-deck__quote">Working with Thomas at Evora Global was a genuine pleasure. He is easy to collaborate with, naturally curious, and always asks the right questions to help the team land on a solid solution. Calm, approachable and a clear communicator.</blockquote></div></figure>
+      <figure class="tm-deck__card" data-card style="--card-bg:#1f5b66;--card-fg:#ede6d3" aria-roledescription="slide" aria-label="2 of 3"><div class="tm-deck__body"><figcaption class="tm-deck__person"><img src="assets/recommendations/dan.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><cite>Dan Pierce</cite><span>Product Owner</span></figcaption><blockquote class="tm-deck__quote">Thomas managed complex design systems across Evora Global&#x27;s SaaS suite, through multiple rebrands and a merger, always balancing UX, modern visuals and technical feasibility. Enjoyable to have in my Scrum team, quick to act on feedback, with a good sense of humour.</blockquote></div></figure>
+      <figure class="tm-deck__card" data-card style="--card-bg:#C81E4A;--card-fg:#ede6d3" aria-roledescription="slide" aria-label="3 of 3"><div class="tm-deck__body"><figcaption class="tm-deck__person"><img src="assets/recommendations/gobi.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><cite>Gobi Aroganam</cite><span>UX Researcher</span></figcaption><blockquote class="tm-deck__quote">Thomas was my closest design partner at Evora Global. He came to every research session curious and with the right questions, worked through the scenarios and edge cases with users, and turned what we heard into decisions the team could build. Calm, easy to work with and always clear about why a design changed.</blockquote></div></figure>
+      <p class="tm-sr-only" aria-live="polite" data-deck-status></p>
+      <div class="tm-deck__nav"><button type="button" class="tm-deck__btn" data-deck-prev aria-label="Previous recommendation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button><ol class="tm-deck__dots" aria-hidden="true"><li></li><li></li><li></li></ol><button type="button" class="tm-deck__btn" data-deck-next aria-label="Next recommendation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button></div>
+    </div>
+</section>
+
   <!-- THINGS YOU MIGHT ASK -->
 <section class="tm-section tm-section--end" aria-labelledby="faq-h">
   <div class="tm-wrap">
