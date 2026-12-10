@@ -4,7 +4,7 @@
     <base href="/vault/">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vault · Thomas Mbanefo</title>
+    <title>Vault</title>
     <meta name="description" content="Things Thomas Mbanefo has made: Blender films, interactive three.js scenes, websites and a game." />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="https://thomasmbanefo.com/vault/" />
@@ -36,12 +36,12 @@
         var P={"little-pour-cafe":{"t":"Little Pour Café","d":"A neighbourhood café built for the browser. It opens on the counter, where the espresso machine pulls a shot and steams milk, and from there you can step in and walk the room."},"kilbride":{"t":"Whiskey Ad","d":"One continuous eight-second take of a whiskey pour, from tight on the pour back to the served drink, rendered in Blender's Cycles."},"fleur-de-muse":{"t":"Fleur de Muse","d":"A site for a London florist who does weddings, events and studio collaborations. Her flowers are anything but generic, so the site couldn't be either."},"storming-dragonstone":{"t":"Storming Dragonstone","d":"A longship, a war fleet, a volcanic fortress and three dragons, running live in the browser, with every hull, wave, stone and wing made in code."},"open-water":{"t":"No Safe Harbour","d":"A buoy in a storm: something floating that feels properly heavy, with rain coming down and foam ripping off the waves."},"halden":{"t":"Halden","d":"A site for an interiors and fitness client who designs, sources and installs everything from kitchens and bathrooms to full gym fit-outs."},"under-wraps":{"t":"Under Wraps","d":"The big reveal: a silk sheet sliding off a car, made in Blender."},"car-on-bridge":{"t":"Night Crossing","d":"A ten-second night shot on a suspension bridge: two sports cars side by side while the camera weaves between them, rendered in Blender's Cycles."},"orbital-outpost":{"t":"Orbital Outpost","d":"A lived-in outpost on a dusty planet at sunset: one frame that sells scale, light and dust."}}, S='https://thomasmbanefo.com', D={t:document.title,d:'',i:''};
         function tag(sel,attr){return document.querySelector(sel);}
         var og={t:tag('meta[property="og:title"]'),d:tag('meta[property="og:description"]'),i:tag('meta[property="og:image"]'),u:tag('meta[property="og:url"]')};
-        if(og.d)D.d=og.d.content; if(og.i)D.i=og.i.content; var Du=og.u&&og.u.content;
+        if(og.t)D.og=og.t.content; if(og.d)D.d=og.d.content; if(og.i)D.i=og.i.content; var Du=og.u&&og.u.content;
         function sync(){
           if(!/^\/vault\//.test(location.pathname))return;
           var m=location.hash.match(/^#\/r\/([\w-]+)/), p=m&&P[m[1]], want=p?'/vault/r/'+m[1]+'/':'/vault/';
           if(location.pathname!==want)history.replaceState(history.state,'',want+location.search+location.hash);
-          if(og.t)og.t.content=p?p.t:D.t; if(og.d)og.d.content=p?p.d:D.d;
+          document.title=p?p.t:D.t; if(og.t)og.t.content=p?p.t:D.og; if(og.d)og.d.content=p?p.d:D.d;
           if(og.i)og.i.content=p?S+'/vault/og/'+m[1]+'.jpg':D.i; if(og.u)og.u.content=p?S+want:Du;
         }
         addEventListener('hashchange',sync); sync();
