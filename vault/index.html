@@ -82,6 +82,15 @@
       @media (max-width:900px){.lp-grid{grid-template-columns:1fr 1fr;gap:14px}.lp-grid a,.lp-grid a.s7,.lp-grid a.s5{grid-column:span 1;height:clamp(200px,40vw,340px)}.lp-grid a.s7{grid-column:span 2}}
       @media (max-width:560px){.lp-grid{grid-template-columns:1fr}.lp-grid a,.lp-grid a.s7,.lp-grid a.s5,.lp-grid a.big{grid-column:span 1;height:auto;aspect-ratio:var(--ar,16/9)}}
     </style>
+    <style id="nav-one-pill">
+      /* The Vault's app draws Vault in a capsule of its own; the other pages have it in the main one. Here the two meet
+         as one: no gap, the inner corners squared, 2px between Work and Vault as between the other links. */
+      @media (min-width:861px){
+        html body .topnav{gap:0}
+        html body .topnav__links:not(.topnav__links--solo){border-top-right-radius:0;border-bottom-right-radius:0;border-right:0;padding-right:1px}
+        html body .topnav__links--solo{border-top-left-radius:0;border-bottom-left-radius:0;border-left:0;padding-left:1px}
+      }
+    </style>
     <style id="hero-cube">
       /* The hero: the Vivid Vault cube in the middle of the orbit in place of the clay head, and square cards. */
       html body .orbit .figure{height:min(46svh,420px);aspect-ratio:786/880;place-items:center}

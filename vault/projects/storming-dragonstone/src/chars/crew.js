@@ -38,6 +38,8 @@
  *             -5.04. Every man was therefore 9 m below a level lens and landed
  *             at 131..445 percent of frame height. Nothing crew.js can do
  *             reaches this shot: it needs a camera parented to the ship.
+ *             FIXED 2026-12-10: main.js now carries the deck lens 1.7 m above
+ *             the boards at ship-space (0.15, 10.5) (SHOTS.deck.ride).
  *   bow       cam (-12.5, 8.5, -21.9) looking to z -420. The hero ship spans
  *             z -15.5..+15.5, i.e. entirely BEHIND this lens. The shot contains
  *             no part of the hero vessel at all, crew or otherwise.
@@ -1899,7 +1901,7 @@ export async function build(ctx) {
   const T = ctx.THREE || THREE;
   const R = rng(0x51a7c3);
   const qual = (ctx.params && ctx.params.quality) || 'high';
-  const HI = qual === 'high' || qual === 'ultra';
+  const HI = qual === 'high';
   const SEG = HI ? 10 : 7;
   const SEG_HERO = HI ? 14 : 9;
 
@@ -3262,6 +3264,7 @@ export async function build(ctx) {
    * console.
    */
   const _sole = new T.Vector3(), _head = new T.Vector3(), _camWas = new T.Vector3(1e9, 1e9, 1e9);
+  const _lensP = new T.Vector3();
   const stageState = { checked: false, soleWorldY: 0, seaY: 0, drown: 0, headY: 0 };
   function assertStaging(t) {
     const hull = ship && ship.hull;
@@ -3299,15 +3302,15 @@ export async function build(ctx) {
         + ` (sole y ${_sole.y.toFixed(2)}, sea ${stageState.seaY.toFixed(2)}). The crew rides ship.js's hull`
         + ' matrix exactly, so this is FREEBOARD in ship.js, not placement here — but the men are in the water.');
     }
-    // the deck lens is fixed in world space at (0.15, 4.5, 10.5), 48 deg: a head
-    // clears its bottom edge only above 4.5 - 0.445 * distance
-    const d = Math.hypot(_head.x - 0.15, _head.z - 10.5);
-    if (_head.y < 4.5 - 0.445 * d) {
+    // the deck lens rides the hull since 2026-12-10 (main.js SHOTS.deck.ride):
+    // 1.7 m above the deck at ship-space (0.15, 10.5), 48 deg, level. A head
+    // clears its bottom edge only above lensY - 0.445 * distance.
+    const lens = ship && ship.eyePoint ? ship.eyePoint(0.15, 10.5, 1.7, _lensP) : _lensP.set(0.15, 4.5, 10.5);
+    const d = Math.hypot(_head.x - lens.x, _head.z - lens.z);
+    if (_head.y < lens.y - 0.445 * d) {
       console.error(`[crew] STAGING: ${f.name}'s head is at world y ${_head.y.toFixed(2)}, below the deck camera's`
-        + ` bottom edge (${(4.5 - 0.445 * d).toFixed(2)}) at ${d.toFixed(1)} m. The roster is staged on the`
-        + ' quarterdeck, which the measured sweep puts in this frame on 15-19 swell phases in 24 at 155-240 px;'
-        + ' this is one of the troughs. The lens is fixed in world space at y 4.5 and the hull heaves +/-3.9 m,'
-        + ' so which it is depends on the wave, not on the placement. See api.staging.');
+        + ` bottom edge (${(lens.y - 0.445 * d).toFixed(2)}) at ${d.toFixed(1)} m. The lens rides the deck, so`
+        + ' this is placement or pitch, not the swell. See api.staging.');
     }
   }
 

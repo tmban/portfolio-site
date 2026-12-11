@@ -59,22 +59,22 @@
   #hint{position:fixed;bottom:24px;left:30px;z-index:10;font-family:Inter,sans-serif;
         font-size:10.5px;color:var(--ink-soft);user-select:none;max-width:52vw}
 
-  #loader{position:fixed;inset:0;background:#08080a;z-index:100;display:flex;flex-direction:column;
-          align-items:center;justify-content:center;gap:22px;transition:opacity 1.0s var(--ease-vv)}
-  #loader.done{opacity:0;pointer-events:none}
-  .cw{width:48px;height:48px;perspective:340px}
-  .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;
-        animation:spin 2.6s var(--ease-vv) infinite}
-  .cube div{position:absolute;inset:0;border-radius:5px}
-  .f1{background:var(--primary);transform:rotateY(0) translateZ(24px)}
-  .f2{background:#d9451f;transform:rotateY(90deg) translateZ(24px)}
-  .f3{background:var(--charcoal);transform:rotateY(180deg) translateZ(24px)}
-  .f4{background:#b83a1a;transform:rotateY(-90deg) translateZ(24px)}
-  .f5{background:var(--cream);transform:rotateX(90deg) translateZ(24px)}
-  .f6{background:var(--charcoal);transform:rotateX(-90deg) translateZ(24px)}
-  @keyframes spin{0%{transform:rotateX(-20deg) rotateY(0)}100%{transform:rotateX(-20deg) rotateY(360deg)}}
-  #loader p{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.30em;
-            color:#3E3A34;margin:0}
+  /* The Vivid Vault loading screen, the same one Little Pour Café uses (2026-12-11):
+     the spinning cube, a line of text with the percentage, and a thin orange bar. */
+  #loader{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+          background:#08080a;color:#F4ECDD;font:500 14px/1.4 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+          transition:opacity .9s cubic-bezier(.22,1,.36,1),visibility 0s .9s;z-index:100}
+  #loader.done{opacity:0;visibility:hidden;pointer-events:none}
+  #loader img{width:56px;height:auto;animation:vv-spin 3.2s linear infinite;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+  #loader .vv-row{display:flex;gap:10px;align-items:baseline;letter-spacing:.01em}
+  #loader .vv-pct{font:500 12px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;color:rgba(244,236,221,.6);min-width:3.5em}
+  #loader .vv-bar{width:168px;height:2px;background:rgba(244,236,221,.16);border-radius:2px;overflow:hidden}
+  #loader .vv-bar i{display:block;height:100%;background:#FF5629;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  #loader .vv-bar.ind i{width:40%;transform:none;animation:vv-ind 1.4s cubic-bezier(.45,0,.55,1) infinite}
+  #loader #loadSt{display:none}
+  @keyframes vv-spin{from{transform:perspective(400px) rotateY(0)}to{transform:perspective(400px) rotateY(360deg)}}
+  @keyframes vv-ind{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+  @media (prefers-reduced-motion: reduce){#loader img,#loader .vv-bar.ind i{animation:none}#loader{transition:none}}
 
   #err{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);color:#ff6b6b;
        font-family:'JetBrains Mono',monospace;font-size:11px;max-width:82%;text-align:left;
@@ -173,10 +173,12 @@
 
 <button id="restore" title="Show the controls again">CONTROLS</button>
 
-<div id="loader"><div class="cw"><div class="cube">
-  <div class="f1"></div><div class="f2"></div><div class="f3"></div>
-  <div class="f4"></div><div class="f5"></div><div class="f6"></div></div></div>
-  <p id="loadSt">BUILDING</p></div>
+<div id="loader" role="status" aria-live="polite">
+  <img src="../../media/vv-cube-256.png" alt="" />
+  <div class="vv-row"><span>Loading the espresso machine</span><span class="vv-pct" id="loadPct"></span></div>
+  <div class="vv-bar ind"><i></i></div>
+  <p id="loadSt"></p>
+</div>
 <div id="err"></div>
 
 <script type="module">

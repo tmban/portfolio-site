@@ -710,7 +710,15 @@ export const LOOK = {
      0.086 / 0.093 / 0.114 and R/B 0.914 / 0.911 / 0.886, against
      Dragonstone-s7's 0.109 and 0.907. midTint is set the same way, against the
      plate's midtone R/B 1.013 and the scene's own 0.838 at that band. */
-  midTint: [1.095, 1.005, 0.885],      // warm, R/B 1.237, linear chroma 0.192
+  /* 2026-12-11, Thomas: "this entire project has like a yellow hue". It did.
+     splitLo/splitHi put the frame median at w 1.00, so this warm arm was not
+     a midtone accent, it was a filter over the whole picture: the sea read
+     olive, the foam cream, the sky khaki. Was [1.095, 1.005, 0.885] (R/B
+     1.237). At [1.03, 1.00, 0.97] (R/B 1.06) the sea is steel grey-blue and
+     foam is white again, while the sails, braziers and sunlit stone keep
+     their warmth, because that warmth is in the light and the materials, not
+     in the grade. Frame mean R/B on the approach view 0.871 -> 0.827. */
+  midTint: [1.03, 1.00, 0.97],         // near neutral, R/B 1.06
   topTint: [0.840, 1.000, 1.545],      // cool, R/B 0.544, linear chroma 0.456
   satShadow: 0.44,                     // shadow-keyed saturation gain, keyed on (1-w)
   splitLo: 0.05,
@@ -1689,7 +1697,7 @@ export async function build(ctx) {
      multisamples the default framebuffer, the moment RenderPass redirects into
      a target it is gone. MSAA resolves geometry coverage, supersampling
      resolves everything else; the rigging needs both. */
-  const samplesFor = (q) => (!q ? 4 : q.oceanSeg >= 256 ? 4 : 0);
+  const samplesFor = (q) => (!q ? 4 : q.msaa !== undefined ? q.msaa : q.oceanSeg >= 256 ? 4 : 0);
   /* quality.taa is the flag the project already uses to mean "spend budget on
      resolving sub-pixel detail". `ultra` (oceanSeg 512) gets 2.5x, `high`
      (384) 2.0x, `med` 1.5x, which is where the cost/benefit turns for a mid
@@ -1697,14 +1705,26 @@ export async function build(ctx) {
      ultra is separated from high this round because 2.5x is 6.25 samples per
      output pixel against 4.0 and costs 56% more scene raster, which `high`
      cannot spend while it carries the 60 fps target. See LOOK.ssaaUltra. */
+  /* 2026-12-10: the wanted factor and a pixel budget now come from the quality
+     table (params.js ssaa / px), and the budget is applied to the real buffer,
+     so a retina screen or the adaptive resolution in main.js changes the
+     factor instead of multiplying the cost. The old rule read oceanSeg to tell
+     the tiers apart and capped the product with dpr at 2.5. */
   const scaleFor = (q) => {
     if (q && q.taa === false) return 1.0;
-    const seg = q ? q.oceanSeg : 384;
-    const want = seg >= 512 ? LOOK.ssaaUltra : seg >= 384 ? LOOK.ssaaHigh : LOOK.ssaa;
-    const pr = renderer.getPixelRatio();
-    return THREE.MathUtils.clamp(LOOK.ssaaCap / pr, 1.0, want);
+    let want;
+    if (q && q.ssaa !== undefined) want = q.ssaa;
+    else { const seg = q ? q.oceanSeg : 384; want = seg >= 512 ? LOOK.ssaaUltra : seg >= 384 ? LOOK.ssaaHigh : LOOK.ssaa; }
+    const db = renderer.getDrawingBufferSize(new THREE.Vector2());
+    const px = Math.max(1, db.x * db.y);
+    // main.js's adaptive resolution publishes PARAMS.renderScale; the budget
+    // shrinks with it, or a lower pixel ratio would just buy back supersampling
+    const rs = (ctx.params && ctx.params.renderScale) || 1;
+    const budget = q && q.px ? Math.sqrt(q.px * rs * rs / px) : LOOK.ssaaCap / renderer.getPixelRatio();
+    return THREE.MathUtils.clamp(budget, 1.0, want);
   };
 
+  let curQ = ctx.quality;
   let ssSamples = samplesFor(ctx.quality);
   let ssScale = scaleFor(ctx.quality);
 
@@ -1913,7 +1933,12 @@ export async function build(ctx) {
      on the same footing. */
   function resize(w, h) {
     if (!(w > 0) || !(h > 0)) return;
+    // EffectComposer keeps the pixel ratio it was built with, so without this
+    // every pass after the scene (bloom chain, grade, SMAA) stayed at the
+    // boot ratio when main.js lowered the render scale (found 2026-12-10).
+    composer.setPixelRatio(renderer.getPixelRatio());
     composer.setSize(w, h);
+    ssScale = scaleFor(curQ);
     const p = renderer.getPixelRatio();
     const bw = Math.max(2, Math.round(w * p));
     const bh = Math.max(2, Math.round(h * p));
@@ -1950,6 +1975,7 @@ export async function build(ctx) {
   }
 
   function setQuality(qual) {
+    curQ = qual;
     const s = samplesFor(qual);
     const sc = scaleFor(qual);
     if (s !== ssSamples || Math.abs(sc - ssScale) > 1e-3) {

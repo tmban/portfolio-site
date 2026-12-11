@@ -2781,6 +2781,7 @@ export async function build(ctx) {
 
   const AXX = new THREE.Vector3(1, 0, 0), AYY = new THREE.Vector3(0, 1, 0);
   const islC = (ctx.layout && ctx.layout.island && ctx.layout.island.centre) || { x: 34, z: -760 };
+  const SHOAL_R = 470;   // where every track heaves to; resolveStations keeps hulls off it too
 
   for (let i = 0; i < MAX_SHIPS; i++) {
     const [sx, sz, kind] = STATIONS[i];
@@ -2858,7 +2859,7 @@ export async function build(ctx) {
      * cliffs, which is where an invasion fleet actually stops.
      */
     const vx = Math.sin(heading) * -P.speed, vz = Math.cos(heading) * -P.speed;
-    const RING = 470;
+    const RING = SHOAL_R;
     let tStop = 1e6;
     {
       const dx = sx - islC.x, dz = sz - islC.z;
@@ -3606,6 +3607,114 @@ export async function build(ctx) {
     visibleCount = Math.round(clamp(qual && qual.fleet ? qual.fleet : QUALITY.high.fleet, 1, MAX_SHIPS));
   }
 
+  /*
+   * KEEPING HULLS APART (2026-12-11, Thomas: "make sure the collisions here are
+   * realistic"). Every station is aimed at the island and stops on the 470 m
+   * shoal ring, so tracks that converge end in the same water: measured at
+   * t = 70 s, stations 4 and 9 sat 2.8 m apart, centre to centre, two 34 m
+   * hulls through each other, with 5/6 and 8/10 overlapping by a beam or more.
+   *
+   * Each hull is a capsule in plan: its own axis, half-length and radius taken
+   * from the ship's real extents in its own frame (hull, oars and yard), with
+   * GAP metres of water kept between neighbours, and the hero ship is a fixed
+   * capsule they keep clear of too. A few relaxation passes push overlapping
+   * pairs apart along the line of closest approach, then anything pushed
+   * inside the shoal ring goes back onto it. Still a pure function of scene
+   * time: the track is evaluated fresh each frame and the passes are fixed, so
+   * a warm page and a cold one give the same frame, which is the property the
+   * round 5 ratchet fix exists to protect. Hulls already clear of each other
+   * are not touched, so any frame without a collision is unchanged.
+   */
+  const GAP = 5, SEP_PASSES = 6;
+  const _hero = { x: 0, z: 0, hc: 1, hs: 0, seg: 0, r: 0, fixed: true };
+  function footprint(sh) {
+    if (sh.fp) return sh.fp;
+    // the extents in the ship's own frame: undo its placement for one measure
+    const r = sh.root, p = r.position.clone(), ry = r.rotation.y;
+    r.position.set(0, 0, 0); r.rotation.y = 0; r.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(r);
+    r.position.copy(p); r.rotation.y = ry; r.updateMatrixWorld(true);
+    const hx = Math.max(Math.abs(b.min.x), Math.abs(b.max.x));
+    const hz = (b.max.z - b.min.z) * 0.5, cz = (b.max.z + b.min.z) * 0.5;
+    sh.fp = { r: hx, seg: Math.max(0, hz - hx), cz };
+    return sh.fp;
+  }
+  /* Each capsule is sampled as three circles (bow, midships, stern). An exact
+     segment-to-segment test was tried first and popped: two hulls on nearly
+     parallel headings have no unique closest pair, so the push direction
+     flipped between the bow ends and the stern ends and one ship slid 17 m
+     in 1.5 s. Summed circle pushes vary smoothly with position. */
+  const CIRC = [-1, 0, 1];
+  function circ(o, k, out) {
+    const fz = o.cz + CIRC[k] * o.seg;
+    out.x = o.x + fz * o.hs; out.z = o.z + fz * o.hc;
+    return out;
+  }
+  const _ca = { x: 0, z: 0 }, _cb = { x: 0, z: 0 };
+  const _bodies = [];
+  function resolveStations(t, count) {
+    _bodies.length = 0;
+    for (let i = 0; i < ships.length; i++) {
+      const sh = ships[i];
+      const tt = Math.min(t, sh.tStop);
+      sh.x = sh.sx + sh.vx * tt;
+      sh.z = sh.sz + sh.vz * tt;
+      if (i >= count) continue;
+      const fp = footprint(sh);
+      _bodies.push({ sh, x: sh.x, z: sh.z, hc: Math.cos(sh.heading), hs: Math.sin(sh.heading), seg: fp.seg, r: fp.r, cz: fp.cz, fixed: false });
+    }
+    const hero = ctx.api.ship;
+    if (hero && hero.root) {
+      _hero.x = hero.root.position.x; _hero.z = hero.root.position.z;
+      _hero.hc = Math.cos(hero.root.rotation.y); _hero.hs = Math.sin(hero.root.rotation.y);
+      _hero.r = (hero.beam || 7.6) * 0.5 + 4.0;               // oars and spray
+      _hero.seg = Math.max(0, (hero.length || 31) * 0.5 - _hero.r); _hero.cz = 0;
+      _bodies.push(_hero);
+    }
+    for (let pass = 0; pass < SEP_PASSES; pass++) {
+      let moved = false;
+      for (let i = 0; i < _bodies.length; i++) {
+        const A = _bodies[i];
+        for (let j = i + 1; j < _bodies.length; j++) {
+          const B = _bodies[j];
+          if (A.fixed && B.fixed) continue;
+          const reach = A.r + B.r + GAP + A.seg + B.seg;
+          if (Math.abs(A.x - B.x) > reach || Math.abs(A.z - B.z) > reach) continue;
+          // circles sit seg/1 apart, so their radius is padded to cover the
+          // waist between them (r' = sqrt(r^2 + (seg/2)^2) is the exact cover;
+          // a plain + half the spacing over-reaches the ends, so use the cover)
+          let px = 0, pz = 0, hits = 0;
+          const ra = Math.hypot(A.r, A.seg * 0.5), rb = Math.hypot(B.r, B.seg * 0.5);
+          for (let ka = 0; ka < 3; ka++) {
+            circ(A, ka, _ca);
+            for (let kb = 0; kb < 3; kb++) {
+              circ(B, kb, _cb);
+              const dx = _ca.x - _cb.x, dz = _ca.z - _cb.z, d = Math.hypot(dx, dz);
+              const need = ra + rb + GAP;
+              if (d >= need) continue;
+              const k = (need - d) / Math.max(d, 1e-3);
+              px += dx * k; pz += dz * k; hits++;
+            }
+          }
+          if (!hits) continue;
+          px /= hits; pz /= hits;
+          const wa = A.fixed ? 0 : (B.fixed ? 1 : 0.5), wb = 1 - wa;
+          A.x += px * wa; A.z += pz * wa;
+          B.x -= px * wb; B.z -= pz * wb;
+          moved = true;
+        }
+      }
+      // nothing may be pushed onto the shoal: back out to the ring
+      for (const o of _bodies) {
+        if (o.fixed) continue;
+        const dx = o.x - islC.x, dz = o.z - islC.z, R = Math.hypot(dx, dz);
+        if (R < SHOAL_R) { o.x = islC.x + dx / R * SHOAL_R; o.z = islC.z + dz / R * SHOAL_R; }
+      }
+      if (!moved) break;
+    }
+    for (const o of _bodies) if (!o.fixed) { o.sh.x = o.x; o.sh.z = o.z; }
+  }
+
   function update(dt, t) {
     frame++;
     const sea = PARAMS.sea;
@@ -3710,6 +3819,8 @@ export async function build(ctx) {
      * is where a sail's ambient light comes from at this elevation. */
     clothUni.uSkyFill.value.copy(SUN.zenith).lerp(SUN.horizonHaze, 0.58);
 
+    resolveStations(t, visibleCount);
+
     for (let i = 0; i < ships.length; i++) {
       const sh = ships[i];
       const on = i < visibleCount;
@@ -3722,9 +3833,7 @@ export async function build(ctx) {
        * the cliffs, and tStop was solved once at build. Nothing accumulates, so
        * a warm page and a cold one give the same frame and shooting twice in a
        * row cannot walk the formation onto the rock. --- */
-      const tt = Math.min(t, sh.tStop);
-      sh.x = sh.sx + sh.vx * tt;
-      sh.z = sh.sz + sh.vz * tt;
+      // sh.x / sh.z were set by resolveStations: the track, then kept apart
 
       /* --- float on the one true sea ---
        * A single mean over the whole footprint is metres away from the local

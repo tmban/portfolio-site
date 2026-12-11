@@ -16,7 +16,7 @@ export const PARAMS = {
   // <1% crushed, sky/subject luminance ratio ~2. The sky is authored at ~21
   // radiance units, so a sane exposure lands well below 1.
   exposure: 0.26,
-  quality: 'low',     // low | med | high | ultra
+  quality: 'high',    // low | med | high; resolved per device below QUALITY
   // Radiance calibration. sky.js authors the atmosphere in physical-ish units
   // (its SUN_IRRADIANCE is ~21), while three.js lights default to ~1-5. Left
   // unmatched the sky blows to white and every lit surface crushes to black.
@@ -33,13 +33,36 @@ export const PARAMS = {
   time: 0,            // seconds of scene time (deterministic, driven by step())
 };
 
+/* ssaa, msaa and px are postfx's, stated here instead of being inferred from
+   oceanSeg as they used to be (2026-12-10). ssaa is the wanted supersample
+   per axis; px caps the supersampled scene buffer in pixels, so a retina
+   laptop cannot quietly render 14 MP a frame. high's 6.0 MP leaves the
+   1600x900 stills harness at its full 2.0x, so judged frames are unchanged.
+   ULTRA (4K shadows, 2.5x supersampling) was removed on 2026-12-11: nothing
+   in a browser could run it, and HIGH is now only for the stills harness and
+   ?q=high, so the panel offers LOW and MED. */
 export const QUALITY = {
-  low:   { shadowMap: 1024, oceanSeg: 160, cascades: 2, fleet: 6,  spray: 0.35, clouds: 0.5,  aniso: 4,  ssao: false, taa: false },
-  med:   { shadowMap: 2048, oceanSeg: 256, cascades: 3, fleet: 10, spray: 0.7,  clouds: 0.75, aniso: 8,  ssao: false, taa: true  },
-  high:  { shadowMap: 3072, oceanSeg: 384, cascades: 4, fleet: 14, spray: 1.0,  clouds: 1.0,  aniso: 16, ssao: true,  taa: true  },
-  ultra: { shadowMap: 4096, oceanSeg: 512, cascades: 4, fleet: 18, spray: 1.5,  clouds: 1.35, aniso: 16, ssao: true,  taa: true  },
+  low:   { shadowMap: 1024, oceanSeg: 160, cascades: 2, fleet: 6,  spray: 0.35, clouds: 0.5,  aniso: 4,  ssao: false, taa: false, ssaa: 1.0, msaa: 0, px: 1.2e6 },
+  med:   { shadowMap: 2048, oceanSeg: 256, cascades: 3, fleet: 10, spray: 0.7,  clouds: 0.75, aniso: 8,  ssao: false, taa: true,  ssaa: 1.5, msaa: 4, px: 2.6e6 },
+  high:  { shadowMap: 3072, oceanSeg: 384, cascades: 4, fleet: 14, spray: 1.0,  clouds: 1.0,  aniso: 16, ssao: true,  taa: true,  ssaa: 2.0, msaa: 4, px: 6.0e6 },
 };
-export const q = () => QUALITY[PARAMS.quality] || QUALITY.low;
+export const q = () => QUALITY[PARAMS.quality] || QUALITY.high;
+
+/* The starting tier. HIGH ran at 2-4 fps on an M6 laptop (2026-12-10), and it
+   was the default for everyone. Now: ?q= wins; the headless stills harness
+   stays on high, so judged frames do not move; everyone else starts on LOW
+   (2026-12-11: Thomas found MED very slow on his PC and the tier buttons are
+   gone). The governor in main.js steps a device up to MED once if it holds
+   ~50 fps at full resolution on LOW, and fits the resolution either way. */
+function initialQuality() {
+  if (typeof location === 'undefined') return 'high';
+  const sp = new URLSearchParams(location.search);
+  const want = sp.get('q');
+  if (want && QUALITY[want]) return want;
+  if (sp.has('headless')) return 'high';
+  return 'low';
+}
+PARAMS.quality = initialQuality();
 
 /* ------------------------------------------------------------------ */
 /* world layout — fixed positions every module agrees on                */

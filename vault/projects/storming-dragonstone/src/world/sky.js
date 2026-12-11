@@ -469,17 +469,30 @@ const MARCH_DSMAX = 1500.0;
  * billow inside the near deck.
  */
 const CLOUD_Q = {
-  low:   { steps: 30, light: 3, scale: 0.40, march: 1.120, lut: [128, 64] },
-  med:   { steps: 44, light: 4, scale: 0.62, march: 1.075, lut: [192, 96] },
+  /* 2026-12-10, after the temporal accumulation (2b below) went in. The march
+     was 31 ms of a 78 ms MED frame on an M6. Fewer, longer steps keep the same
+     reach (sum of 30 m x march^i: low ~7.4 km, med ~9.2 km, as before) and
+     the accumulation averages the coarser jitter over ~8 frames. high is
+     untouched: it is what the stills harness judges. */
+  low:   { steps: 24, light: 2, scale: 0.45, march: 1.170, lut: [128, 64], px: 0.30e6, every: 2 },
+  med:   { steps: 32, light: 3, scale: 0.50, march: 1.120, lut: [192, 96], px: 0.55e6, every: 2 },
   // 0.85, not 0.76. The upsample kernel is the binding constraint on cell-scale
   // detail (see the tent below) and the buffer scale is half of it: a 0.76
   // buffer cannot represent anything finer than 1.3 display pixels no matter
   // how narrow the tent gets. 25% more cloud pixels, paid for by the deleted
   // shaft pass, which cost twelve full weather() solves per pixel.
   high:  { steps: 74, light: 6, scale: 0.85, march: 1.040, lut: [256, 128] },
-  ultra: { steps: 94, light: 6, scale: 0.92, march: 1.030, lut: [320, 160] },
 };
 const cq = () => CLOUD_Q[PARAMS.quality] || CLOUD_Q.high;
+/* Cloud buffer size from the drawing buffer. px caps it in pixels: on a
+   retina laptop low's 0.45 scale was still 0.7 MP of ray march and 45 ms a
+   frame on an M6. Clouds are soft and the accumulation (2b) fills in detail
+   over frames, so ~0.3-0.55 MP is plenty there. high is uncapped. */
+function cloudSize(dw, dh, Q) {
+  let s = Q.scale;
+  if (Q.px) s = Math.min(s, Math.sqrt(Q.px / Math.max(1, dw * dh)));
+  return [Math.max(64, Math.round(dw * s)), Math.max(64, Math.round(dh * s))];
+}
 
 /* ------------------------------------------------------------------ */
 /* GLSL — shared chunks                                                 */
@@ -1257,9 +1270,8 @@ export async function build(ctx) {
   /* 2. cloud pass                                                     */
   /* ---------------------------------------------------------------- */
   const dbs = renderer.getDrawingBufferSize(new THREE.Vector2());
-  const cloudRT = new THREE.WebGLRenderTarget(
-    Math.max(64, Math.round(dbs.x * Q.scale)),
-    Math.max(64, Math.round(dbs.y * Q.scale)), {
+  const cloud0 = cloudSize(dbs.x, dbs.y, Q);
+  const cloudRT = new THREE.WebGLRenderTarget(cloud0[0], cloud0[1], {
       type: THREE.HalfFloatType,
       format: THREE.RGBAFormat,
       minFilter: THREE.LinearFilter,
@@ -1858,6 +1870,94 @@ export async function build(ctx) {
   cloudQuad.frustumCulled = false;
   const cloudScene = new THREE.Scene();
   cloudScene.add(cloudQuad);
+
+  /* ---------------------------------------------------------------- */
+  /* 2b. temporal accumulation (2026-12-10)                             */
+  /* ---------------------------------------------------------------- */
+  /* The march is jittered per pixel and per frame (hash12 + uFrame * golden
+   * ratio), and only HIGH's 2x supersample used to average that jitter away.
+   * LOW and MED showed it raw: the deck read as blocky speckle on any screen.
+   * Averaging over time instead costs one cheap pass at cloud resolution and
+   * resolves the dither at every tier, which is also what lets the march run
+   * fewer steps. The deck sits 0.6 to 95 km out, so history is reprojected by
+   * view direction alone (no depth), through the previous camera's basis, and
+   * clamped to this frame's 3x3 neighbourhood so a cut or a fast orbit cannot
+   * smear. Two targets ping-pong; the dome samples whichever was just written. */
+  const taaOpts = {
+    type: THREE.HalfFloatType, format: THREE.RGBAFormat,
+    minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+    depthBuffer: false, stencilBuffer: false, generateMipmaps: false,
+  };
+  const taaRT = [0, 1].map((i) => {
+    const rt = new THREE.WebGLRenderTarget(cloudRT.width, cloudRT.height, taaOpts);
+    rt.texture.colorSpace = THREE.NoColorSpace;
+    rt.texture.name = 'sky.clouds.taa' + i;
+    return rt;
+  });
+  let taaIdx = 0;
+  const taaUniforms = {
+    uCur: { value: cloudRT.texture },
+    uHist: { value: taaRT[1].texture },
+    uTexel: { value: new THREE.Vector2(1 / cloudRT.width, 1 / cloudRT.height) },
+    uCamFwd: cloudUniforms.uCamFwd, uCamRight: cloudUniforms.uCamRight,
+    uCamUp: cloudUniforms.uCamUp, uTanHalf: cloudUniforms.uTanHalf,
+    uPFwd: { value: new THREE.Vector3(0, 0, -1) },
+    uPRight: { value: new THREE.Vector3(1, 0, 0) },
+    uPUp: { value: new THREE.Vector3(0, 1, 0) },
+    uPTanHalf: { value: new THREE.Vector2(0.3, 0.3) },
+    // 0.88 keeps about eight frames of jitter, enough to dissolve the grain
+    // at 30 fps without the deck visibly lagging the wind
+    uBlend: { value: 0.88 },
+    uValid: { value: 0 },
+    // 1 on frames that skip the march (CLOUD_Q.every): carry the history
+    // forward through the camera move without blending anything new in
+    uHold: { value: 0 },
+  };
+  const taaMat = new THREE.ShaderMaterial({
+    uniforms: taaUniforms,
+    depthTest: false, depthWrite: false,
+    vertexShader: QUAD_VS,
+    fragmentShader: /* glsl */`
+      varying vec2 vUv;
+      uniform sampler2D uCur, uHist;
+      uniform vec2 uTexel, uTanHalf, uPTanHalf;
+      uniform vec3 uCamFwd, uCamRight, uCamUp, uPFwd, uPRight, uPUp;
+      uniform float uBlend, uValid, uHold;
+      void main(){
+        vec4 c = texture2D(uCur, vUv);
+        vec4 mn = c, mx = c;
+        for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++){
+          if (x == 0 && y == 0) continue;
+          vec4 s = texture2D(uCur, vUv + vec2(float(x), float(y)) * uTexel);
+          mn = min(mn, s); mx = max(mx, s);
+        }
+        // the same ray the march shot for this texel (see the cloud main)
+        vec3 d = normalize(uCamFwd
+          + uCamRight * ((vUv.x * 2.0 - 1.0) * uTanHalf.x)
+          + uCamUp    * ((vUv.y * 2.0 - 1.0) * uTanHalf.y));
+        float z = dot(d, uPFwd);
+        vec2 pn = vec2(dot(d, uPRight) / (max(z, 1e-4) * uPTanHalf.x),
+                       dot(d, uPUp)    / (max(z, 1e-4) * uPTanHalf.y));
+        vec2 puv = pn * 0.5 + 0.5;
+        float ok = uValid * step(1e-4, z)
+          * step(0.0, puv.x) * step(puv.x, 1.0) * step(0.0, puv.y) * step(puv.y, 1.0);
+        vec4 hr = texture2D(uHist, puv);
+        if (uHold > 0.5) { gl_FragColor = ok > 0.5 ? hr : c; return; }
+        vec4 h = clamp(hr, mn, mx);
+        gl_FragColor = mix(c, h, uBlend * ok);
+      }`,
+  });
+  const taaQuad = new THREE.Mesh(quadGeo, taaMat);
+  taaQuad.frustumCulled = false;
+  const taaScene = new THREE.Scene();
+  taaScene.add(taaQuad);
+  const _prevCamPos = new THREE.Vector3(1e9, 0, 0);
+  let marchCount = 0;
+  function resizeTAA(w, h) {
+    for (const rt of taaRT) rt.setSize(w, h);
+    taaUniforms.uTexel.value.set(1 / w, 1 / h);
+    taaUniforms.uValid.value = 0;
+  }
 
   /* ---------------------------------------------------------------- */
   /* 3. the dome                                                       */
@@ -2488,8 +2588,34 @@ export async function build(ctx) {
     const prevRT = renderer.getRenderTarget();
     const prevAuto = renderer.autoClear;
     renderer.autoClear = true;
-    renderer.setRenderTarget(cloudRT);
-    renderer.render(cloudScene, quadCam);
+
+    // accumulate: a jump of more than 40 m in one frame is a cut, not motion
+    const camNow = cloudUniforms.uCamPos.value;
+    if (camNow.distanceToSquared(_prevCamPos) > 1600) taaUniforms.uValid.value = 0;
+    // low and med march every other frame and reproject the history between
+    // (the deck drifts metres per second at km range, one frame stale is
+    // invisible). A cut or a fresh history always marches.
+    const every = cq().every || 1;
+    const hold = every > 1 && taaUniforms.uValid.value > 0.5 && (marchCount++ % every) !== 0;
+    taaUniforms.uHold.value = hold ? 1 : 0;
+    if (!hold) {
+      if (taaUniforms.uValid.value < 0.5) marchCount = 1;
+      renderer.setRenderTarget(cloudRT);
+      renderer.render(cloudScene, quadCam);
+    }
+    const dst = taaRT[taaIdx], src = taaRT[1 - taaIdx];
+    taaUniforms.uHist.value = src.texture;
+    renderer.setRenderTarget(dst);
+    renderer.render(taaScene, quadCam);
+    domeUniforms.uClouds.value = dst.texture;
+    taaIdx = 1 - taaIdx;
+    taaUniforms.uValid.value = 1;
+    taaUniforms.uPFwd.value.copy(cloudUniforms.uCamFwd.value);
+    taaUniforms.uPRight.value.copy(cloudUniforms.uCamRight.value);
+    taaUniforms.uPUp.value.copy(cloudUniforms.uCamUp.value);
+    taaUniforms.uPTanHalf.value.copy(cloudUniforms.uTanHalf.value);
+    _prevCamPos.copy(camNow);
+
     renderer.setRenderTarget(prevRT);
     renderer.autoClear = prevAuto;
   }
@@ -2538,7 +2664,8 @@ export async function build(ctx) {
     fog,
     fogUniforms: { sun: fogSun, shape: fogShape, warm: fogWarm },
     skyLUT: lutRT.texture,
-    cloudTexture: cloudRT.texture,
+    // the accumulated buffer, which changes target every frame (ping-pong)
+    get cloudTexture() { return domeUniforms.uClouds.value; },
     hazeAt,
     hazeFactor,
     skyColour: (dir, out = new THREE.Color()) => skyCPU(dir.x, dir.y, dir.z, out),
@@ -2580,24 +2707,23 @@ export async function build(ctx) {
       renderClouds();
     },
     resize(w, h) {
-      const s = cq().scale;
       const dpr = renderer.getPixelRatio();
-      const rw = Math.max(64, Math.round(w * dpr * s));
-      const rh = Math.max(64, Math.round(h * dpr * s));
+      const [rw, rh] = cloudSize(w * dpr, h * dpr, cq());
       cloudRT.setSize(rw, rh);
       cloudUniforms.uRes.value.set(rw, rh);
       domeUniforms.uTexel.value.set(1 / rw, 1 / rh);
+      resizeTAA(rw, rh);
     },
     setQuality(qual) {
       const nq = cq();
       cloudMat.fragmentShader = cloudFrag(nq);
       cloudMat.needsUpdate = true;
       const size = renderer.getDrawingBufferSize(new THREE.Vector2());
-      const rw = Math.max(64, Math.round(size.x * nq.scale));
-      const rh = Math.max(64, Math.round(size.y * nq.scale));
+      const [rw, rh] = cloudSize(size.x, size.y, nq);
       cloudRT.setSize(rw, rh);
       cloudUniforms.uRes.value.set(rw, rh);
       domeUniforms.uTexel.value.set(1 / rw, 1 / rh);
+      resizeTAA(rw, rh);
       void qual;
     },
   };

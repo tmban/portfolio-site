@@ -3706,7 +3706,7 @@ export async function build(ctx) {
   const R = rng(0x0d2a57);
 
   const qname = (ctx.params && ctx.params.quality) || 'high';
-  const DENS = ({ low: 0.30, med: 0.58, high: 1.0, ultra: 1.35 })[qname] || 1.0;
+  const DENS = ({ low: 0.30, med: 0.58, high: 1.0 })[qname] || 1.0;
   /* NT buys TANGENTIAL pitch, and tangential pitch is what decides whether the
      columnar prisms are drawn or aliased. At 480 the shoreline gets a vertex
      every 5.2 m against a 9.6 m column: under two per prism, which can only

@@ -394,7 +394,7 @@ export async function build(ctx) {
   // showed a white RING at the waterline instead of a crescent shoved ahead of
   // the stem. 1536 buys 1.11 m/texel for 2.25x the sim fill, and keeps the
   // buffer's 850 m reach, which halving the span would have thrown away.
-  const SIM_RES = { low: 512, med: 768, high: 1536, ultra: 2048 }[PARAMS.quality] || 1536;
+  const SIM_RES = { low: 512, med: 768, high: 1536 }[PARAMS.quality] || 1536;
   const SIM_SPAN = 1700;              // metres covered by the buffer
   const rtOpts = {
     format: THREE.RGBAFormat,
@@ -875,6 +875,7 @@ export async function build(ctx) {
     uFoamOrigin: { value: new THREE.Vector2() },
     uFoamSpan: { value: SIM_SPAN },
     uCrestGain: { value: 0.85 },
+    uAgedGain: { value: 1.0 },   // the aged-foam lobe, see the fragment
     uHullDip: { value: 0.85 },
     uBreakLo: simU.uBreakLo,
     uBreakHi: simU.uBreakHi,
@@ -1072,7 +1073,7 @@ export async function build(ctx) {
       uniform float uFoamSun, uFoamSky, uDebug, uDebugT;
       uniform sampler2D uDetail, uDetail2, uFoamTex, uFoam;
       uniform vec2 uFoamOrigin, uWind;
-      uniform float uFoamSpan, uCrestGain, uBreakLo, uBreakHi, uCapH;
+      uniform float uFoamSpan, uCrestGain, uBreakLo, uBreakHi, uCapH, uAgedGain;
 
       // tangent-space normal -> world slope. The z clamp matters: without it the
       // steep texels turn into 80-degree facets and the whole sea reads as foil.
@@ -1083,20 +1084,25 @@ export async function build(ctx) {
       vec2 rot(vec2 v, float a){ float c = cos(a), s = sin(a); return vec2(v.x * c - v.y * s, v.x * s + v.y * c); }
 
       // does the reflected ray hit the rock instead of the sky?
+      // SOFT since 2026-12-10. It returned a hard 0 or 1, and with the chop
+      // normals tipping R pixel by pixel the reflection flipped between sky and
+      // near-black in sharp cells: the dark camouflage blotches over the whole
+      // approach sea. The edge is now a band a few percent of the ray length
+      // wide, and main() asks it with a smoothed normal (see "reflection").
       float islandOcc(vec3 p, vec3 R){
         if (uIslandOn < 0.5 || R.y <= 0.0) return 0.0;
+        float o = 0.0;
         for (int i = 1; i <= 7; i++) {
           float s = float(i) / 7.0;
           float t = s * s * 3000.0;
           vec3 qp = p + R * t;
           if (qp.y > uIslandPeak * 1.6) break;
-          float dh = length(qp.xz - uIslandC.xz);
-          if (dh < uIslandR) {
-            float coneH = uIslandPeak * 1.35 * pow(clamp(1.0 - dh / uIslandR, 0.0, 1.0), 0.66);
-            if (qp.y < coneH) return 1.0;
-          }
+          float k = clamp(1.0 - length(qp.xz - uIslandC.xz) / uIslandR, 0.0, 1.0);
+          float coneH = uIslandPeak * 1.35 * pow(k, 0.66);
+          float band = max(6.0, t * 0.03);
+          o = max(o, smoothstep(-band, band, coneH - qp.y) * smoothstep(0.0, 0.08, k));
         }
-        return 0.0;
+        return o;
       }
 
       void main(){
@@ -2001,7 +2007,10 @@ export async function build(ctx) {
         // grade. Ramped on 1 - NoV so the near, steeply-viewed water keeps the
         // dome's own colour.
         refl = mix(refl, refl * vec3(1.18, 1.02, 0.76), smoothstep(0.0, 0.30, 1.0 - NoV));
-        float occ = islandOcc(vW, R);
+        // a 400 m rock seen in the water is a blurred shape, not one that
+        // shatters with every 20 cm ripple: test it with mostly the wave normal
+        vec3 Ro = reflect(-V, normalize(mix(vN, N, 0.30)));
+        float occ = islandOcc(vW, Ro);
         refl = mix(refl, vec3(0.014, 0.016, 0.018) + refl * 0.10, occ);
         // a rough surface loses reflected energy to self-shadowing between facets,
         // which is why real sea sits a stop under the sky it is mirroring
@@ -2420,7 +2429,30 @@ export async function build(ctx) {
         // essentially one value, which is the last thing keeping the tail from
         // decaying. It slides that mass down into the 0.55-0.70 band, which is
         // the same band the trough test wants filled.
-        col = mix(col, foamC, clamp(foam * (0.26 + 0.74 * foam) * 0.85 + skirt * (1.0 - foam), 0.0, 1.0));
+        // AGED FOAM, the second lobe (2026-12-10). The caps above are the hot
+        // core: a narrow, bright response. On the plates every core sits in a
+        // far wider field of decayed foam that only lifts the water to about
+        // 1.3-1.8x its own value, lacy and streaked downwind. Without it each
+        // core was a white island on dark water: the leopard-spot read. The
+        // field is the same pre-threshold mask, reached much lower, laced by
+        // the bubble taps and stretched along the wind like the caps are.
+        // DISTANCE (2026-12-11). Past ~120 m a cap is a few pixels across, the
+        // bubble taps that break it up have retired, and its threshold edge is
+        // sharper than a pixel, so every cap in the mid field rendered as a
+        // flat white cut-out on dark water. Out there the eye cannot see a
+        // cap's core apart from the decayed foam around it anyway, so the core
+        // gives up opacity and the aged field around it reaches lower and lifts
+        // more: the same foam, spread into a graded patch instead of a sticker.
+        float farK = smoothstep(120.0, 700.0, dist);
+        float agedM = mask * (0.70 + 0.60 * capOcc) + fm.g * 0.35;
+        float aged = smoothstep(uFoamLo * mix(0.30, 0.16, farK), uFoamLo * mix(1.05, 0.95, farK), agedM)
+                   * (1.0 - foam * mix(1.0, 0.55, farK));
+        float lace = clamp(0.25 + 0.95 * mix(0.55, bC, midB) * (0.55 + 0.65 * mix(0.5, bD, fBub)), 0.0, 1.2);
+        aged *= mix(lace, 0.85, farK) * (1.0 - smoothstep(900.0, 2600.0, dist)) * uAgedGain * (1.0 + 1.4 * farK);
+        col = col * (1.0 + 0.62 * aged) + lit * (0.035 * aged);
+
+        float coreW = foam * (0.26 + 0.74 * foam) * 0.85 * mix(1.0, 0.55, farK);
+        col = mix(col, foamC, clamp(coreW + skirt * (1.0 - foam), 0.0, 1.0));
         col += lit * lip * 0.18 * nearB;
 
         /* ---- one atmosphere with the sky ---- */

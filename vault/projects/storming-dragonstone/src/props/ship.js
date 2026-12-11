@@ -271,7 +271,7 @@ export async function build(ctx) {
   const L = ctx.layout.ship;
   const R = rng(0x5eab17);
   const qual = ctx.params.quality;
-  const HI = qual === 'high' || qual === 'ultra';
+  const HI = qual === 'high';
   const MED = HI || qual === 'med';
 
   const NST = HI ? 122 : 74;            // stations along the hull
@@ -4906,6 +4906,8 @@ export async function build(ctx) {
     min: (z < -9.4 || z > 9.0) ? 0.44 : 0.05,
   }));
   const GUARD_MAX = 1.20;
+  const LIFT_ACC = 4.0;   // m/s^2, the guard's acceleration cap (see update)
+  const LOOK = [0.18, 0.36];   // s, the guard's look-ahead instants
 
   const state = {
     y: 0, pitch: 0, roll: 0, yaw: L.heading,
@@ -4913,6 +4915,7 @@ export async function build(ctx) {
     prevRoll: 0, rollRate: 0,
     speed: 3.5,
     lift: 0,            // reserve-buoyancy guard, metres
+    vLift: 0,           // its rate, m/s
     waterY: 0,          // the sea the hull is floating on this frame
     minDeckClear: 9,    // worst deck clearance over the guard stations, metres
   };
@@ -5100,18 +5103,35 @@ export async function build(ctx) {
       const tgtRoll = fs.roll
         + Math.sin(t * 0.281) * 0.030 + Math.sin(t * 0.167 + 1.4) * 0.022;    // slow independent roll
 
+      /* DAMP AGAINST THE WATER'S VELOCITY, NOT AGAINST ZERO (2026-12-11).
+       * The damping term used to be -vy, which brakes the hull toward standing
+       * still. On a swell rising at 3 m/s that is a steady lag of about
+       * 2*zeta/omega*v = 1.2 m, four times the floor/ceiling band below, so the
+       * hull rode the clamp and every clamp hit zeroed its velocity in one
+       * frame: 41 m/s^2 spikes in the heave over a one-minute sweep, against
+       * 6 m/s^2 in the water it was following. Damping toward the water's own
+       * velocity keeps the same inertia and filtering with no lag on a smooth
+       * swell, so the clamp is a backstop again instead of the steering. The
+       * target velocities are finite differences of the solve, capped so a
+       * shot cut (a jump in time) cannot fire the hull into the sky. */
       const kY = 22.0, kP = 20.0, kR = 9.0;
-      state.vy += (tgtY - state.y) * kY * dt - state.vy * 8.6 * dt;
+      const fresh = state.tgtY === undefined || dt <= 0 || dt > 0.25;
+      const vT = fresh ? 0 : clamp((tgtY - state.tgtY) / dt, -6, 6);
+      const vPT = fresh ? 0 : clamp((tgtPitch - state.tgtPitch) / dt, -0.6, 0.6);
+      state.tgtY = tgtY; state.tgtPitch = tgtPitch;
+      state.vy += ((tgtY - state.y) * kY + (vT - state.vy) * 8.6) * dt;
       state.y += state.vy * dt;
-      state.vPitch += (tgtPitch - state.pitch) * kP * dt - state.vPitch * 8.2 * dt;
+      state.vPitch += ((tgtPitch - state.pitch) * kP + (vPT - state.vPitch) * 8.2) * dt;
       state.pitch += state.vPitch * dt;
       state.vRoll += (tgtRoll - state.roll) * kR * dt - state.vRoll * 4.8 * dt;
       state.roll += state.vRoll * dt;
 
-      // the hard floor and ceiling: she rides her own water, always
+      /* the hard floor and ceiling: she rides her own water, always. A hit
+       * hands the hull the water's velocity rather than zero, so even the
+       * backstop does not jolt. */
       const yLo = fs.y - 0.34, yHi = fs.y + 0.30;
-      if (state.y < yLo) { state.y = yLo; state.vy = Math.max(state.vy, 0); }
-      if (state.y > yHi) { state.y = yHi; state.vy = Math.min(state.vy, 0); }
+      if (state.y < yLo) { state.y = yLo; state.vy = Math.max(state.vy, vT); }
+      if (state.y > yHi) { state.y = yHi; state.vy = Math.min(state.vy, vT); }
       /* A 31 m hull that heaves seven metres and never exceeds 5.7 degrees of
        * pitch reads as a LIFT — the whole ship going up and down as a rigid
        * body with no attitude change. The clamp exists to stop the springs
@@ -5159,16 +5179,42 @@ export async function build(ctx) {
           worst = Math.min(worst, clear);
           need = Math.max(need, g.min - clear + state.lift);
         }
+        /* LOOK AHEAD (2026-12-11). The sea is a deterministic function of
+         * time, so the guard can see a burying wave coming. It asks the same
+         * question at two future instants, with the hull's pose carried
+         * forward on its current rates, and lifts for the worst of the three.
+         * That is what lets the follower below be gentle and still be there in
+         * time. */
+        for (const tau of LOOK) {
+          const yA = state.y + state.vy * tau, pA = pitchApplied + state.vPitch * tau;
+          const cpA = Math.cos(pA), spA = Math.sin(pA);
+          for (const g of GUARD) {
+            const h = seaHeight(L.pos.x + g.z * hs, L.pos.z + g.z * hc, t + tau, sea, 2, 6);
+            const clear = yA + state.lift - squat + (g.y * cpA - g.z * spA) - h;
+            need = Math.max(need, g.min - clear + state.lift);
+          }
+        }
         need = clamp(need, 0, GUARD_MAX);
-        // fast attack, slow release — a buried end comes back quickly and
-        // settles slowly, and a symmetric filter pumps against the swell
-        const rate = need > state.lift ? 60.0 : 5.0;
-        state.lift += (need - state.lift) * (1 - Math.exp(-dt * rate));
         /* KEEL-WET CEILING. The guard may never float her. Leave at least a
          * quarter metre of keel immersed at the deepest station, measured
-         * against the sea amidships rather than a nominal zero. */
+         * against the sea amidships rather than a nominal zero. It caps what
+         * the follower aims at, so she settles under it instead of being
+         * snapped down to it; the hard clamp below is only a backstop. */
         const ceil = fs.waterMid - (HYDRO.keelY + 0.25) - state.y;
-        if (state.lift > ceil) state.lift = Math.max(ceil, 0);
+        need = Math.min(need, Math.max(ceil, 0));
+        // fast attack, slow release — a buried end comes back quickly and
+        // settles slowly, and a symmetric filter pumps against the swell
+        /* 2026-12-11: a second-order follower with a capped acceleration, in
+         * place of a first-order filter at 60/s. The old attack moved the
+         * whole hull by up to 0.3 m inside two frames: 84 m/s^2 at the DECK
+         * lens, which rides the hull, so the viewer felt every one. Gentle
+         * only works because of the look-ahead above. */
+        const wL = need > state.lift ? 9.0 : 2.2;
+        const aL = clamp((need - state.lift) * wL * wL - 2 * wL * state.vLift, -LIFT_ACC, LIFT_ACC);
+        state.vLift += aL * dt;
+        state.lift = Math.max(0, state.lift + state.vLift * dt);
+        if (state.lift === 0 && state.vLift < 0) state.vLift = 0;
+        if (state.lift > ceil + 0.15) { state.lift = Math.max(ceil + 0.15, 0); state.vLift = Math.min(state.vLift, 0); }
         state.minDeckClear = worst;
       }
 
